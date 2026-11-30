@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix d'une matière première</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <p class="muted"><a href="./">← Toutes les matières</a></p>
+    <h1 id="title">…</h1>
+    <p id="badges"></p>
+    <div id="note"></div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <div class="seg" id="range" role="group" aria-label="Période"></div>
+    </div>
+
+    <div class="card">
+      <div id="priceTitle" class="muted"></div>
+      <div class="chart" id="price" role="img" aria-label="Évolution du prix"></div>
+    </div>
+    <div class="card">
+      <div id="qtyTitle" class="muted"></div>
+      <div class="chart small" id="qty" role="img" aria-label="Volumes"></div>
+    </div>
+
+    <section id="originsBox" hidden>
+      <h2>Principaux pays d'origine</h2>
+      <p class="muted">Part de la valeur importée par l'UE sur les 24 derniers mois. Cochez un pays dans la légende du graphique pour afficher sa courbe.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pays</th><th class="num">Part</th><th class="num">Dernier prix</th><th class="num">Mois</th></tr></thead>
+        <tbody id="origins"></tbody>
+      </table></div>
+    </section>
+
+    <details>
+      <summary>Voir les données en tableau</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Période</th><th class="num">Prix</th><th class="num">Quantité</th></tr></thead>
+        <tbody id="dataTable"></tbody>
+      </table></div>
+    </details>
+
+    <p class="muted" id="source"></p>
+  </main>
+
+  <footer><div class="wrap">Sources : Eurostat (Comext), Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "vanille";
+    const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
+    const RANGES_DAILY = [["3 mois", 90], ["1 an", 365], ["3 ans", 1095], ["Tout", 0]];
+    let d, daily, periods, cur = getCurrency(), rangeIdx = 1;
+    let priceChart, qtyChart;
+    const SERIES_VARS = ["--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
+
+    function lastOf(arr) { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null) return [arr[i], i]; return [null, -1]; }
+    function priceArr(obj) { return cur === "eur" ? obj.eur_kg : obj.usd_kg; }
+
+    function renderTiles() {
+      const main = daily ? d : d.total;
+      const [p, i] = lastOf(priceArr(main));
+      const back = daily ? 1 : 12;
+      const prev = priceArr(main)[i - back];
+      const ch = p !== null && prev ? p / prev - 1 : null;
+      const tiles = [
+        ["Dernier prix", fmtPrice(p, cur), fmtPeriod(periods[i] || "")],
+        [daily ? "Par rapport à l'enchère précédente" : "Sur 12 mois", `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - 12] || "")}`],
+        [daily ? "Quantité vendue ce jour" : "Volume importé ce mois", fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : "UE, hors UE"],
+      ];
+      if (daily) tiles.push(["En roupies", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(d.inr_kg[i]) + " ₹/kg", "prix d'origine"]);
+      document.getElementById("tiles").innerHTML = tiles.map(([l, v, s]) =>
+        `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
+    }
+
+    function windowStart() {
+      const n = (daily ? RANGES_DAILY : RANGES)[rangeIdx][1];
+      if (!n) return 0;
+      if (!daily) return Math.max(0, periods.length - n);
+      const cutoff = new Date(periods[periods.length - 1]); cutoff.setDate(cutoff.getDate() - n);
+      const iso = cutoff.toISOString().slice(0, 10);
+      return Math.max(0, periods.findIndex(p => p >= iso));
+    }
+
+    function renderCharts() {
+      const start = windowStart();
+      const x = periods.slice(start);
+      const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
+      const unit = cur === "eur" ? "€/kg" : "$/kg";
+      const series = [{
+        name: daily ? "Moyenne des enchères" : "Toutes origines (hors UE)",
+        type: "line", data: priceArr(daily ? d : d.total).slice(start), showSymbol: false, connectNulls: false,
+        lineStyle: { width: 2, color: cssVar("--series-1") }, itemStyle: { color: cssVar("--series-1") },
+      }];
+      const selected = {};
+      if (!daily) d.origins.forEach((o, k) => {
+        series.push({ name: o.label, type: "line", data: priceArr(o).slice(start), showSymbol: false,
+          lineStyle: { width: 2, color: cssVar(SERIES_VARS[k]) }, itemStyle: { color: cssVar(SERIES_VARS[k]) } });
+        selected[o.label] = k === 0;
+      });
+      const tooltip = {
+        trigger: "axis", axisPointer: { type: "line", lineStyle: { color: text2 } },
+        backgroundColor: surface, borderColor: grid, textStyle: { color: text },
+        valueFormatter: v => v === null || v === undefined ? "–" : fmtPrice(v, cur),
+      };
+      const axisX = { type: "category", data: x, boundaryGap: false,
+        axisLabel: { color: text2, formatter: v => fmtPeriod(v) }, axisLine: { lineStyle: { color: grid } }, axisTick: { show: false } };
+      priceChart.setOption({
+        animation: false,
+        grid: { left: 64, right: 16, top: daily ? 16 : 48, bottom: 32 },
+        legend: daily ? { show: false } : { top: 0, type: "scroll", selected, textStyle: { color: text }, icon: "roundRect",
+          inactiveColor: cssVar("--border"), inactiveBorderColor: cssVar("--border"), pageTextStyle: { color: text2 } },
+        tooltip: { ...tooltip, formatter: undefined },
+        xAxis: axisX,
+        yAxis: { type: "value", scale: true, axisLabel: { color: text2, formatter: v => new Intl.NumberFormat("fr-FR").format(v) },
+          splitLine: { lineStyle: { color: grid } } },
+        series,
+      }, true);
+      document.getElementById("priceTitle").textContent = `Prix en ${unit}`;
+      qtyChart.setOption({
+        animation: false,
+        grid: { left: 64, right: 16, top: 8, bottom: 32 },
+        tooltip: { ...tooltip, axisPointer: { type: "shadow" }, valueFormatter: v => fmtKg(v) },
+        xAxis: { ...axisX, boundaryGap: true },
+        yAxis: { type: "value", axisLabel: { color: text2, formatter: v => fmtKg(v) }, splitLine: { lineStyle: { color: grid } } },
+        series: [{ name: daily ? "Quantité vendue" : "Volume importé", type: "bar", data: (daily ? d : d.total).qty_kg.slice(start),
+          itemStyle: { color: cssVar("--series-1"), borderRadius: [2, 2, 0, 0] }, barMaxWidth: 12 }],
+      }, true);
+      document.getElementById("qtyTitle").textContent = daily ? "Quantités vendues aux enchères" : "Volumes importés par l'UE depuis le reste du monde";
+    }
+
+    function renderTables() {
+      const main = daily ? d : d.total;
+      const rows = periods.map((p, i) => [p, priceArr(main)[i], main.qty_kg[i]]).reverse();
+      document.getElementById("dataTable").innerHTML = rows.map(([p, v, q]) =>
+        `<tr><td>${fmtPeriod(p)}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num">${fmtKg(q)}</td></tr>`).join("");
+      if (!daily && d.origins.length) {
+        document.getElementById("originsBox").hidden = false;
+        document.getElementById("origins").innerHTML = d.origins.map(o => {
+          const [v, i] = lastOf(priceArr(o));
+          return `<tr><td>${o.label}</td><td class="num">${fmtPct(o.share).replace("+", "")}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num muted">${i >= 0 ? fmtPeriod(periods[i]) : "–"}</td></tr>`;
+        }).join("");
+      }
+    }
+
+    function renderAll() { renderTiles(); renderCharts(); renderTables(); }
+
+    loadJSON(`data/${id}.json`).then(data => {
+      d = data; daily = !!d.days; periods = daily ? d.days : d.months;
+      document.title = `${d.name} : prix`;
+      document.getElementById("title").textContent = d.name;
+      document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${d.frequency}${d.codes ? " · code douanier " + d.codes.join(", ") : ""}</span>`;
+      if (d.note) document.getElementById("note").innerHTML = `<p class="note">${d.note}</p>`;
+      document.getElementById("source").innerHTML = `Source : <a href="${d.source.url}">${d.source.name}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : "Prix = valeur importée ÷ poids importé. Conversion en dollars au taux moyen BCE du mois."}`;
+      priceChart = echarts.init(document.getElementById("price"));
+      qtyChart = echarts.init(document.getElementById("qty"));
+      echarts.connect([priceChart, qtyChart]);
+      currencyToggle(document.getElementById("cur"), c => { cur = c; renderAll(); });
+      const rangeEl = document.getElementById("range");
+      const ranges = daily ? RANGES_DAILY : RANGES;
+      rangeEl.innerHTML = ranges.map(([l], k) => `<button type="button" data-k="${k}" aria-pressed="${k === rangeIdx}">${l}</button>`).join("");
+      rangeEl.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        rangeIdx = +b.dataset.k;
+        rangeEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        renderCharts();
+      });
+      renderAll();
+      addEventListener("resize", () => { priceChart.resize(); qtyChart.resize(); });
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderCharts);
+    }).catch(e => {
+      document.getElementById("title").textContent = "Matière introuvable";
+      document.getElementById("note").innerHTML = `<p class="note">${e.message}</p>`;
+    });
+  </script>
+</body>
+</html>

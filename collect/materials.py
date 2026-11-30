@@ -1,0 +1,93 @@
+"""Liste des matières premières suivies et de leurs codes douaniers.
+
+Les codes sont ceux de la nomenclature combinée (NC) utilisée par Eurostat Comext :
+6 chiffres = sous-position du Système harmonisé, 8 chiffres = détail européen.
+Quand plusieurs codes sont listés, leurs valeurs et quantités sont additionnées.
+Certains codes ont changé en 2012 (ex. vanille 090500 -> 090510) : on liste l'ancien et le nouveau,
+qui ne se chevauchent pas dans le temps.
+
+Matières écartées faute de code douanier fiable depuis 2007 : lavande/lavandin, géranium, jasmin,
+vétiver, bergamote, lime. Leurs huiles « naturelles » (non déterpénées) sont regroupées avec
+d'autres huiles dans un code fourre-tout. Il faudra d'autres sources pour elles.
+"""
+
+MATERIALS = [
+    {
+        "id": "vanille",
+        "name": "Vanille (gousses)",
+        "category": "Épices et gousses",
+        "codes": ["090510", "090500"],
+        "note": "Gousses entières. La très grande majorité vient de Madagascar.",
+    },
+    {
+        "id": "vanilline",
+        "name": "Vanilline (synthèse)",
+        "category": "Molécules de synthèse",
+        "codes": ["291241"],
+        "note": "Molécule de synthèse, utile pour comparer avec la vanille naturelle.",
+    },
+    {
+        "id": "orange",
+        "name": "Huile essentielle d'orange",
+        "category": "Agrumes",
+        "codes": ["330112"],
+        "note": "Orange douce et amère, hors néroli (fleur d'oranger).",
+    },
+    {
+        "id": "citron",
+        "name": "Huile essentielle de citron",
+        "category": "Agrumes",
+        "codes": ["330113"],
+    },
+    {
+        "id": "rose",
+        "name": "Rose (huile, concrète, absolue)",
+        "category": "Fleurs et feuilles",
+        "codes": ["33012942"],
+        "note": "Code européen à 8 chiffres (huile de rose non déterpénée), créé en 2022 : pas d'historique avant.",
+    },
+    {
+        "id": "menthe-poivree",
+        "name": "Huile essentielle de menthe poivrée",
+        "category": "Menthes",
+        "codes": ["330124"],
+    },
+    {
+        "id": "menthes",
+        "name": "Autres huiles de menthe (dont menthe des champs)",
+        "category": "Menthes",
+        "codes": ["330125"],
+        "note": "Inclut la menthe des champs (Mentha arvensis), cotée en Inde sous le nom « mentha oil ».",
+    },
+    {
+        "id": "girofle-ylang",
+        "name": "Girofle, niaouli et ylang-ylang (huiles)",
+        "category": "Fleurs et feuilles",
+        "codes": ["33012911", "33012931"],
+        "note": "Les douanes regroupent ces trois huiles : le prix moyen mélange des produits différents.",
+    },
+    {
+        "id": "resinoides",
+        "name": "Résinoïdes (benjoin, labdanum, oliban…)",
+        "category": "Résines",
+        "codes": ["330130"],
+    },
+    {
+        "id": "cardamome",
+        "name": "Cardamome (graines)",
+        "category": "Épices et gousses",
+        "codes": ["090831", "090830"],
+    },
+    {
+        "id": "girofle",
+        "name": "Clou de girofle",
+        "category": "Épices et gousses",
+        "codes": ["090710", "090700"],
+    },
+    {
+        "id": "muscade",
+        "name": "Noix de muscade",
+        "category": "Épices et gousses",
+        "codes": ["090811", "090810"],
+    },
+]

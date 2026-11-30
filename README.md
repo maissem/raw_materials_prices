@@ -1,0 +1,48 @@
+# Prix des matières premières de parfumerie
+
+Site statique qui affiche les prix de la vanille, d'huiles essentielles, de résinoïdes et d'épices de parfumerie,
+en euros et en dollars, avec leur historique.
+
+## Sources
+
+| Source | Ce qu'on en tire | Fréquence |
+|---|---|---|
+| Eurostat Comext (DS-045409) | Prix moyen à l'import de l'UE (valeur ÷ poids), total et par pays d'origine, depuis 2002 | Mensuelle |
+| Spices Board India | Enchères de petite cardamome (prix moyen du jour pondéré par les quantités) | Quotidienne |
+| Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
+
+La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
+
+## Organisation
+
+```
+collect/          scripts Python de collecte
+  materials.py    matières suivies et codes douaniers
+  eurostat.py     importations UE (API Comext)
+  spices_board.py enchères de cardamome
+  ecb.py          taux de change BCE
+  run.py          lance tout et écrit site/data/*.json
+data/             données brutes conservées (CSV, versionnées)
+site/             site statique (HTML, CSS, JS, graphiques ECharts)
+.github/workflows/update.yml  collecte quotidienne + publication
+```
+
+## Lancer en local
+
+```bash
+pip install -r requirements.txt
+python collect/run.py                       # mise à jour
+python collect/run.py --cardamom-pages 600  # rattrapage de l'historique de la cardamome (lent)
+python -m http.server -d site 8000          # puis ouvrir http://localhost:8000
+```
+
+## Publication
+
+Le workflow GitHub Actions collecte les données chaque jour à 5 h 30 UTC, enregistre les fichiers dans le dépôt
+puis publie le dossier `site/` sur GitHub Pages. GitHub Pages gratuit demande un dépôt public ;
+avec un dépôt privé, Cloudflare Pages (gratuit) est une alternative.
+
+## Points à vérifier avant une mise en ligne publique
+
+- Conditions de réutilisation du Spices Board India (aucune publiée sur leur site).
+- Pour ajouter UN Comtrade : confirmer avec comtrade@un.org que les prix calculés peuvent être affichés.

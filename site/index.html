@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix des matières premières de parfumerie</title>
+  <meta name="description" content="Prix de la vanille, des huiles essentielles, des résinoïdes et des épices de parfumerie, en euros et en dollars, avec leur historique.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Prix des matières premières de parfumerie</h1>
+    <p class="lead">Vanille, huiles essentielles, résinoïdes et épices : derniers prix connus et historique.
+      Ces matières ne sont pas cotées en bourse ; chaque prix indique d'où il vient et ce qu'il mesure.</p>
+
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <span class="muted" id="fx"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Matière</th><th class="hide-sm">Type de prix</th><th class="num">Dernier prix</th>
+          <th class="hide-sm">Période</th><th class="num">1 période</th><th class="num">12 mois</th><th class="hide-sm">Tendance</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="muted">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted">« 1 période » compare au jour d'enchère précédent (cardamome) ou au mois précédent (douanes). La tendance montre les 36 derniers mois, ou les 60 derniers jours d'enchères.</p>
+  </main>
+
+  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    let data;
+    function render(cur) {
+      const groups = {};
+      for (const m of data.materials) (groups[m.category] ||= []).push(m);
+      let html = "";
+      for (const [cat, items] of Object.entries(groups)) {
+        html += `<tr class="cat"><td colspan="7">${cat}</td></tr>`;
+        for (const m of items) {
+          const page = `matiere.html?id=${m.id}`;
+          const spark = cur === "eur" ? m.spark : m.spark.map(v => v === null ? null : v * data.eur_usd);
+          html += `<tr>
+            <td><a href="${page}">${m.name}</a></td>
+            <td class="hide-sm">${badge(m.level)}</td>
+            <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
+            <td class="hide-sm muted">${fmtPeriod(m.last_period)}</td>
+            <td class="num ${pctClass(m.change_1)}">${fmtPct(m.change_1)}</td>
+            <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
+            <td class="hide-sm">${sparkline(spark)}</td></tr>`;
+        }
+      }
+      document.getElementById("rows").innerHTML = html;
+    }
+    loadJSON("data/index.json").then(d => {
+      data = d;
+      document.getElementById("fx").textContent =
+        `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)}) · mis à jour le ${new Date(d.generated_at).toLocaleDateString("fr-FR")}`;
+      currencyToggle(document.getElementById("cur"), render);
+      render(getCurrency());
+    }).catch(e => {
+      document.getElementById("rows").innerHTML = `<tr><td colspan="7">Impossible de charger les données (${e.message}).</td></tr>`;
+    });
+  </script>
+</body>
+</html>

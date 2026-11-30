@@ -1,0 +1,201 @@
+"""Collecte toutes les sources puis écrit les fichiers JSON lus par le site.
+
+Usage :
+    python collect/run.py                      # mise à jour normale
+    python collect/run.py --cardamom-pages 600 # rattrapage de l'historique des enchères de cardamome
+"""
+
+import argparse
+import datetime as dt
+import json
+import math
+from pathlib import Path
+
+import pandas as pd
+
+import ecb
+import eurostat
+import spices_board
+from materials import MATERIALS
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data"
+OUT = ROOT / "site" / "data"
+MIN_QTY_KG = 50  # en dessous, le prix moyen d'un mois n'a pas de sens (quelques colis)
+TOP_ORIGINS = 6
+SOURCE_EUROSTAT = {
+    "name": "Eurostat Comext, DS-045409",
+    "url": "https://ec.europa.eu/eurostat/comext/newxtweb/",
+    "kind": "Prix moyen à l'import",
+}
+
+
+def _clean(values):
+    return [None if (v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v)))) else round(v, 2)
+            for v in values]
+
+
+def _write(name: str, payload: dict) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / name).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _unit_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) -> dict:
+    s = df.set_index("month").reindex(months)
+    eur = (s["value_eur"] / s["qty_kg"]).where(s["qty_kg"] >= MIN_QTY_KG)
+    usd = eur * usd_per_eur.reindex(months)
+    return {
+        "eur_kg": _clean(eur.tolist()),
+        "usd_kg": _clean(usd.tolist()),
+        "qty_kg": _clean(s["qty_kg"].tolist()),
+    }
+
+
+def build_material(m: dict, usd_per_eur: pd.Series) -> dict:
+    df = eurostat.fetch_material(m["codes"])
+    path = RAW / "eurostat" / f"{m['id']}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.sort_values(["partner", "month"]).to_csv(path, index=False)
+
+    total = df[df["partner"] == eurostat.EXTRA_EU]
+    total = total[total["qty_kg"] > 0]
+    if total.empty:
+        return {}
+    months = sorted(total["month"].unique())
+    # Eurostat publie parfois des mois futurs vides : on coupe au dernier mois renseigné
+    months = [mo for mo in months if mo <= total["month"].max()]
+
+    # Principaux pays d'origine hors UE sur les 24 derniers mois
+    recent = df[(df["month"] >= months[-24 if len(months) >= 24 else 0])
+                & (df["partner"].str.len() == 2)
+                & (~df["partner"].isin(eurostat.EU27))]  # seulement les pays hors UE
+    by_value = recent.groupby("partner")["value_eur"].sum().sort_values(ascending=False)
+    total_recent = by_value.sum()
+    origins = []
+    for code, value in by_value.head(TOP_ORIGINS).items():
+        origins.append({
+            "code": code,
+            "label": eurostat.PARTNER_LABELS.get(code, code),
+            "share": round(value / total_recent, 4) if total_recent else None,
+            **_unit_prices(df[df["partner"] == code], months, usd_per_eur),
+        })
+
+    series = _unit_prices(total, months, usd_per_eur)
+    return {
+        "id": m["id"],
+        "name": m["name"],
+        "category": m["category"],
+        "codes": m["codes"],
+        "note": m.get("note"),
+        "level": 3,
+        "source": SOURCE_EUROSTAT,
+        "frequency": "mensuelle",
+        "months": months,
+        "total": series,
+        "origins": origins,
+    }
+
+
+def build_cardamom_auctions(pages: int, inr_per_eur: pd.Series, usd_per_eur: pd.Series) -> dict:
+    path = RAW / "spices_board" / "small_cardamom_auctions.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = spices_board.fetch_pages(1, pages)
+    if path.exists():
+        new = pd.concat([pd.read_csv(path), new], ignore_index=True)
+    auctions = new.drop_duplicates(subset=["date", "auctioneer"], keep="last").sort_values(["date", "auctioneer"])
+    auctions.to_csv(path, index=False)
+
+    daily = spices_board.daily_average(auctions)
+    days = daily["date"].tolist()
+    # taux BCE du jour, ou du dernier jour ouvré précédent
+    idx = pd.Index(sorted(set(days) | set(inr_per_eur.index)))
+    inr = inr_per_eur.reindex(idx).ffill().reindex(days)
+    usd = usd_per_eur.reindex(idx).ffill().reindex(days)
+    eur_kg = daily["avg_inr_kg"].values / inr.values
+    return {
+        "id": "cardamome-encheres",
+        "name": "Cardamome verte : enchères en Inde",
+        "category": "Épices et gousses",
+        "note": "Moyenne du jour pondérée par les quantités vendues, toutes enchères du Spices Board confondues.",
+        "level": 2,
+        "source": {
+            "name": "Spices Board India",
+            "url": "https://indianspices.com/marketing/price/domestic/daily-price",
+            "kind": "Enchère officielle",
+        },
+        "frequency": "quotidienne",
+        "days": days,
+        "inr_kg": _clean(daily["avg_inr_kg"].tolist()),
+        "eur_kg": _clean(list(eur_kg)),
+        "usd_kg": _clean(list(eur_kg * usd.values)),
+        "qty_kg": _clean(daily["qty_sold_kg"].tolist()),
+    }
+
+
+def _change(values: list, back: int):
+    vals = [v for v in values if v is not None]
+    if len(vals) <= back or not vals[-1 - back]:
+        return None
+    return round(vals[-1] / vals[-1 - back] - 1, 4)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cardamom-pages", type=int, default=3)
+    parser.add_argument("--only", help="identifiant d'une seule matière (test)")
+    args = parser.parse_args()
+
+    usd_m = ecb.rates("USD", "M")
+    usd_d = ecb.rates("USD", "D", "2015-01-01")
+    inr_d = ecb.rates("INR", "D", "2015-01-01")
+
+    index = []
+    for m in MATERIALS:
+        if args.only and m["id"] != args.only:
+            continue
+        print("Eurostat :", m["id"])
+        data = build_material(m, usd_m)
+        if not data:
+            continue
+        _write(f"{m['id']}.json", data)
+        t = data["total"]
+        index.append({
+            "id": m["id"], "name": m["name"], "category": m["category"], "level": 3,
+            "frequency": "mensuelle", "source": SOURCE_EUROSTAT["name"],
+            "last_period": data["months"][-1],
+            "eur_kg": next((v for v in reversed(t["eur_kg"]) if v is not None), None),
+            "usd_kg": next((v for v in reversed(t["usd_kg"]) if v is not None), None),
+            "change_1": _change(t["eur_kg"], 1),
+            "change_12": _change(t["eur_kg"], 12),
+            "spark": t["eur_kg"][-36:],
+        })
+
+    c = None
+    if not args.only:
+        print("Spices Board : cardamome")
+        try:
+            c = build_cardamom_auctions(args.cardamom_pages, inr_d, usd_d)
+            _write("cardamome-encheres.json", c)
+        except Exception as exc:  # site lent ou indisponible : on garde la dernière version publiée
+            print("  échec, on garde les données précédentes :", exc)
+            previous = OUT / "cardamome-encheres.json"
+            c = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else None
+    if not args.only and c:
+        index.insert(0, {
+            "id": c["id"], "name": c["name"], "category": c["category"], "level": 2,
+            "frequency": "quotidienne", "source": c["source"]["name"],
+            "last_period": c["days"][-1], "eur_kg": c["eur_kg"][-1], "usd_kg": c["usd_kg"][-1],
+            "change_1": _change(c["eur_kg"], 1), "change_12": None,
+            "spark": c["eur_kg"][-60:],
+        })
+
+    _write("index.json", {
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+        "eur_usd": round(float(usd_d.iloc[-1]), 4),
+        "eur_usd_date": usd_d.index[-1],
+        "materials": index,
+    })
+
+
+if __name__ == "__main__":
+    main()
