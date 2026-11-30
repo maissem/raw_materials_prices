@@ -8,7 +8,7 @@ en euros et en dollars, avec leur historique.
 | Source | Ce qu'on en tire | Fréquence |
 |---|---|---|
 | Eurostat Comext (DS-045409) | Prix moyen à l'import de l'UE (valeur ÷ poids), total et par pays d'origine, depuis 2002 | Mensuelle |
-| Spices Board India | Enchères de petite cardamome (prix moyen du jour pondéré par les quantités) | Quotidienne |
+| Spices Board India | Enchères de petite cardamome (prix moyen du jour pondéré par les quantités), depuis juillet 2019 | Quotidienne |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
@@ -32,7 +32,7 @@ site/             site statique (HTML, CSS, JS, graphiques ECharts)
 ```bash
 pip install -r requirements.txt
 python collect/run.py                       # mise à jour
-python collect/run.py --cardamom-pages 600  # rattrapage de l'historique de la cardamome (lent)
+python collect/backfill_cardamom.py --last 592  # historique de la cardamome (lent, reprend où il s'est arrêté)
 python -m http.server -d site 8000          # puis ouvrir http://localhost:8000
 ```
 
