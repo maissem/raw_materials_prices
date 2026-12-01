@@ -70,9 +70,11 @@ def fetch_code(code: str) -> pd.DataFrame:
     if not rows:
         return pd.DataFrame(columns=["partner", "label", "month", "value_usd", "qty_kg"])
     df = pd.DataFrame(rows[1:], columns=rows[0])
-    df = df[df["UNIT_QY1"].str.upper().isin(["KG", ""]) | df["UNIT_QY1"].isna()]
+    unit = df["UNIT_QY1"].fillna("").str.upper()
+    to_kg = unit.map({"KG": 1.0, "GM": 0.001, "T": 1000.0, "": 1.0})  # la rose est déclarée en grammes
+    df = df[to_kg.notna()].copy()
     df["value_usd"] = pd.to_numeric(df["GEN_VAL_MO"], errors="coerce").fillna(0)
-    df["qty_kg"] = pd.to_numeric(df["GEN_QY1_MO"], errors="coerce").fillna(0)
+    df["qty_kg"] = pd.to_numeric(df["GEN_QY1_MO"], errors="coerce").fillna(0) * to_kg[to_kg.notna()]
     df["label"] = df["CTY_NAME"].map(lambda n: COUNTRY_FR.get(str(n).upper(), str(n).title()))
     df = df.rename(columns={"CTY_CODE": "partner", "time": "month"})
     return df[["partner", "label", "month", "value_usd", "qty_kg"]]

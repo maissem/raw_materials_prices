@@ -110,8 +110,19 @@ US_MATERIALS = [
     {"id": "us-vetiver", "name": "Huile essentielle de vétiver", "codes": ["3301295142"]},
     {"id": "us-ylang", "name": "Huile essentielle d'ylang-ylang (et cananga)", "codes": ["3301295143"]},
     {"id": "us-geranium", "name": "Huile essentielle de géranium", "codes": ["3301295116"]},
-    {"id": "us-jasmin", "name": "Jasmin (huile, absolue)", "codes": ["3301295117"]},
+    {"id": "us-jasmin", "name": "Jasmin (huile, absolue)", "codes": ["3301295117"],
+     "note": ("Prix très variable d'un mois à l'autre : ce code mélange des absolues de jasmin "
+              "(plusieurs milliers de dollars le kilo) et des produits bien moins chers. "
+              "Regardez la tendance sur plusieurs mois plutôt que la variation d'un mois.")},
     {"id": "us-lavande", "name": "Huile essentielle de lavande et lavandin", "codes": ["3301295118"]},
+    {"id": "us-bergamote", "name": "Huile essentielle de bergamote", "codes": ["3301195110"]},
+    {"id": "us-petitgrain", "name": "Huile essentielle de petit-grain", "codes": ["3301295133"]},
+    {"id": "us-iris", "name": "Iris (huile, beurre d'iris)", "codes": ["3301292000"]},
+    {"id": "us-cedre", "name": "Huile essentielle de bois de cèdre", "codes": ["3301295109"]},
+    {"id": "us-girofle", "name": "Huile essentielle de clou de girofle", "codes": ["3301295113"]},
+    {"id": "us-muscade", "name": "Huile essentielle de muscade", "codes": ["3301295125"]},
+    {"id": "us-citronnelle", "name": "Huile essentielle de citronnelle", "codes": ["3301295111"]},
+    {"id": "us-menthe-champs", "name": "Huile de menthe des champs (Mentha arvensis)", "codes": ["3301250010"]},
 ]
 US_CATEGORY = "Huiles essentielles (importations des États-Unis)"
 US_NOTE = ("Prix moyen des importations des États-Unis (valeur en douane ÷ poids), toutes origines et qualités confondues. "

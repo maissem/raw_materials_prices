@@ -184,7 +184,7 @@ def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
     } for code, v in by_value.head(TOP_ORIGINS).items()]
     return {
         "id": m["id"], "name": m["name"], "category": US_CATEGORY, "codes": m["codes"],
-        "note": US_NOTE, "level": 3, "source": SOURCE_CENSUS, "frequency": "mensuelle",
+        "note": (m["note"] + " " + US_NOTE) if m.get("note") else US_NOTE, "level": 3, "source": SOURCE_CENSUS, "frequency": "mensuelle",
         "months": months, "total": _us_prices(total, months, usd_per_eur), "origins": origins,
     }
 
