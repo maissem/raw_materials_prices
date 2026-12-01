@@ -1236,17 +1236,17 @@ partner,month,value_usd,qty_kg,label
 0026,2026-07,0,0.0,Apec
 0026,2026-08,0,0.0,Apec
 0026,2026-09,0,0.0,Apec
-3010,2019-05,4821,75.0,Colombia
-3010,2019-06,0,0.0,Colombia
-3010,2019-07,0,0.0,Colombia
-3010,2019-08,0,0.0,Colombia
-3010,2019-09,0,0.0,Colombia
-3010,2019-10,0,0.0,Colombia
-3010,2019-11,0,0.0,Colombia
-3010,2019-12,0,0.0,Colombia
-3010,2025-10,3614,1.0,Colombia
-3010,2025-11,0,0.0,Colombia
-3010,2025-12,0,0.0,Colombia
+3010,2019-05,4821,75.0,Colombie
+3010,2019-06,0,0.0,Colombie
+3010,2019-07,0,0.0,Colombie
+3010,2019-08,0,0.0,Colombie
+3010,2019-09,0,0.0,Colombie
+3010,2019-10,0,0.0,Colombie
+3010,2019-11,0,0.0,Colombie
+3010,2019-12,0,0.0,Colombie
+3010,2025-10,3614,1.0,Colombie
+3010,2025-11,0,0.0,Colombie
+3010,2025-12,0,0.0,Colombie
 3530,2013-01,47544,1440.0,Paraguay
 3530,2013-02,65511,1980.0,Paraguay
 3530,2013-03,70204,2160.0,Paraguay
@@ -2578,20 +2578,20 @@ partner,month,value_usd,qty_kg,label
 6021,2016-10,0,0.0,Australie
 6021,2016-11,0,0.0,Australie
 6021,2016-12,0,0.0,Australie
-6412,2019-09,10243,50.0,New Caledonia
-6412,2019-10,0,0.0,New Caledonia
-6412,2019-11,0,0.0,New Caledonia
-6412,2019-12,0,0.0,New Caledonia
-6412,2022-03,18566,10.0,New Caledonia
-6412,2022-04,0,0.0,New Caledonia
-6412,2022-05,0,0.0,New Caledonia
-6412,2022-06,0,0.0,New Caledonia
-6412,2022-07,0,0.0,New Caledonia
-6412,2022-08,0,0.0,New Caledonia
-6412,2022-09,0,0.0,New Caledonia
-6412,2022-10,0,0.0,New Caledonia
-6412,2022-11,0,0.0,New Caledonia
-6412,2022-12,0,0.0,New Caledonia
+6412,2019-09,10243,50.0,Nouvelle-Calédonie
+6412,2019-10,0,0.0,Nouvelle-Calédonie
+6412,2019-11,0,0.0,Nouvelle-Calédonie
+6412,2019-12,0,0.0,Nouvelle-Calédonie
+6412,2022-03,18566,10.0,Nouvelle-Calédonie
+6412,2022-04,0,0.0,Nouvelle-Calédonie
+6412,2022-05,0,0.0,Nouvelle-Calédonie
+6412,2022-06,0,0.0,Nouvelle-Calédonie
+6412,2022-07,0,0.0,Nouvelle-Calédonie
+6412,2022-08,0,0.0,Nouvelle-Calédonie
+6412,2022-09,0,0.0,Nouvelle-Calédonie
+6412,2022-10,0,0.0,Nouvelle-Calédonie
+6412,2022-11,0,0.0,Nouvelle-Calédonie
+6412,2022-12,0,0.0,Nouvelle-Calédonie
 6XXX,2016-07,5400,720.0,Australia And Oceania
 6XXX,2016-08,0,0.0,Australia And Oceania
 6XXX,2016-09,0,0.0,Australia And Oceania

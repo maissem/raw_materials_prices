@@ -1384,8 +1384,8 @@ partner,month,value_usd,qty_kg,label
 4280,2025-10,0,0.0,Allemagne
 4280,2025-11,0,0.0,Allemagne
 4280,2025-12,0,0.0,Allemagne
-4370,2020-11,55900,264.0,Hungary
-4370,2020-12,0,0.0,Hungary
+4370,2020-11,55900,264.0,Hongrie
+4370,2020-12,0,0.0,Hongrie
 4419,2013-05,12546,5.0,Suisse
 4419,2013-06,0,0.0,Suisse
 4419,2013-07,0,0.0,Suisse
@@ -1947,14 +1947,14 @@ partner,month,value_usd,qty_kg,label
 6021,2026-07,0,0.0,Australie
 6021,2026-08,0,0.0,Australie
 6021,2026-09,0,0.0,Australie
-6141,2026-02,2640,1.0,New Zealand
-6141,2026-03,0,0.0,New Zealand
-6141,2026-04,0,0.0,New Zealand
-6141,2026-05,0,0.0,New Zealand
-6141,2026-06,0,0.0,New Zealand
-6141,2026-07,0,0.0,New Zealand
-6141,2026-08,2874,1.0,New Zealand
-6141,2026-09,0,0.0,New Zealand
+6141,2026-02,2640,1.0,Nouvelle-Zélande
+6141,2026-03,0,0.0,Nouvelle-Zélande
+6141,2026-04,0,0.0,Nouvelle-Zélande
+6141,2026-05,0,0.0,Nouvelle-Zélande
+6141,2026-06,0,0.0,Nouvelle-Zélande
+6141,2026-07,0,0.0,Nouvelle-Zélande
+6141,2026-08,2874,1.0,Nouvelle-Zélande
+6141,2026-09,0,0.0,Nouvelle-Zélande
 6XXX,2018-04,2850,1.0,Australia And Oceania
 6XXX,2018-05,0,0.0,Australia And Oceania
 6XXX,2018-06,0,0.0,Australia And Oceania

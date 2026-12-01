@@ -1625,28 +1625,28 @@ partner,month,value_usd,qty_kg,label
 2010,2013-10,0,0.0,Mexique
 2010,2013-11,0,0.0,Mexique
 2010,2013-12,0,0.0,Mexique
-2110,2013-07,3360,12.0,El Salvador
-2110,2013-08,0,0.0,El Salvador
-2110,2013-09,0,0.0,El Salvador
-2110,2013-10,0,0.0,El Salvador
-2110,2013-11,0,0.0,El Salvador
-2110,2013-12,0,0.0,El Salvador
-2110,2014-06,5600,15.0,El Salvador
-2110,2014-07,0,0.0,El Salvador
-2110,2014-08,7000,22.0,El Salvador
-2110,2014-09,0,0.0,El Salvador
-2110,2014-10,0,0.0,El Salvador
-2110,2014-11,0,0.0,El Salvador
-2110,2014-12,0,0.0,El Salvador
-2410,2021-04,35721,204.0,Jamaica
-2410,2021-05,0,0.0,Jamaica
-2410,2021-06,0,0.0,Jamaica
-2410,2021-07,0,0.0,Jamaica
-2410,2021-08,0,0.0,Jamaica
-2410,2021-09,0,0.0,Jamaica
-2410,2021-10,0,0.0,Jamaica
-2410,2021-11,0,0.0,Jamaica
-2410,2021-12,0,0.0,Jamaica
+2110,2013-07,3360,12.0,Salvador
+2110,2013-08,0,0.0,Salvador
+2110,2013-09,0,0.0,Salvador
+2110,2013-10,0,0.0,Salvador
+2110,2013-11,0,0.0,Salvador
+2110,2013-12,0,0.0,Salvador
+2110,2014-06,5600,15.0,Salvador
+2110,2014-07,0,0.0,Salvador
+2110,2014-08,7000,22.0,Salvador
+2110,2014-09,0,0.0,Salvador
+2110,2014-10,0,0.0,Salvador
+2110,2014-11,0,0.0,Salvador
+2110,2014-12,0,0.0,Salvador
+2410,2021-04,35721,204.0,Jamaïque
+2410,2021-05,0,0.0,Jamaïque
+2410,2021-06,0,0.0,Jamaïque
+2410,2021-07,0,0.0,Jamaïque
+2410,2021-08,0,0.0,Jamaïque
+2410,2021-09,0,0.0,Jamaïque
+2410,2021-10,0,0.0,Jamaïque
+2410,2021-11,0,0.0,Jamaïque
+2410,2021-12,0,0.0,Jamaïque
 2450,2013-01,227896,1743.0,Haïti
 2450,2013-02,174480,1383.0,Haïti
 2450,2013-03,134962,1115.0,Haïti
@@ -1812,14 +1812,14 @@ partner,month,value_usd,qty_kg,label
 2450,2026-07,1231448,13772.0,Haïti
 2450,2026-08,168000,1882.0,Haïti
 2450,2026-09,1014426,4658.0,Haïti
-2470,2014-05,2217,104.0,Dominican Republic
-2470,2014-06,0,0.0,Dominican Republic
-2470,2014-07,0,0.0,Dominican Republic
-2470,2014-08,0,0.0,Dominican Republic
-2470,2014-09,0,0.0,Dominican Republic
-2470,2014-10,0,0.0,Dominican Republic
-2470,2014-11,0,0.0,Dominican Republic
-2470,2014-12,0,0.0,Dominican Republic
+2470,2014-05,2217,104.0,République dominicaine
+2470,2014-06,0,0.0,République dominicaine
+2470,2014-07,0,0.0,République dominicaine
+2470,2014-08,0,0.0,République dominicaine
+2470,2014-09,0,0.0,République dominicaine
+2470,2014-10,0,0.0,République dominicaine
+2470,2014-11,0,0.0,République dominicaine
+2470,2014-12,0,0.0,République dominicaine
 2XXX,2013-01,227896,1743.0,Central America
 2XXX,2013-02,174480,1383.0,Central America
 2XXX,2013-03,134962,1115.0,Central America
@@ -3025,12 +3025,12 @@ partner,month,value_usd,qty_kg,label
 4XXX,2026-07,167458,1807.0,Europe
 4XXX,2026-08,218219,2858.0,Europe
 4XXX,2026-09,95882,907.0,Europe
-5081,2021-07,10200,114.0,Israel
-5081,2021-08,0,0.0,Israel
-5081,2021-09,0,0.0,Israel
-5081,2021-10,0,0.0,Israel
-5081,2021-11,0,0.0,Israel
-5081,2021-12,0,0.0,Israel
+5081,2021-07,10200,114.0,Israël
+5081,2021-08,0,0.0,Israël
+5081,2021-09,0,0.0,Israël
+5081,2021-10,0,0.0,Israël
+5081,2021-11,0,0.0,Israël
+5081,2021-12,0,0.0,Israël
 5330,2014-11,3350,5.0,Inde
 5330,2014-12,0,0.0,Inde
 5330,2015-05,2513,10.0,Inde
@@ -3629,25 +3629,25 @@ partner,month,value_usd,qty_kg,label
 6021,2016-10,0,0.0,Australie
 6021,2016-11,0,0.0,Australie
 6021,2016-12,0,0.0,Australie
-6412,2020-03,9250,5.0,New Caledonia
-6412,2020-04,0,0.0,New Caledonia
-6412,2020-05,0,0.0,New Caledonia
-6412,2020-06,0,0.0,New Caledonia
-6412,2020-07,0,0.0,New Caledonia
-6412,2020-08,0,0.0,New Caledonia
-6412,2020-09,0,0.0,New Caledonia
-6412,2020-10,0,0.0,New Caledonia
-6412,2020-11,0,0.0,New Caledonia
-6412,2020-12,0,0.0,New Caledonia
-6412,2021-04,10982,123.0,New Caledonia
-6412,2021-05,0,0.0,New Caledonia
-6412,2021-06,11279,126.0,New Caledonia
-6412,2021-07,0,0.0,New Caledonia
-6412,2021-08,0,0.0,New Caledonia
-6412,2021-09,10836,121.0,New Caledonia
-6412,2021-10,0,0.0,New Caledonia
-6412,2021-11,0,0.0,New Caledonia
-6412,2021-12,0,0.0,New Caledonia
+6412,2020-03,9250,5.0,Nouvelle-Calédonie
+6412,2020-04,0,0.0,Nouvelle-Calédonie
+6412,2020-05,0,0.0,Nouvelle-Calédonie
+6412,2020-06,0,0.0,Nouvelle-Calédonie
+6412,2020-07,0,0.0,Nouvelle-Calédonie
+6412,2020-08,0,0.0,Nouvelle-Calédonie
+6412,2020-09,0,0.0,Nouvelle-Calédonie
+6412,2020-10,0,0.0,Nouvelle-Calédonie
+6412,2020-11,0,0.0,Nouvelle-Calédonie
+6412,2020-12,0,0.0,Nouvelle-Calédonie
+6412,2021-04,10982,123.0,Nouvelle-Calédonie
+6412,2021-05,0,0.0,Nouvelle-Calédonie
+6412,2021-06,11279,126.0,Nouvelle-Calédonie
+6412,2021-07,0,0.0,Nouvelle-Calédonie
+6412,2021-08,0,0.0,Nouvelle-Calédonie
+6412,2021-09,10836,121.0,Nouvelle-Calédonie
+6412,2021-10,0,0.0,Nouvelle-Calédonie
+6412,2021-11,0,0.0,Nouvelle-Calédonie
+6412,2021-12,0,0.0,Nouvelle-Calédonie
 6XXX,2016-07,12500,84.0,Australia And Oceania
 6XXX,2016-08,0,0.0,Australia And Oceania
 6XXX,2016-09,0,0.0,Australia And Oceania

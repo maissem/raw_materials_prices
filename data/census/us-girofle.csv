@@ -1765,11 +1765,11 @@ partner,month,value_usd,qty_kg,label
 2050,2019-10,0,0.0,Guatemala
 2050,2019-11,0,0.0,Guatemala
 2050,2019-12,0,0.0,Guatemala
-2110,2018-08,40109,711.0,El Salvador
-2110,2018-09,0,0.0,El Salvador
-2110,2018-10,0,0.0,El Salvador
-2110,2018-11,0,0.0,El Salvador
-2110,2018-12,0,0.0,El Salvador
+2110,2018-08,40109,711.0,Salvador
+2110,2018-09,0,0.0,Salvador
+2110,2018-10,0,0.0,Salvador
+2110,2018-11,0,0.0,Salvador
+2110,2018-12,0,0.0,Salvador
 2450,2017-12,232800,600.0,Haïti
 2450,2018-01,523800,1350.0,Haïti
 2450,2018-02,465600,1200.0,Haïti
@@ -1968,13 +1968,13 @@ partner,month,value_usd,qty_kg,label
 2XXX,2026-07,0,0.0,Central America
 2XXX,2026-08,0,0.0,Central America
 2XXX,2026-09,0,0.0,Central America
-3370,2026-03,139100,13.0,Chile
-3370,2026-04,1070560,70578.0,Chile
-3370,2026-05,561020,27457.0,Chile
-3370,2026-06,454800,39200.0,Chile
-3370,2026-07,0,0.0,Chile
-3370,2026-08,202080,14.0,Chile
-3370,2026-09,300960,18649.0,Chile
+3370,2026-03,139100,13.0,Chili
+3370,2026-04,1070560,70578.0,Chili
+3370,2026-05,561020,27457.0,Chili
+3370,2026-06,454800,39200.0,Chili
+3370,2026-07,0,0.0,Chili
+3370,2026-08,202080,14.0,Chili
+3370,2026-09,300960,18649.0,Chili
 3XXX,2026-03,139100,13.0,South America
 3XXX,2026-04,1070560,70578.0,South America
 3XXX,2026-05,561020,27457.0,South America
@@ -1982,12 +1982,12 @@ partner,month,value_usd,qty_kg,label
 3XXX,2026-07,0,0.0,South America
 3XXX,2026-08,202080,14.0,South America
 3XXX,2026-09,300960,18649.0,South America
-4099,2021-07,8408,200.0,Denmark
-4099,2021-08,0,0.0,Denmark
-4099,2021-09,0,0.0,Denmark
-4099,2021-10,0,0.0,Denmark
-4099,2021-11,0,0.0,Denmark
-4099,2021-12,0,0.0,Denmark
+4099,2021-07,8408,200.0,Danemark
+4099,2021-08,0,0.0,Danemark
+4099,2021-09,0,0.0,Danemark
+4099,2021-10,0,0.0,Danemark
+4099,2021-11,0,0.0,Danemark
+4099,2021-12,0,0.0,Danemark
 4120,2013-02,81662,1900.0,Royaume-Uni
 4120,2013-03,2274,382.0,Royaume-Uni
 4120,2013-04,16270,745.0,Royaume-Uni
@@ -2369,69 +2369,69 @@ partner,month,value_usd,qty_kg,label
 4280,2018-10,3488,25.0,Allemagne
 4280,2018-11,3449,25.0,Allemagne
 4280,2018-12,0,0.0,Allemagne
-4330,2016-07,4858,33.0,Austria
-4330,2016-08,0,0.0,Austria
-4330,2016-09,0,0.0,Austria
-4330,2016-10,0,0.0,Austria
-4330,2016-11,0,0.0,Austria
-4330,2016-12,3657,52.0,Austria
-4330,2023-09,531000,3600.0,Austria
-4330,2023-10,0,0.0,Austria
-4330,2023-11,0,0.0,Austria
-4330,2023-12,0,0.0,Austria
-4330,2024-12,108000,720.0,Austria
-4370,2016-08,2350,54.0,Hungary
-4370,2016-09,0,0.0,Hungary
-4370,2016-10,0,0.0,Hungary
-4370,2016-11,0,0.0,Hungary
-4370,2016-12,0,0.0,Hungary
-4370,2017-04,3182,74.0,Hungary
-4370,2017-05,0,0.0,Hungary
-4370,2017-06,0,0.0,Hungary
-4370,2017-07,2873,67.0,Hungary
-4370,2017-08,4300,100.0,Hungary
-4370,2017-09,0,0.0,Hungary
-4370,2017-10,0,0.0,Hungary
-4370,2017-11,4300,100.0,Hungary
-4370,2017-12,0,0.0,Hungary
-4370,2018-02,17250,330.0,Hungary
-4370,2018-03,0,0.0,Hungary
-4370,2018-04,10750,250.0,Hungary
-4370,2018-05,0,0.0,Hungary
-4370,2018-06,92170,2350.0,Hungary
-4370,2018-07,29240,680.0,Hungary
-4370,2018-08,0,0.0,Hungary
-4370,2018-09,0,0.0,Hungary
-4370,2018-10,0,0.0,Hungary
-4370,2018-11,0,0.0,Hungary
-4370,2018-12,0,0.0,Hungary
-4370,2020-05,8385,195.0,Hungary
-4370,2020-06,0,0.0,Hungary
-4370,2020-07,0,0.0,Hungary
-4370,2020-08,0,0.0,Hungary
-4370,2020-09,0,0.0,Hungary
-4370,2020-10,0,0.0,Hungary
-4370,2020-11,0,0.0,Hungary
-4370,2020-12,0,0.0,Hungary
-4370,2021-05,4300,90.0,Hungary
-4370,2021-06,0,0.0,Hungary
-4370,2021-07,0,0.0,Hungary
-4370,2021-08,0,0.0,Hungary
-4370,2021-09,0,0.0,Hungary
-4370,2021-10,0,0.0,Hungary
-4370,2021-11,0,0.0,Hungary
-4370,2021-12,0,0.0,Hungary
-4370,2022-02,8385,196.0,Hungary
-4370,2022-03,0,0.0,Hungary
-4370,2022-04,0,0.0,Hungary
-4370,2022-05,0,0.0,Hungary
-4370,2022-06,0,0.0,Hungary
-4370,2022-07,0,0.0,Hungary
-4370,2022-08,0,0.0,Hungary
-4370,2022-09,0,0.0,Hungary
-4370,2022-10,0,0.0,Hungary
-4370,2022-11,0,0.0,Hungary
-4370,2022-12,0,0.0,Hungary
+4330,2016-07,4858,33.0,Autriche
+4330,2016-08,0,0.0,Autriche
+4330,2016-09,0,0.0,Autriche
+4330,2016-10,0,0.0,Autriche
+4330,2016-11,0,0.0,Autriche
+4330,2016-12,3657,52.0,Autriche
+4330,2023-09,531000,3600.0,Autriche
+4330,2023-10,0,0.0,Autriche
+4330,2023-11,0,0.0,Autriche
+4330,2023-12,0,0.0,Autriche
+4330,2024-12,108000,720.0,Autriche
+4370,2016-08,2350,54.0,Hongrie
+4370,2016-09,0,0.0,Hongrie
+4370,2016-10,0,0.0,Hongrie
+4370,2016-11,0,0.0,Hongrie
+4370,2016-12,0,0.0,Hongrie
+4370,2017-04,3182,74.0,Hongrie
+4370,2017-05,0,0.0,Hongrie
+4370,2017-06,0,0.0,Hongrie
+4370,2017-07,2873,67.0,Hongrie
+4370,2017-08,4300,100.0,Hongrie
+4370,2017-09,0,0.0,Hongrie
+4370,2017-10,0,0.0,Hongrie
+4370,2017-11,4300,100.0,Hongrie
+4370,2017-12,0,0.0,Hongrie
+4370,2018-02,17250,330.0,Hongrie
+4370,2018-03,0,0.0,Hongrie
+4370,2018-04,10750,250.0,Hongrie
+4370,2018-05,0,0.0,Hongrie
+4370,2018-06,92170,2350.0,Hongrie
+4370,2018-07,29240,680.0,Hongrie
+4370,2018-08,0,0.0,Hongrie
+4370,2018-09,0,0.0,Hongrie
+4370,2018-10,0,0.0,Hongrie
+4370,2018-11,0,0.0,Hongrie
+4370,2018-12,0,0.0,Hongrie
+4370,2020-05,8385,195.0,Hongrie
+4370,2020-06,0,0.0,Hongrie
+4370,2020-07,0,0.0,Hongrie
+4370,2020-08,0,0.0,Hongrie
+4370,2020-09,0,0.0,Hongrie
+4370,2020-10,0,0.0,Hongrie
+4370,2020-11,0,0.0,Hongrie
+4370,2020-12,0,0.0,Hongrie
+4370,2021-05,4300,90.0,Hongrie
+4370,2021-06,0,0.0,Hongrie
+4370,2021-07,0,0.0,Hongrie
+4370,2021-08,0,0.0,Hongrie
+4370,2021-09,0,0.0,Hongrie
+4370,2021-10,0,0.0,Hongrie
+4370,2021-11,0,0.0,Hongrie
+4370,2021-12,0,0.0,Hongrie
+4370,2022-02,8385,196.0,Hongrie
+4370,2022-03,0,0.0,Hongrie
+4370,2022-04,0,0.0,Hongrie
+4370,2022-05,0,0.0,Hongrie
+4370,2022-06,0,0.0,Hongrie
+4370,2022-07,0,0.0,Hongrie
+4370,2022-08,0,0.0,Hongrie
+4370,2022-09,0,0.0,Hongrie
+4370,2022-10,0,0.0,Hongrie
+4370,2022-11,0,0.0,Hongrie
+4370,2022-12,0,0.0,Hongrie
 4419,2013-06,8978,400.0,Suisse
 4419,2013-07,0,0.0,Suisse
 4419,2013-08,0,0.0,Suisse
@@ -3747,73 +3747,73 @@ partner,month,value_usd,qty_kg,label
 6021,2021-10,0,0.0,Australie
 6021,2021-11,0,0.0,Australie
 6021,2021-12,0,0.0,Australie
-6141,2013-02,5634,54.0,New Zealand
-6141,2013-03,0,0.0,New Zealand
-6141,2013-04,30236,296.0,New Zealand
-6141,2013-05,36062,363.0,New Zealand
-6141,2013-06,0,0.0,New Zealand
-6141,2013-07,36062,365.0,New Zealand
-6141,2013-08,0,0.0,New Zealand
-6141,2013-09,0,0.0,New Zealand
-6141,2013-10,0,0.0,New Zealand
-6141,2013-11,0,0.0,New Zealand
-6141,2013-12,0,0.0,New Zealand
-6141,2014-04,53360,533.0,New Zealand
-6141,2014-05,0,0.0,New Zealand
-6141,2014-06,0,0.0,New Zealand
-6141,2014-07,0,0.0,New Zealand
-6141,2014-08,0,0.0,New Zealand
-6141,2014-09,0,0.0,New Zealand
-6141,2014-10,0,0.0,New Zealand
-6141,2014-11,0,0.0,New Zealand
-6141,2014-12,0,0.0,New Zealand
-6141,2015-05,48567,514.0,New Zealand
-6141,2015-06,0,0.0,New Zealand
-6141,2015-07,0,0.0,New Zealand
-6141,2015-08,0,0.0,New Zealand
-6141,2015-09,0,0.0,New Zealand
-6141,2015-10,0,0.0,New Zealand
-6141,2015-11,0,0.0,New Zealand
-6141,2015-12,0,0.0,New Zealand
-6141,2017-04,11020,376.0,New Zealand
-6141,2017-05,48256,500.0,New Zealand
-6141,2017-06,0,0.0,New Zealand
-6141,2017-07,0,0.0,New Zealand
-6141,2017-08,0,0.0,New Zealand
-6141,2017-09,0,0.0,New Zealand
-6141,2017-10,47450,477.0,New Zealand
-6141,2017-11,0,0.0,New Zealand
-6141,2017-12,0,0.0,New Zealand
-6141,2018-06,39169,430.0,New Zealand
-6141,2018-07,0,0.0,New Zealand
-6141,2018-08,0,0.0,New Zealand
-6141,2018-09,0,0.0,New Zealand
-6141,2018-10,0,0.0,New Zealand
-6141,2018-11,0,0.0,New Zealand
-6141,2018-12,0,0.0,New Zealand
-6141,2019-06,18533,180.0,New Zealand
-6141,2019-07,0,0.0,New Zealand
-6141,2019-08,0,0.0,New Zealand
-6141,2019-09,0,0.0,New Zealand
-6141,2019-10,0,0.0,New Zealand
-6141,2019-11,0,0.0,New Zealand
-6141,2019-12,0,0.0,New Zealand
-6141,2020-02,50154,524.0,New Zealand
-6141,2020-03,0,0.0,New Zealand
-6141,2020-04,0,0.0,New Zealand
-6141,2020-05,0,0.0,New Zealand
-6141,2020-06,0,0.0,New Zealand
-6141,2020-07,0,0.0,New Zealand
-6141,2020-08,38389,407.0,New Zealand
-6141,2020-09,0,0.0,New Zealand
-6141,2020-10,0,0.0,New Zealand
-6141,2020-11,0,0.0,New Zealand
-6141,2020-12,0,0.0,New Zealand
-6141,2021-08,15444,156.0,New Zealand
-6141,2021-09,0,0.0,New Zealand
-6141,2021-10,0,0.0,New Zealand
-6141,2021-11,0,0.0,New Zealand
-6141,2021-12,0,0.0,New Zealand
+6141,2013-02,5634,54.0,Nouvelle-Zélande
+6141,2013-03,0,0.0,Nouvelle-Zélande
+6141,2013-04,30236,296.0,Nouvelle-Zélande
+6141,2013-05,36062,363.0,Nouvelle-Zélande
+6141,2013-06,0,0.0,Nouvelle-Zélande
+6141,2013-07,36062,365.0,Nouvelle-Zélande
+6141,2013-08,0,0.0,Nouvelle-Zélande
+6141,2013-09,0,0.0,Nouvelle-Zélande
+6141,2013-10,0,0.0,Nouvelle-Zélande
+6141,2013-11,0,0.0,Nouvelle-Zélande
+6141,2013-12,0,0.0,Nouvelle-Zélande
+6141,2014-04,53360,533.0,Nouvelle-Zélande
+6141,2014-05,0,0.0,Nouvelle-Zélande
+6141,2014-06,0,0.0,Nouvelle-Zélande
+6141,2014-07,0,0.0,Nouvelle-Zélande
+6141,2014-08,0,0.0,Nouvelle-Zélande
+6141,2014-09,0,0.0,Nouvelle-Zélande
+6141,2014-10,0,0.0,Nouvelle-Zélande
+6141,2014-11,0,0.0,Nouvelle-Zélande
+6141,2014-12,0,0.0,Nouvelle-Zélande
+6141,2015-05,48567,514.0,Nouvelle-Zélande
+6141,2015-06,0,0.0,Nouvelle-Zélande
+6141,2015-07,0,0.0,Nouvelle-Zélande
+6141,2015-08,0,0.0,Nouvelle-Zélande
+6141,2015-09,0,0.0,Nouvelle-Zélande
+6141,2015-10,0,0.0,Nouvelle-Zélande
+6141,2015-11,0,0.0,Nouvelle-Zélande
+6141,2015-12,0,0.0,Nouvelle-Zélande
+6141,2017-04,11020,376.0,Nouvelle-Zélande
+6141,2017-05,48256,500.0,Nouvelle-Zélande
+6141,2017-06,0,0.0,Nouvelle-Zélande
+6141,2017-07,0,0.0,Nouvelle-Zélande
+6141,2017-08,0,0.0,Nouvelle-Zélande
+6141,2017-09,0,0.0,Nouvelle-Zélande
+6141,2017-10,47450,477.0,Nouvelle-Zélande
+6141,2017-11,0,0.0,Nouvelle-Zélande
+6141,2017-12,0,0.0,Nouvelle-Zélande
+6141,2018-06,39169,430.0,Nouvelle-Zélande
+6141,2018-07,0,0.0,Nouvelle-Zélande
+6141,2018-08,0,0.0,Nouvelle-Zélande
+6141,2018-09,0,0.0,Nouvelle-Zélande
+6141,2018-10,0,0.0,Nouvelle-Zélande
+6141,2018-11,0,0.0,Nouvelle-Zélande
+6141,2018-12,0,0.0,Nouvelle-Zélande
+6141,2019-06,18533,180.0,Nouvelle-Zélande
+6141,2019-07,0,0.0,Nouvelle-Zélande
+6141,2019-08,0,0.0,Nouvelle-Zélande
+6141,2019-09,0,0.0,Nouvelle-Zélande
+6141,2019-10,0,0.0,Nouvelle-Zélande
+6141,2019-11,0,0.0,Nouvelle-Zélande
+6141,2019-12,0,0.0,Nouvelle-Zélande
+6141,2020-02,50154,524.0,Nouvelle-Zélande
+6141,2020-03,0,0.0,Nouvelle-Zélande
+6141,2020-04,0,0.0,Nouvelle-Zélande
+6141,2020-05,0,0.0,Nouvelle-Zélande
+6141,2020-06,0,0.0,Nouvelle-Zélande
+6141,2020-07,0,0.0,Nouvelle-Zélande
+6141,2020-08,38389,407.0,Nouvelle-Zélande
+6141,2020-09,0,0.0,Nouvelle-Zélande
+6141,2020-10,0,0.0,Nouvelle-Zélande
+6141,2020-11,0,0.0,Nouvelle-Zélande
+6141,2020-12,0,0.0,Nouvelle-Zélande
+6141,2021-08,15444,156.0,Nouvelle-Zélande
+6141,2021-09,0,0.0,Nouvelle-Zélande
+6141,2021-10,0,0.0,Nouvelle-Zélande
+6141,2021-11,0,0.0,Nouvelle-Zélande
+6141,2021-12,0,0.0,Nouvelle-Zélande
 6XXX,2013-02,5634,54.0,Australia And Oceania
 6XXX,2013-03,0,0.0,Australia And Oceania
 6XXX,2013-04,30236,296.0,Australia And Oceania
@@ -4002,18 +4002,18 @@ partner,month,value_usd,qty_kg,label
 7790,2024-10,0,0.0,Kenya
 7790,2024-11,113796,1850.0,Kenya
 7790,2024-12,0,0.0,Kenya
-7830,2017-01,52800,4400.0,Tanzania
-7830,2017-02,0,0.0,Tanzania
-7830,2017-03,0,0.0,Tanzania
-7830,2017-04,0,0.0,Tanzania
-7830,2017-05,0,0.0,Tanzania
-7830,2017-06,0,0.0,Tanzania
-7830,2017-07,0,0.0,Tanzania
-7830,2017-08,0,0.0,Tanzania
-7830,2017-09,85500,11000.0,Tanzania
-7830,2017-10,0,0.0,Tanzania
-7830,2017-11,0,0.0,Tanzania
-7830,2017-12,0,0.0,Tanzania
+7830,2017-01,52800,4400.0,Tanzanie
+7830,2017-02,0,0.0,Tanzanie
+7830,2017-03,0,0.0,Tanzanie
+7830,2017-04,0,0.0,Tanzanie
+7830,2017-05,0,0.0,Tanzanie
+7830,2017-06,0,0.0,Tanzanie
+7830,2017-07,0,0.0,Tanzanie
+7830,2017-08,0,0.0,Tanzanie
+7830,2017-09,85500,11000.0,Tanzanie
+7830,2017-10,0,0.0,Tanzanie
+7830,2017-11,0,0.0,Tanzanie
+7830,2017-12,0,0.0,Tanzanie
 7880,2013-03,312319,20200.0,Madagascar
 7880,2013-04,308798,20100.0,Madagascar
 7880,2013-05,3993,60.0,Madagascar
