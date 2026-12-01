@@ -61,7 +61,7 @@
 
   <script src="app.js"></script>
   <script>
-    const id = new URLSearchParams(location.search).get("id") || "vanille";
+    const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
     const RANGES_DAILY = [["3 mois", 90], ["1 an", 365], ["3 ans", 1095], ["Tout", 0]];
     let d, daily, periods, cur = getCurrency(), rangeIdx = 1;
@@ -82,7 +82,7 @@
         [daily ? "Par rapport à l'enchère précédente" : "Sur 12 mois", `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - 12] || "")}`],
         [daily ? "Quantité vendue ce jour" : "Volume importé ce mois", fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : "UE, hors UE"],
       ];
-      if (daily) tiles.push(["En roupies", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(d.inr_kg[i]) + " ₹/kg", "prix d'origine"]);
+      if (daily && num(d.inr_kg[i]) !== null) tiles.push(["En roupies", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(d.inr_kg[i]) + " ₹/kg", "prix d'origine"]);
       document.getElementById("tiles").innerHTML = tiles.map(([l, v, s]) =>
         `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
     }
@@ -110,7 +110,7 @@
       if (!daily) d.origins.forEach((o, k) => {
         series.push({ name: o.label, type: "line", data: priceArr(o).slice(start), showSymbol: false,
           lineStyle: { width: 2, color: cssVar(SERIES_VARS[k]) }, itemStyle: { color: cssVar(SERIES_VARS[k]) } });
-        selected[o.label] = k === 0;
+        selected[o.label] = k === 0; // ECharts échappe lui-même les noms dans ses infobulles
       });
       const tooltip = {
         trigger: "axis", axisPointer: { type: "line", lineStyle: { color: text2 } },
@@ -152,7 +152,7 @@
         document.getElementById("originsBox").hidden = false;
         document.getElementById("origins").innerHTML = d.origins.map(o => {
           const [v, i] = lastOf(priceArr(o));
-          return `<tr><td>${o.label}</td><td class="num">${fmtPct(o.share).replace("+", "")}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num muted">${i >= 0 ? fmtPeriod(periods[i]) : "–"}</td></tr>`;
+          return `<tr><td>${esc(o.label)}</td><td class="num">${fmtPct(o.share).replace("+", "")}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num muted">${i >= 0 ? fmtPeriod(periods[i]) : "–"}</td></tr>`;
         }).join("");
       }
     }
@@ -161,11 +161,11 @@
 
     loadJSON(`data/${id}.json`).then(data => {
       d = data; daily = !!d.days; periods = daily ? d.days : d.months;
-      document.title = `${d.name} : prix`;
+      document.title = `${d.name} : prix`; // document.title n'interprète pas le HTML
       document.getElementById("title").textContent = d.name;
-      document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${d.frequency}${d.codes ? " · code douanier " + d.codes.join(", ") : ""}</span>`;
-      if (d.note) document.getElementById("note").innerHTML = `<p class="note">${d.note}</p>`;
-      document.getElementById("source").innerHTML = `Source : <a href="${d.source.url}">${d.source.name}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : "Prix = valeur importée ÷ poids importé. Conversion en dollars au taux moyen BCE du mois."}`;
+      document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
+      if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
+      document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : "Prix = valeur importée ÷ poids importé. Conversion en dollars au taux moyen BCE du mois."}`;
       priceChart = echarts.init(document.getElementById("price"));
       qtyChart = echarts.init(document.getElementById("qty"));
       echarts.connect([priceChart, qtyChart]);
@@ -184,7 +184,7 @@
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderCharts);
     }).catch(e => {
       document.getElementById("title").textContent = "Matière introuvable";
-      document.getElementById("note").innerHTML = `<p class="note">${e.message}</p>`;
+      document.getElementById("note").innerHTML = `<p class="note">${esc(e.message)}</p>`;
     });
   </script>
 </body>

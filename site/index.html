@@ -47,12 +47,13 @@
       for (const m of data.materials) (groups[m.category] ||= []).push(m);
       let html = "";
       for (const [cat, items] of Object.entries(groups)) {
-        html += `<tr class="cat"><td colspan="7">${cat}</td></tr>`;
+        html += `<tr class="cat"><td colspan="7">${esc(cat)}</td></tr>`;
         for (const m of items) {
+          if (!safeId(m.id)) continue;
           const page = `matiere.html?id=${m.id}`;
-          const spark = cur === "eur" ? m.spark : m.spark.map(v => v === null ? null : v * data.eur_usd);
+          const spark = cur === "eur" ? m.spark : (m.spark || []).map(v => num(v) === null ? null : v * data.eur_usd);
           html += `<tr>
-            <td><a href="${page}">${m.name}</a></td>
+            <td><a href="${page}">${esc(m.name)}</a></td>
             <td class="hide-sm">${badge(m.level)}</td>
             <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
             <td class="hide-sm muted">${fmtPeriod(m.last_period)}</td>
@@ -70,7 +71,7 @@
       currencyToggle(document.getElementById("cur"), render);
       render(getCurrency());
     }).catch(e => {
-      document.getElementById("rows").innerHTML = `<tr><td colspan="7">Impossible de charger les données (${e.message}).</td></tr>`;
+      document.getElementById("rows").innerHTML = `<tr><td colspan="7">Impossible de charger les données (${esc(e.message)}).</td></tr>`;
     });
   </script>
 </body>

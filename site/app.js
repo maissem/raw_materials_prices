@@ -1,5 +1,20 @@
 // Fonctions partagées par les pages du site.
 
+// Les textes venant des fichiers de données (noms, pays, notes, sources) sont toujours
+// échappés avant d'être insérés dans la page : un contenu piégé chez une source
+// s'affiche alors comme du texte et ne peut pas s'exécuter.
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+// N'accepte que les liens http(s) ; tout le reste (javascript:, data:…) est remplacé par « # ».
+function safeUrl(u) {
+  try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : "#"; } catch { return "#"; }
+}
+// Identifiant de matière : lettres minuscules, chiffres et tirets uniquement.
+function safeId(id) { return /^[a-z0-9-]{1,60}$/.test(id || "") ? id : null; }
+// Nombre ou null : une valeur inattendue dans les données ne peut pas devenir du texte.
+function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
+
 const LEVELS = {
   1: { label: "Cours boursier", cls: "l1" },
   2: { label: "Enchère officielle", cls: "l2" },
@@ -17,18 +32,21 @@ function setCurrency(c) {
 }
 
 function fmtPrice(v, cur) {
-  if (v === null || v === undefined) return "–";
+  v = num(v);
+  if (v === null) return "–";
   const digits = v >= 100 ? 0 : 2;
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: cur.toUpperCase(), maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v) + "/kg";
 }
 function fmtPct(v) {
-  if (v === null || v === undefined) return "–";
+  v = num(v);
+  if (v === null) return "–";
   const s = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" }).format(v);
   return s;
 }
-function pctClass(v) { return v > 0 ? "up" : v < 0 ? "down" : ""; }
+function pctClass(v) { v = num(v); return v > 0 ? "up" : v < 0 ? "down" : ""; }
 function fmtKg(v) {
-  if (v === null || v === undefined) return "–";
+  v = num(v);
+  if (v === null) return "–";
   if (v >= 1e6) return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v / 1e6) + " kt";
   if (v >= 1e3) return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v / 1e3) + " t";
   return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(v) + " kg";
@@ -36,7 +54,7 @@ function fmtKg(v) {
 function fmtPeriod(p) {
   if (/^\d{4}-\d{2}$/.test(p)) { const [y, m] = p.split("-"); return `${MONTHS_FR[+m - 1]} ${y}`; }
   if (/^\d{4}-\d{2}-\d{2}$/.test(p)) { return new Date(p + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }); }
-  return p;
+  return esc(p);
 }
 function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
@@ -46,7 +64,7 @@ function badge(level) {
 }
 
 function sparkline(values, w = 120, h = 32) {
-  const pts = values.map((v, i) => [i, v]).filter(([, v]) => v !== null);
+  const pts = (values || []).map((v, i) => [i, num(v)]).filter(([, v]) => v !== null);
   if (pts.length < 2) return "";
   const ys = pts.map(p => p[1]);
   const min = Math.min(...ys), max = Math.max(...ys);
