@@ -17,7 +17,14 @@ MATERIALS = [
         "name": "Vanille (gousses)",
         "category": "Épices et gousses",
         "codes": ["090510", "090500"],
-        "note": "Gousses entières. La très grande majorité vient de Madagascar.",
+        "note": (
+            "Gousses entières, venant en très grande majorité de Madagascar. "
+            "Ce prix est la moyenne de toute la vanille importée par l'Europe, toutes qualités confondues : "
+            "il est en général plus bas que les prix cités par les négociants ou la presse, "
+            "qui portent souvent sur la vanille de belle qualité. "
+            "Les importations d'un mois reflétant des contrats signés plus tôt, "
+            "les pics y apparaissent aussi plus tard et moins hauts."
+        ),
     },
     {
         "id": "vanilline",
