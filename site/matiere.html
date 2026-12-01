@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js"></script>
+  <script src="vendor/echarts-5.5.1.min.js"></script>
 </head>
 <body>
   <header class="site"><div class="wrap">
@@ -97,6 +97,7 @@
     }
 
     function renderCharts() {
+      if (!priceChart) return; // bibliothèque de graphiques indisponible : on garde chiffres et tableaux
       const start = windowStart();
       const x = periods.slice(start);
       const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
@@ -166,9 +167,13 @@
       document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
       if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
       document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : "Prix = valeur importée ÷ poids importé. Conversion en dollars au taux moyen BCE du mois."}`;
-      priceChart = echarts.init(document.getElementById("price"));
-      qtyChart = echarts.init(document.getElementById("qty"));
-      echarts.connect([priceChart, qtyChart]);
+      if (typeof echarts !== "undefined") {
+        priceChart = echarts.init(document.getElementById("price"));
+        qtyChart = echarts.init(document.getElementById("qty"));
+        echarts.connect([priceChart, qtyChart]);
+      } else {
+        document.querySelectorAll(".card").forEach(c => { c.innerHTML = '<p class="muted">Graphique indisponible pour le moment. Les données sont dans le tableau ci-dessous.</p>'; });
+      }
       currencyToggle(document.getElementById("cur"), c => { cur = c; renderAll(); });
       const rangeEl = document.getElementById("range");
       const ranges = daily ? RANGES_DAILY : RANGES;
@@ -180,7 +185,7 @@
         renderCharts();
       });
       renderAll();
-      addEventListener("resize", () => { priceChart.resize(); qtyChart.resize(); });
+      addEventListener("resize", () => { if (priceChart) { priceChart.resize(); qtyChart.resize(); } });
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderCharts);
     }).catch(e => {
       document.getElementById("title").textContent = "Matière introuvable";
