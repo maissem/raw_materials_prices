@@ -13,10 +13,11 @@ from pathlib import Path
 
 import pandas as pd
 
+import census
 import ecb
 import eurostat
 import spices_board
-from materials import MATERIALS
+from materials import MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -139,6 +140,69 @@ def _change(values: list, back: int):
     return round(vals[-1] / vals[-1 - back] - 1, 4)
 
 
+SOURCE_CENSUS = {
+    "name": "US Census Bureau, International Trade",
+    "url": "https://www.census.gov/foreign-trade/data/index.html",
+    "kind": "Prix moyen à l'import",
+}
+
+
+def _us_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) -> dict:
+    s = df.set_index("month").reindex(months)
+    usd = (s["value_usd"] / s["qty_kg"]).where(s["qty_kg"] >= MIN_QTY_KG)
+    eur = usd / usd_per_eur.reindex(months)
+    return {"eur_kg": _clean(eur.tolist()), "usd_kg": _clean(usd.tolist()), "qty_kg": _clean(s["qty_kg"].tolist())}
+
+
+def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
+    df = census.fetch_material(m["codes"])
+    if df.empty:
+        return {}
+    path = RAW / "census" / f"{m['id']}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.sort_values(["partner", "month"]).to_csv(path, index=False)
+
+    total = df[(df["partner"] == census.TOTAL) & (df["qty_kg"] > 0)]
+    if total.empty:  # pas de ligne « total » : on additionne les pays
+        total = (df[df["partner"].map(census.is_country)]
+                 .groupby("month", as_index=False)[["value_usd", "qty_kg"]].sum())
+        total = total[total["qty_kg"] > 0]
+    if total.empty:
+        return {}
+    months = [mo for mo in sorted(total["month"].unique()) if mo in usd_per_eur.index]
+    if not months:
+        return {}
+    start = months[-24] if len(months) >= 24 else months[0]
+    recent = df[(df["month"] >= start) & df["partner"].map(census.is_country)]
+    by_value = recent.groupby("partner")["value_usd"].sum().sort_values(ascending=False)
+    labels = df.drop_duplicates("partner").set_index("partner")["label"]
+    total_recent = by_value.sum()
+    origins = [{
+        "code": code, "label": labels.get(code, code),
+        "share": round(v / total_recent, 4) if total_recent else None,
+        **_us_prices(df[df["partner"] == code], months, usd_per_eur),
+    } for code, v in by_value.head(TOP_ORIGINS).items()]
+    return {
+        "id": m["id"], "name": m["name"], "category": US_CATEGORY, "codes": m["codes"],
+        "note": US_NOTE, "level": 3, "source": SOURCE_CENSUS, "frequency": "mensuelle",
+        "months": months, "total": _us_prices(total, months, usd_per_eur), "origins": origins,
+    }
+
+
+def _index_row(data: dict) -> dict:
+    t = data["total"]
+    return {
+        "id": data["id"], "name": data["name"], "category": data["category"], "level": 3,
+        "frequency": "mensuelle", "source": data["source"]["name"],
+        "last_period": data["months"][-1],
+        "eur_kg": next((v for v in reversed(t["eur_kg"]) if v is not None), None),
+        "usd_kg": next((v for v in reversed(t["usd_kg"]) if v is not None), None),
+        "change_1": _change(t["eur_kg"], 1),
+        "change_12": _change(t["eur_kg"], 12),
+        "spark": t["eur_kg"][-36:],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cardamom-pages", type=int, default=3)
@@ -169,6 +233,34 @@ def main() -> None:
             "change_12": _change(t["eur_kg"], 12),
             "spark": t["eur_kg"][-36:],
         })
+
+    if census._key() and (not args.only or args.only.startswith("us-")):
+        try:
+            codes = census.discover()
+            (RAW / "census").mkdir(parents=True, exist_ok=True)
+            codes.to_csv(RAW / "census" / "codes_3301.csv", index=False)
+        except Exception as exc:
+            print("Census : liste des codes indisponible :", exc)
+        for m in US_MATERIALS:
+            if args.only and m["id"] != args.only:
+                continue
+            print("Census :", m["id"])
+            try:
+                data = build_us_material(m, usd_m)
+            except Exception as exc:  # une huile en échec ne bloque pas les autres
+                print("  échec :", exc)
+                continue
+            if data:
+                _write(f"{m['id']}.json", data)
+                index.append(_index_row(data))
+            else:
+                print("  aucune donnée pour", m["codes"])
+    elif not args.only:
+        print("Census : pas de clé CENSUS_API_KEY, huiles américaines ignorées")
+        for m in US_MATERIALS:  # on garde les pages déjà publiées
+            prev = OUT / f"{m['id']}.json"
+            if prev.exists():
+                index.append(_index_row(json.loads(prev.read_text(encoding="utf-8"))))
 
     c = None
     if not args.only:

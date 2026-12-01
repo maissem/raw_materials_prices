@@ -28,6 +28,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Collecte des données
         if: github.event_name != 'push'
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: python collect/run.py
       - name: Enregistrer les nouvelles données
         if: github.event_name != 'push'

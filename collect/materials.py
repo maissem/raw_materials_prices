@@ -98,3 +98,21 @@ MATERIALS = [
         "codes": ["090811", "090810"],
     },
 ]
+
+# Huiles suivies grâce aux douanes américaines (codes HTS d'importation à 10 chiffres).
+# Les codes sans données sont simplement ignorés ; la liste complète des codes trouvés
+# est enregistrée dans data/census/codes_3301.csv à chaque mise à jour.
+US_MATERIALS = [
+    {"id": "us-patchouli", "name": "Huile essentielle de patchouli", "codes": ["3301295129"]},
+    {"id": "us-rose", "name": "Huile essentielle de rose", "codes": ["3301295135"]},
+    {"id": "us-romarin", "name": "Huile essentielle de romarin", "codes": ["3301295137"]},
+    {"id": "us-santal", "name": "Huile essentielle de santal", "codes": ["3301295139"]},
+    {"id": "us-vetiver", "name": "Huile essentielle de vétiver", "codes": ["3301295142"]},
+    {"id": "us-ylang", "name": "Huile essentielle d'ylang-ylang (et cananga)", "codes": ["3301295143"]},
+    {"id": "us-geranium", "name": "Huile essentielle de géranium", "codes": ["3301295116"]},
+    {"id": "us-jasmin", "name": "Jasmin (huile, absolue)", "codes": ["3301295117"]},
+    {"id": "us-lavande", "name": "Huile essentielle de lavande et lavandin", "codes": ["3301295118"]},
+]
+US_CATEGORY = "Huiles essentielles (importations des États-Unis)"
+US_NOTE = ("Prix moyen des importations des États-Unis (valeur en douane ÷ poids), toutes origines et qualités confondues. "
+           "Les douanes américaines distinguent cette huile, contrairement aux douanes européennes.")
