@@ -28,6 +28,17 @@ COUNTRY_FR = {
     "MAYOTTE": "Mayotte", "REUNION": "La Réunion", "JAVA": "Java", "PARAGUAY": "Paraguay",
     "ARGENTINA": "Argentine", "JAPAN": "Japon", "KOREA, SOUTH": "Corée du Sud", "TAIWAN": "Taïwan",
     "BELGIUM": "Belgique", "IRELAND": "Irlande", "PORTUGAL": "Portugal", "GREECE": "Grèce",
+    "DOMINICAN REPUBLIC": "République dominicaine", "NEW ZEALAND": "Nouvelle-Zélande", "GUATEMALA": "Guatemala",
+    "EL SALVADOR": "Salvador", "PERU": "Pérou", "COLOMBIA": "Colombie", "ECUADOR": "Équateur",
+    "HONG KONG": "Hong Kong", "MALAYSIA": "Malaisie", "THAILAND": "Thaïlande", "PHILIPPINES": "Philippines",
+    "PAKISTAN": "Pakistan", "NEPAL": "Népal", "BANGLADESH": "Bangladesh", "KENYA": "Kenya", "TANZANIA": "Tanzanie",
+    "UGANDA": "Ouganda", "ISRAEL": "Israël", "RUSSIA": "Russie", "UKRAINE": "Ukraine", "POLAND": "Pologne",
+    "HUNGARY": "Hongrie", "AUSTRIA": "Autriche", "DENMARK": "Danemark", "SWEDEN": "Suède", "NORWAY": "Norvège",
+    "CHILE": "Chili", "URUGUAY": "Uruguay", "HONDURAS": "Honduras", "COSTA RICA": "Costa Rica", "JAMAICA": "Jamaïque",
+    "NEW CALEDONIA": "Nouvelle-Calédonie", "FIJI": "Fidji", "PAPUA NEW GUINEA": "Papouasie-Nouvelle-Guinée",
+    "UNITED ARAB EMIRATES": "Émirats arabes unis", "SAUDI ARABIA": "Arabie saoudite", "ALBANIA": "Albanie",
+    "UZBEKISTAN": "Ouzbékistan", "AZERBAIJAN": "Azerbaïdjan", "GHANA": "Ghana", "NIGERIA": "Nigeria",
+    "ETHIOPIA": "Éthiopie", "SOMALIA": "Somalie", "OMAN": "Oman", "CAMBODIA": "Cambodge", "LAOS": "Laos",
 }
 
 

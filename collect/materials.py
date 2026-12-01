@@ -104,9 +104,11 @@ MATERIALS = [
 # est enregistrée dans data/census/codes_3301.csv à chaque mise à jour.
 US_MATERIALS = [
     {"id": "us-patchouli", "name": "Huile essentielle de patchouli", "codes": ["3301295129"]},
-    {"id": "us-rose", "name": "Huile essentielle de rose", "codes": ["3301295135"]},
+    {"id": "us-rose", "name": "Huile essentielle de rose", "codes": ["3301295135"],
+     "note": ("Ce code mélange des huiles de rose très chères (plusieurs milliers de dollars le kilo) et des produits beaucoup moins chers déclarés sous le même code. La moyenne toutes origines est donc trompeuse : comparez plutôt les pays d'origine dans le graphique (France, Turquie, Bulgarie…).")},
     {"id": "us-romarin", "name": "Huile essentielle de romarin", "codes": ["3301295137"]},
-    {"id": "us-santal", "name": "Huile essentielle de santal", "codes": ["3301295139"]},
+    {"id": "us-santal", "name": "Huile essentielle de santal", "codes": ["3301295139"],
+     "note": ("Deux produits très différents partagent ce code : le santal d'Australie (environ 900 $/kg) et l'« amyris », souvent appelé santal des Antilles, venu surtout de République dominicaine (environ 40 $/kg). Comparez les pays d'origine plutôt que la moyenne.")},
     {"id": "us-vetiver", "name": "Huile essentielle de vétiver", "codes": ["3301295142"]},
     {"id": "us-ylang", "name": "Huile essentielle d'ylang-ylang (et cananga)", "codes": ["3301295143"]},
     {"id": "us-geranium", "name": "Huile essentielle de géranium", "codes": ["3301295116"]},
@@ -117,7 +119,8 @@ US_MATERIALS = [
     {"id": "us-lavande", "name": "Huile essentielle de lavande et lavandin", "codes": ["3301295118"]},
     {"id": "us-bergamote", "name": "Huile essentielle de bergamote", "codes": ["3301195110"]},
     {"id": "us-petitgrain", "name": "Huile essentielle de petit-grain", "codes": ["3301295133"]},
-    {"id": "us-iris", "name": "Iris (huile, beurre d'iris)", "codes": ["3301292000"]},
+    {"id": "us-iris", "name": "Iris (huile, beurre d'iris)", "codes": ["3301292000"],
+     "note": ("Les importations depuis la France correspondent aux produits d'iris de parfumerie (plusieurs milliers de dollars le kilo). D'autres origines déclarent de gros volumes à très bas prix sous ce code, ce qui écrase la moyenne : regardez la courbe de la France.")},
     {"id": "us-cedre", "name": "Huile essentielle de bois de cèdre", "codes": ["3301295109"]},
     {"id": "us-girofle", "name": "Huile essentielle de clou de girofle", "codes": ["3301295113"]},
     {"id": "us-muscade", "name": "Huile essentielle de muscade", "codes": ["3301295125"]},
