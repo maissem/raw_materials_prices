@@ -1,0 +1,5727 @@
+partner,month,value_usd,qty_kg,label
+-,2013-01,528613,9350.0,Total For All Countries
+-,2013-02,437554,7244.0,Total For All Countries
+-,2013-03,600869,9517.0,Total For All Countries
+-,2013-04,455706,26487.0,Total For All Countries
+-,2013-05,857829,33459.0,Total For All Countries
+-,2013-06,426485,24901.0,Total For All Countries
+-,2013-07,483568,33966.0,Total For All Countries
+-,2013-08,261106,4333.0,Total For All Countries
+-,2013-09,463259,9601.0,Total For All Countries
+-,2013-10,426154,9696.0,Total For All Countries
+-,2013-11,561806,8395.0,Total For All Countries
+-,2013-12,128929,5963.0,Total For All Countries
+-,2014-01,548226,9160.0,Total For All Countries
+-,2014-02,498350,10454.0,Total For All Countries
+-,2014-03,430679,9319.0,Total For All Countries
+-,2014-04,490945,8159.0,Total For All Countries
+-,2014-05,844209,31109.0,Total For All Countries
+-,2014-06,595105,8239.0,Total For All Countries
+-,2014-07,690767,27183.0,Total For All Countries
+-,2014-08,510188,12001.0,Total For All Countries
+-,2014-09,459768,25943.0,Total For All Countries
+-,2014-10,518190,10906.0,Total For All Countries
+-,2014-11,436605,6624.0,Total For All Countries
+-,2014-12,260558,28957.0,Total For All Countries
+-,2015-01,469727,8265.0,Total For All Countries
+-,2015-02,462907,10825.0,Total For All Countries
+-,2015-03,507171,8476.0,Total For All Countries
+-,2015-04,874571,15615.0,Total For All Countries
+-,2015-05,465342,12270.0,Total For All Countries
+-,2015-06,561572,10530.0,Total For All Countries
+-,2015-07,1085210,25591.0,Total For All Countries
+-,2015-08,712302,9133.0,Total For All Countries
+-,2015-09,694035,33262.0,Total For All Countries
+-,2015-10,669016,48149.0,Total For All Countries
+-,2015-11,482204,10486.0,Total For All Countries
+-,2015-12,747856,39205.0,Total For All Countries
+-,2016-01,535437,12591.0,Total For All Countries
+-,2016-02,650241,15715.0,Total For All Countries
+-,2016-03,799996,17827.0,Total For All Countries
+-,2016-04,678490,34560.0,Total For All Countries
+-,2016-05,1204817,58789.0,Total For All Countries
+-,2016-06,669739,19963.0,Total For All Countries
+-,2016-07,1285916,19073.0,Total For All Countries
+-,2016-08,792782,19408.0,Total For All Countries
+-,2016-09,1029826,21087.0,Total For All Countries
+-,2016-10,618099,35727.0,Total For All Countries
+-,2016-11,865072,20684.0,Total For All Countries
+-,2016-12,668670,31517.0,Total For All Countries
+-,2017-01,645067,15309.0,Total For All Countries
+-,2017-02,811844,21626.0,Total For All Countries
+-,2017-03,587036,9946.0,Total For All Countries
+-,2017-04,589134,11560.0,Total For All Countries
+-,2017-05,1116653,24226.0,Total For All Countries
+-,2017-06,1093786,47071.0,Total For All Countries
+-,2017-07,964306,33234.0,Total For All Countries
+-,2017-08,686218,13718.0,Total For All Countries
+-,2017-09,672707,15037.0,Total For All Countries
+-,2017-10,987301,31119.0,Total For All Countries
+-,2017-11,593862,29501.0,Total For All Countries
+-,2017-12,230348,6468.0,Total For All Countries
+-,2018-01,683701,20446.0,Total For All Countries
+-,2018-02,542214,9652.0,Total For All Countries
+-,2018-03,838716,46447.0,Total For All Countries
+-,2018-04,1066917,31714.0,Total For All Countries
+-,2018-05,525859,10016.0,Total For All Countries
+-,2018-06,754490,18683.0,Total For All Countries
+-,2018-07,752334,51414.0,Total For All Countries
+-,2018-08,1164682,46013.0,Total For All Countries
+-,2018-09,1238386,111255.0,Total For All Countries
+-,2018-10,719496,28049.0,Total For All Countries
+-,2018-11,519722,5565.0,Total For All Countries
+-,2018-12,873458,41728.0,Total For All Countries
+-,2019-01,1079370,21035.0,Total For All Countries
+-,2019-02,326861,6094.0,Total For All Countries
+-,2019-03,808912,40787.0,Total For All Countries
+-,2019-04,1355455,36007.0,Total For All Countries
+-,2019-05,939805,24232.0,Total For All Countries
+-,2019-06,620292,16881.0,Total For All Countries
+-,2019-07,1096918,32399.0,Total For All Countries
+-,2019-08,971116,31083.0,Total For All Countries
+-,2019-09,656308,22250.0,Total For All Countries
+-,2019-10,812604,32598.0,Total For All Countries
+-,2019-11,1064339,31903.0,Total For All Countries
+-,2019-12,455207,14768.0,Total For All Countries
+-,2020-01,426110,11807.0,Total For All Countries
+-,2020-02,474512,9455.0,Total For All Countries
+-,2020-03,563832,15379.0,Total For All Countries
+-,2020-04,375796,7848.0,Total For All Countries
+-,2020-05,595090,22499.0,Total For All Countries
+-,2020-06,518573,16943.0,Total For All Countries
+-,2020-07,914636,26093.0,Total For All Countries
+-,2020-08,481790,7437.0,Total For All Countries
+-,2020-09,1101447,30902.0,Total For All Countries
+-,2020-10,747372,69846.0,Total For All Countries
+-,2020-11,189126,3528.0,Total For All Countries
+-,2020-12,1103922,75646.0,Total For All Countries
+-,2021-01,364319,8525.0,Total For All Countries
+-,2021-02,497851,10734.0,Total For All Countries
+-,2021-03,536013,12267.0,Total For All Countries
+-,2021-04,500270,13052.0,Total For All Countries
+-,2021-05,611435,19698.0,Total For All Countries
+-,2021-06,877912,60706.0,Total For All Countries
+-,2021-07,561118,12154.0,Total For All Countries
+-,2021-08,371734,14064.0,Total For All Countries
+-,2021-09,790292,32839.0,Total For All Countries
+-,2021-10,168998,1906.0,Total For All Countries
+-,2021-11,755912,20313.0,Total For All Countries
+-,2021-12,329042,7005.0,Total For All Countries
+-,2022-01,661370,11782.0,Total For All Countries
+-,2022-02,400214,11286.0,Total For All Countries
+-,2022-03,385738,31502.0,Total For All Countries
+-,2022-04,320642,6039.0,Total For All Countries
+-,2022-05,243892,5462.0,Total For All Countries
+-,2022-06,337209,5193.0,Total For All Countries
+-,2022-07,743010,16971.0,Total For All Countries
+-,2022-08,952200,45975.0,Total For All Countries
+-,2022-09,840566,22875.0,Total For All Countries
+-,2022-10,393234,27249.0,Total For All Countries
+-,2022-11,364194,9635.0,Total For All Countries
+-,2022-12,344523,8162.0,Total For All Countries
+-,2023-01,325147,7612.0,Total For All Countries
+-,2023-02,425117,9033.0,Total For All Countries
+-,2023-03,652476,6315.0,Total For All Countries
+-,2023-04,385637,28085.0,Total For All Countries
+-,2023-05,659122,18673.0,Total For All Countries
+-,2023-06,1326249,19336.0,Total For All Countries
+-,2023-07,259510,6547.0,Total For All Countries
+-,2023-08,811084,19039.0,Total For All Countries
+-,2023-09,300157,6611.0,Total For All Countries
+-,2023-10,217922,4022.0,Total For All Countries
+-,2023-11,383676,8224.0,Total For All Countries
+-,2023-12,444465,8822.0,Total For All Countries
+-,2024-01,430734,9777.0,Total For All Countries
+-,2024-02,230293,24260.0,Total For All Countries
+-,2024-03,444166,8632.0,Total For All Countries
+-,2024-04,554341,13603.0,Total For All Countries
+-,2024-05,525490,13036.0,Total For All Countries
+-,2024-06,959664,18086.0,Total For All Countries
+-,2024-07,806324,23870.0,Total For All Countries
+-,2024-08,455793,11712.0,Total For All Countries
+-,2024-09,513376,29906.0,Total For All Countries
+-,2024-10,603530,11736.0,Total For All Countries
+-,2024-11,411246,11090.0,Total For All Countries
+-,2024-12,308354,8267.0,Total For All Countries
+-,2025-01,253009,3849.0,Total For All Countries
+-,2025-02,343510,8856.0,Total For All Countries
+-,2025-03,431447,10383.0,Total For All Countries
+-,2025-04,281609,7606.0,Total For All Countries
+-,2025-05,547442,15502.0,Total For All Countries
+-,2025-06,267182,4616.0,Total For All Countries
+-,2025-07,643611,11326.0,Total For All Countries
+-,2025-08,260009,7389.0,Total For All Countries
+-,2025-09,401090,10856.0,Total For All Countries
+-,2025-10,728304,13973.0,Total For All Countries
+-,2025-11,354628,22527.0,Total For All Countries
+-,2025-12,609104,12051.0,Total For All Countries
+-,2026-01,216252,4059.0,Total For All Countries
+-,2026-02,552268,14809.0,Total For All Countries
+-,2026-03,541653,7883.0,Total For All Countries
+-,2026-04,1011743,21476.0,Total For All Countries
+-,2026-05,305786,6489.0,Total For All Countries
+-,2026-06,893353,10966.0,Total For All Countries
+-,2026-07,386928,10027.0,Total For All Countries
+-,2026-08,832112,26371.0,Total For All Countries
+-,2026-09,1087022,17357.0,Total For All Countries
+0001,2014-09,22000,80.0,Opec
+0001,2014-10,0,0.0,Opec
+0001,2014-11,0,0.0,Opec
+0001,2014-12,0,0.0,Opec
+0001,2017-06,4000,2.0,Opec
+0001,2017-07,0,0.0,Opec
+0001,2017-08,0,0.0,Opec
+0001,2017-09,0,0.0,Opec
+0001,2017-10,0,0.0,Opec
+0001,2017-11,0,0.0,Opec
+0001,2017-12,0,0.0,Opec
+0003,2013-01,249700,4560.0,European Union
+0003,2013-02,252031,2360.0,European Union
+0003,2013-03,258982,2788.0,European Union
+0003,2013-04,237704,4916.0,European Union
+0003,2013-05,184453,2706.0,European Union
+0003,2013-06,208990,3443.0,European Union
+0003,2013-07,210170,4046.0,European Union
+0003,2013-08,185151,2113.0,European Union
+0003,2013-09,286991,4822.0,European Union
+0003,2013-10,223205,4244.0,European Union
+0003,2013-11,234383,2388.0,European Union
+0003,2013-12,122870,5409.0,European Union
+0003,2014-01,208808,3007.0,European Union
+0003,2014-02,291194,4171.0,European Union
+0003,2014-03,232734,5008.0,European Union
+0003,2014-04,359200,4459.0,European Union
+0003,2014-05,415861,4278.0,European Union
+0003,2014-06,363078,3781.0,European Union
+0003,2014-07,417439,6560.0,European Union
+0003,2014-08,289799,6027.0,European Union
+0003,2014-09,263275,3734.0,European Union
+0003,2014-10,380196,6946.0,European Union
+0003,2014-11,283994,5011.0,European Union
+0003,2014-12,88915,1637.0,European Union
+0003,2015-01,361404,5305.0,European Union
+0003,2015-02,409699,10548.0,European Union
+0003,2015-03,378036,4075.0,European Union
+0003,2015-04,486863,6601.0,European Union
+0003,2015-05,363315,8925.0,European Union
+0003,2015-06,403640,6490.0,European Union
+0003,2015-07,750630,19266.0,European Union
+0003,2015-08,571526,5929.0,European Union
+0003,2015-09,518371,9071.0,European Union
+0003,2015-10,529268,20783.0,European Union
+0003,2015-11,380889,7251.0,European Union
+0003,2015-12,223319,9834.0,European Union
+0003,2016-01,297203,4507.0,European Union
+0003,2016-02,454536,9693.0,European Union
+0003,2016-03,665740,13685.0,European Union
+0003,2016-04,468424,4886.0,European Union
+0003,2016-05,777057,24226.0,European Union
+0003,2016-06,451130,14654.0,European Union
+0003,2016-07,1091889,14638.0,European Union
+0003,2016-08,630352,14495.0,European Union
+0003,2016-09,783838,14523.0,European Union
+0003,2016-10,551208,12587.0,European Union
+0003,2016-11,539827,12155.0,European Union
+0003,2016-12,443860,7534.0,European Union
+0003,2017-01,476337,10215.0,European Union
+0003,2017-02,589175,13652.0,European Union
+0003,2017-03,442485,5696.0,European Union
+0003,2017-04,380758,5914.0,European Union
+0003,2017-05,835819,12823.0,European Union
+0003,2017-06,859871,20838.0,European Union
+0003,2017-07,702196,23831.0,European Union
+0003,2017-08,477149,7299.0,European Union
+0003,2017-09,536294,10985.0,European Union
+0003,2017-10,655219,19199.0,European Union
+0003,2017-11,574689,29379.0,European Union
+0003,2017-12,179748,4368.0,European Union
+0003,2018-01,416440,9242.0,European Union
+0003,2018-02,320077,3166.0,European Union
+0003,2018-03,399774,6665.0,European Union
+0003,2018-04,472469,9254.0,European Union
+0003,2018-05,339102,2897.0,European Union
+0003,2018-06,447684,7750.0,European Union
+0003,2018-07,243729,7260.0,European Union
+0003,2018-08,671314,14147.0,European Union
+0003,2018-09,752146,17804.0,European Union
+0003,2018-10,164970,2673.0,European Union
+0003,2018-11,455424,4892.0,European Union
+0003,2018-12,506270,6314.0,European Union
+0003,2019-01,611081,8083.0,European Union
+0003,2019-02,191067,2804.0,European Union
+0003,2019-03,548809,14193.0,European Union
+0003,2019-04,723332,19708.0,European Union
+0003,2019-05,307950,7140.0,European Union
+0003,2019-06,335279,9042.0,European Union
+0003,2019-07,242196,6900.0,European Union
+0003,2019-08,684129,21949.0,European Union
+0003,2019-09,272094,7961.0,European Union
+0003,2019-10,324651,4815.0,European Union
+0003,2019-11,199611,2636.0,European Union
+0003,2019-12,62704,1637.0,European Union
+0003,2020-01,115551,2452.0,European Union
+0003,2020-02,242188,3413.0,European Union
+0003,2020-03,154230,1338.0,European Union
+0003,2020-04,338842,7630.0,European Union
+0003,2020-05,284169,8440.0,European Union
+0003,2020-06,227099,7068.0,European Union
+0003,2020-07,332171,8192.0,European Union
+0003,2020-08,198773,2317.0,European Union
+0003,2020-09,223910,6283.0,European Union
+0003,2020-10,382051,10415.0,European Union
+0003,2020-11,99167,965.0,European Union
+0003,2020-12,458039,25725.0,European Union
+0003,2021-01,285125,6454.0,European Union
+0003,2021-02,178691,1490.0,European Union
+0003,2021-03,293086,5848.0,European Union
+0003,2021-04,177104,2995.0,European Union
+0003,2021-05,202470,8315.0,European Union
+0003,2021-06,611487,54472.0,European Union
+0003,2021-07,299484,5107.0,European Union
+0003,2021-08,143758,2711.0,European Union
+0003,2021-09,469784,23307.0,European Union
+0003,2021-10,124386,1406.0,European Union
+0003,2021-11,545204,12972.0,European Union
+0003,2021-12,153053,2741.0,European Union
+0003,2022-01,332877,4575.0,European Union
+0003,2022-02,173192,3674.0,European Union
+0003,2022-03,153611,2263.0,European Union
+0003,2022-04,210587,2610.0,European Union
+0003,2022-05,83977,1219.0,European Union
+0003,2022-06,222386,3066.0,European Union
+0003,2022-07,325534,7505.0,European Union
+0003,2022-08,205236,4049.0,European Union
+0003,2022-09,234391,6126.0,European Union
+0003,2022-10,205405,4565.0,European Union
+0003,2022-11,201132,5268.0,European Union
+0003,2022-12,189965,3899.0,European Union
+0003,2023-01,171018,3487.0,European Union
+0003,2023-02,360060,5396.0,European Union
+0003,2023-03,442332,2768.0,European Union
+0003,2023-04,123319,1264.0,European Union
+0003,2023-05,324997,5144.0,European Union
+0003,2023-06,201662,4238.0,European Union
+0003,2023-07,190057,5363.0,European Union
+0003,2023-08,256611,5160.0,European Union
+0003,2023-09,64338,491.0,European Union
+0003,2023-10,148450,2850.0,European Union
+0003,2023-11,225712,5125.0,European Union
+0003,2023-12,395560,7649.0,European Union
+0003,2024-01,176584,3178.0,European Union
+0003,2024-02,129915,2833.0,European Union
+0003,2024-03,267276,5210.0,European Union
+0003,2024-04,499324,12690.0,European Union
+0003,2024-05,166096,3174.0,European Union
+0003,2024-06,514233,9148.0,European Union
+0003,2024-07,260356,4727.0,European Union
+0003,2024-08,303154,6100.0,European Union
+0003,2024-09,269963,6273.0,European Union
+0003,2024-10,200211,2949.0,European Union
+0003,2024-11,234344,6374.0,European Union
+0003,2024-12,178349,2272.0,European Union
+0003,2025-01,219190,3602.0,European Union
+0003,2025-02,157017,4391.0,European Union
+0003,2025-03,244205,4248.0,European Union
+0003,2025-04,214004,3688.0,European Union
+0003,2025-05,388565,10555.0,European Union
+0003,2025-06,248166,4522.0,European Union
+0003,2025-07,149427,1608.0,European Union
+0003,2025-08,207102,5744.0,European Union
+0003,2025-09,321041,8487.0,European Union
+0003,2025-10,445923,8151.0,European Union
+0003,2025-11,296968,4378.0,European Union
+0003,2025-12,373975,8981.0,European Union
+0003,2026-01,151244,3235.0,European Union
+0003,2026-02,461661,13706.0,European Union
+0003,2026-03,255350,3374.0,European Union
+0003,2026-04,495536,12891.0,European Union
+0003,2026-05,241226,4861.0,European Union
+0003,2026-06,241684,3231.0,European Union
+0003,2026-07,310170,8038.0,European Union
+0003,2026-08,362256,7987.0,European Union
+0003,2026-09,407499,9872.0,European Union
+0014,2013-01,170424,4440.0,Pacific Rim Countries
+0014,2013-02,176773,4876.0,Pacific Rim Countries
+0014,2013-03,172363,4440.0,Pacific Rim Countries
+0014,2013-04,172363,4467.0,Pacific Rim Countries
+0014,2013-05,171196,4440.0,Pacific Rim Countries
+0014,2013-06,171196,4440.0,Pacific Rim Countries
+0014,2013-07,226438,5920.0,Pacific Rim Countries
+0014,2013-08,75955,2220.0,Pacific Rim Countries
+0014,2013-09,113932,3330.0,Pacific Rim Countries
+0014,2013-10,154210,4440.0,Pacific Rim Countries
+0014,2013-11,159423,4607.0,Pacific Rim Countries
+0014,2013-12,0,0.0,Pacific Rim Countries
+0014,2014-01,166618,4740.0,Pacific Rim Countries
+0014,2014-02,151453,4574.0,Pacific Rim Countries
+0014,2014-03,136367,3957.0,Pacific Rim Countries
+0014,2014-04,131745,3700.0,Pacific Rim Countries
+0014,2014-05,163905,4440.0,Pacific Rim Countries
+0014,2014-06,136587,3700.0,Pacific Rim Countries
+0014,2014-07,81952,2220.0,Pacific Rim Countries
+0014,2014-08,171781,4446.0,Pacific Rim Countries
+0014,2014-09,0,0.0,Pacific Rim Countries
+0014,2014-10,126244,3760.0,Pacific Rim Countries
+0014,2014-11,0,0.0,Pacific Rim Countries
+0014,2014-12,108323,2960.0,Pacific Rim Countries
+0014,2015-01,108323,2960.0,Pacific Rim Countries
+0014,2015-02,41256,157.0,Pacific Rim Countries
+0014,2015-03,100683,2960.0,Pacific Rim Countries
+0014,2015-04,253363,7650.0,Pacific Rim Countries
+0014,2015-05,94444,2960.0,Pacific Rim Countries
+0014,2015-06,124102,3700.0,Pacific Rim Countries
+0014,2015-07,99178,2960.0,Pacific Rim Countries
+0014,2015-08,130240,2979.0,Pacific Rim Countries
+0014,2015-09,124770,3731.0,Pacific Rim Countries
+0014,2015-10,91350,2960.0,Pacific Rim Countries
+0014,2015-11,96354,3134.0,Pacific Rim Countries
+0014,2015-12,91741,2987.0,Pacific Rim Countries
+0014,2016-01,210676,7238.0,Pacific Rim Countries
+0014,2016-02,163327,5180.0,Pacific Rim Countries
+0014,2016-03,104465,3760.0,Pacific Rim Countries
+0014,2016-04,153854,4440.0,Pacific Rim Countries
+0014,2016-05,365617,10360.0,Pacific Rim Countries
+0014,2016-06,127459,4140.0,Pacific Rim Countries
+0014,2016-07,121025,3515.0,Pacific Rim Countries
+0014,2016-08,127395,3700.0,Pacific Rim Countries
+0014,2016-09,187000,5920.0,Pacific Rim Countries
+0014,2016-10,0,0.0,Pacific Rim Countries
+0014,2016-11,269616,8269.0,Pacific Rim Countries
+0014,2016-12,156530,4477.0,Pacific Rim Countries
+0014,2017-01,134298,4528.0,Pacific Rim Countries
+0014,2017-02,147686,4440.0,Pacific Rim Countries
+0014,2017-03,123072,3700.0,Pacific Rim Countries
+0014,2017-04,159584,5040.0,Pacific Rim Countries
+0014,2017-05,143942,5040.0,Pacific Rim Countries
+0014,2017-06,155243,4440.0,Pacific Rim Countries
+0014,2017-07,129369,3700.0,Pacific Rim Countries
+0014,2017-08,172319,5440.0,Pacific Rim Countries
+0014,2017-09,132613,4005.0,Pacific Rim Countries
+0014,2017-10,164822,4440.0,Pacific Rim Countries
+0014,2017-11,0,0.0,Pacific Rim Countries
+0014,2017-12,0,0.0,Pacific Rim Countries
+0014,2018-01,133182,3700.0,Pacific Rim Countries
+0014,2018-02,147686,4440.0,Pacific Rim Countries
+0014,2018-03,133164,3700.0,Pacific Rim Countries
+0014,2018-04,292961,8140.0,Pacific Rim Countries
+0014,2018-05,159157,5040.0,Pacific Rim Countries
+0014,2018-06,132693,4145.0,Pacific Rim Countries
+0014,2018-07,177915,6504.0,Pacific Rim Countries
+0014,2018-08,229753,17793.0,Pacific Rim Countries
+0014,2018-09,226673,59770.0,Pacific Rim Countries
+0014,2018-10,439288,16628.0,Pacific Rim Countries
+0014,2018-11,0,0.0,Pacific Rim Countries
+0014,2018-12,213555,18106.0,Pacific Rim Countries
+0014,2019-01,388716,10821.0,Pacific Rim Countries
+0014,2019-02,12944,1016.0,Pacific Rim Countries
+0014,2019-03,126910,3700.0,Pacific Rim Countries
+0014,2019-04,335321,9200.0,Pacific Rim Countries
+0014,2019-05,598599,16049.0,Pacific Rim Countries
+0014,2019-06,2430,50.0,Pacific Rim Countries
+0014,2019-07,455948,15201.0,Pacific Rim Countries
+0014,2019-08,255711,8789.0,Pacific Rim Countries
+0014,2019-09,291936,11642.0,Pacific Rim Countries
+0014,2019-10,339599,11283.0,Pacific Rim Countries
+0014,2019-11,474734,19088.0,Pacific Rim Countries
+0014,2019-12,298527,10159.0,Pacific Rim Countries
+0014,2020-01,195726,5943.0,Pacific Rim Countries
+0014,2020-02,153387,4113.0,Pacific Rim Countries
+0014,2020-03,258692,8712.0,Pacific Rim Countries
+0014,2020-04,0,0.0,Pacific Rim Countries
+0014,2020-05,270104,12753.0,Pacific Rim Countries
+0014,2020-06,10860,200.0,Pacific Rim Countries
+0014,2020-07,222689,6187.0,Pacific Rim Countries
+0014,2020-08,242651,4166.0,Pacific Rim Countries
+0014,2020-09,615732,16740.0,Pacific Rim Countries
+0014,2020-10,272674,8105.0,Pacific Rim Countries
+0014,2020-11,56983,1712.0,Pacific Rim Countries
+0014,2020-12,333641,16205.0,Pacific Rim Countries
+0014,2021-01,26477,420.0,Pacific Rim Countries
+0014,2021-02,234354,7904.0,Pacific Rim Countries
+0014,2021-03,193539,5713.0,Pacific Rim Countries
+0014,2021-04,158116,4475.0,Pacific Rim Countries
+0014,2021-05,153196,4200.0,Pacific Rim Countries
+0014,2021-06,178093,4440.0,Pacific Rim Countries
+0014,2021-07,226820,6232.0,Pacific Rim Countries
+0014,2021-08,3942,3701.0,Pacific Rim Countries
+0014,2021-09,7050,15.0,Pacific Rim Countries
+0014,2021-10,25200,400.0,Pacific Rim Countries
+0014,2021-11,177383,6808.0,Pacific Rim Countries
+0014,2021-12,141912,3700.0,Pacific Rim Countries
+0014,2022-01,267912,5700.0,Pacific Rim Countries
+0014,2022-02,180413,7285.0,Pacific Rim Countries
+0014,2022-03,140428,3700.0,Pacific Rim Countries
+0014,2022-04,0,0.0,Pacific Rim Countries
+0014,2022-05,140183,3979.0,Pacific Rim Countries
+0014,2022-06,63000,1047.0,Pacific Rim Countries
+0014,2022-07,90600,1200.0,Pacific Rim Countries
+0014,2022-08,416744,11100.0,Pacific Rim Countries
+0014,2022-09,471870,13244.0,Pacific Rim Countries
+0014,2022-10,139372,21667.0,Pacific Rim Countries
+0014,2022-11,0,0.0,Pacific Rim Countries
+0014,2022-12,132674,3701.0,Pacific Rim Countries
+0014,2023-01,130416,3974.0,Pacific Rim Countries
+0014,2023-02,18059,2896.0,Pacific Rim Countries
+0014,2023-03,95636,1253.0,Pacific Rim Countries
+0014,2023-04,26624,498.0,Pacific Rim Countries
+0014,2023-05,218192,6132.0,Pacific Rim Countries
+0014,2023-06,127587,5166.0,Pacific Rim Countries
+0014,2023-07,30000,400.0,Pacific Rim Countries
+0014,2023-08,204822,5925.0,Pacific Rim Countries
+0014,2023-09,2822,504.0,Pacific Rim Countries
+0014,2023-10,45000,600.0,Pacific Rim Countries
+0014,2023-11,49580,620.0,Pacific Rim Countries
+0014,2023-12,0,0.0,Pacific Rim Countries
+0014,2024-01,204367,5955.0,Pacific Rim Countries
+0014,2024-02,0,0.0,Pacific Rim Countries
+0014,2024-03,102215,2984.0,Pacific Rim Countries
+0014,2024-04,0,0.0,Pacific Rim Countries
+0014,2024-05,144304,4440.0,Pacific Rim Countries
+0014,2024-06,76282,2542.0,Pacific Rim Countries
+0014,2024-07,69094,2220.0,Pacific Rim Countries
+0014,2024-08,101307,5446.0,Pacific Rim Countries
+0014,2024-09,70926,2220.0,Pacific Rim Countries
+0014,2024-10,0,0.0,Pacific Rim Countries
+0014,2024-11,141852,4440.0,Pacific Rim Countries
+0014,2024-12,108636,5987.0,Pacific Rim Countries
+0014,2025-02,67556,3220.0,Pacific Rim Countries
+0014,2025-03,121280,4440.0,Pacific Rim Countries
+0014,2025-04,0,0.0,Pacific Rim Countries
+0014,2025-05,131219,4810.0,Pacific Rim Countries
+0014,2025-06,0,0.0,Pacific Rim Countries
+0014,2025-07,34489,2486.0,Pacific Rim Countries
+0014,2025-08,0,0.0,Pacific Rim Countries
+0014,2025-09,10229,1707.0,Pacific Rim Countries
+0014,2025-10,3414,60.0,Pacific Rim Countries
+0014,2025-11,0,0.0,Pacific Rim Countries
+0014,2025-12,3712,2.0,Pacific Rim Countries
+0014,2026-01,8075,470.0,Pacific Rim Countries
+0014,2026-02,0,0.0,Pacific Rim Countries
+0014,2026-03,15173,730.0,Pacific Rim Countries
+0014,2026-04,0,0.0,Pacific Rim Countries
+0014,2026-05,24408,1360.0,Pacific Rim Countries
+0014,2026-06,0,0.0,Pacific Rim Countries
+0014,2026-07,23318,1712.0,Pacific Rim Countries
+0014,2026-08,38889,204.0,Pacific Rim Countries
+0014,2026-09,29400,400.0,Pacific Rim Countries
+0017,2013-03,65360,380.0,Cafta-Dr
+0017,2013-04,7509,100.0,Cafta-Dr
+0017,2013-05,0,0.0,Cafta-Dr
+0017,2013-06,0,0.0,Cafta-Dr
+0017,2013-07,0,0.0,Cafta-Dr
+0017,2013-08,0,0.0,Cafta-Dr
+0017,2013-09,5800,200.0,Cafta-Dr
+0017,2013-10,0,0.0,Cafta-Dr
+0017,2013-11,0,0.0,Cafta-Dr
+0017,2013-12,0,0.0,Cafta-Dr
+0017,2014-09,7637,100.0,Cafta-Dr
+0017,2014-10,0,0.0,Cafta-Dr
+0017,2014-11,0,0.0,Cafta-Dr
+0017,2014-12,0,0.0,Cafta-Dr
+0017,2015-03,5797,227.0,Cafta-Dr
+0017,2015-04,7725,100.0,Cafta-Dr
+0017,2015-05,0,0.0,Cafta-Dr
+0017,2015-06,0,0.0,Cafta-Dr
+0017,2015-07,0,0.0,Cafta-Dr
+0017,2015-08,0,0.0,Cafta-Dr
+0017,2015-09,0,0.0,Cafta-Dr
+0017,2015-10,0,0.0,Cafta-Dr
+0017,2015-11,0,0.0,Cafta-Dr
+0017,2015-12,0,0.0,Cafta-Dr
+0017,2016-02,8522,100.0,Cafta-Dr
+0017,2016-03,0,0.0,Cafta-Dr
+0017,2016-04,0,0.0,Cafta-Dr
+0017,2016-05,0,0.0,Cafta-Dr
+0017,2016-06,0,0.0,Cafta-Dr
+0017,2016-07,0,0.0,Cafta-Dr
+0017,2016-08,8868,100.0,Cafta-Dr
+0017,2016-09,0,0.0,Cafta-Dr
+0017,2016-10,0,0.0,Cafta-Dr
+0017,2016-11,0,0.0,Cafta-Dr
+0017,2016-12,7680,400.0,Cafta-Dr
+0017,2017-01,5333,24.0,Cafta-Dr
+0017,2017-02,49660,2600.0,Cafta-Dr
+0017,2017-03,8673,100.0,Cafta-Dr
+0017,2017-04,0,0.0,Cafta-Dr
+0017,2017-05,101480,5800.0,Cafta-Dr
+0017,2017-06,0,0.0,Cafta-Dr
+0017,2017-07,88313,4040.0,Cafta-Dr
+0017,2017-08,10350,460.0,Cafta-Dr
+0017,2017-09,0,0.0,Cafta-Dr
+0017,2017-10,91155,5145.0,Cafta-Dr
+0017,2017-11,8673,100.0,Cafta-Dr
+0017,2017-12,36500,2000.0,Cafta-Dr
+0017,2018-01,8442,47.0,Cafta-Dr
+0017,2018-02,0,0.0,Cafta-Dr
+0017,2018-03,84000,5000.0,Cafta-Dr
+0017,2018-04,106148,4740.0,Cafta-Dr
+0017,2018-05,0,0.0,Cafta-Dr
+0017,2018-06,9419,30.0,Cafta-Dr
+0017,2018-07,0,0.0,Cafta-Dr
+0017,2018-08,150210,5000.0,Cafta-Dr
+0017,2018-09,65402,2025.0,Cafta-Dr
+0017,2018-10,0,0.0,Cafta-Dr
+0017,2018-11,3915,120.0,Cafta-Dr
+0017,2018-12,19536,600.0,Cafta-Dr
+0017,2019-02,58784,1600.0,Cafta-Dr
+0017,2019-03,0,0.0,Cafta-Dr
+0017,2019-04,225383,6020.0,Cafta-Dr
+0017,2019-05,0,0.0,Cafta-Dr
+0017,2019-06,257120,7000.0,Cafta-Dr
+0017,2019-07,300860,8200.0,Cafta-Dr
+0017,2019-08,0,0.0,Cafta-Dr
+0017,2019-09,0,0.0,Cafta-Dr
+0017,2019-10,0,0.0,Cafta-Dr
+0017,2019-11,254042,7010.0,Cafta-Dr
+0017,2019-12,0,0.0,Cafta-Dr
+0017,2020-03,8815,100.0,Cafta-Dr
+0017,2020-04,0,0.0,Cafta-Dr
+0017,2020-05,0,0.0,Cafta-Dr
+0017,2020-06,0,0.0,Cafta-Dr
+0017,2020-07,173293,5100.0,Cafta-Dr
+0017,2020-08,0,0.0,Cafta-Dr
+0017,2020-09,230300,7000.0,Cafta-Dr
+0017,2020-10,0,0.0,Cafta-Dr
+0017,2020-11,0,0.0,Cafta-Dr
+0017,2020-12,172100,5000.0,Cafta-Dr
+0017,2021-04,144500,5000.0,Cafta-Dr
+0017,2021-05,144500,5000.0,Cafta-Dr
+0017,2021-06,18600,600.0,Cafta-Dr
+0017,2021-07,0,0.0,Cafta-Dr
+0017,2021-08,208080,7200.0,Cafta-Dr
+0017,2021-09,292050,9000.0,Cafta-Dr
+0017,2021-10,9100,6.0,Cafta-Dr
+0017,2021-11,0,0.0,Cafta-Dr
+0017,2021-12,0,0.0,Cafta-Dr
+0017,2022-03,16500,500.0,Cafta-Dr
+0017,2022-04,85400,2800.0,Cafta-Dr
+0017,2022-05,0,0.0,Cafta-Dr
+0017,2022-06,0,0.0,Cafta-Dr
+0017,2022-07,299679,8027.0,Cafta-Dr
+0017,2022-08,237300,6600.0,Cafta-Dr
+0017,2022-09,121450,3500.0,Cafta-Dr
+0017,2022-10,0,0.0,Cafta-Dr
+0017,2022-11,139600,4000.0,Cafta-Dr
+0017,2022-12,0,0.0,Cafta-Dr
+0017,2023-02,3031,39.0,Cafta-Dr
+0017,2023-03,69800,2000.0,Cafta-Dr
+0017,2023-04,140486,3800.0,Cafta-Dr
+0017,2023-05,0,0.0,Cafta-Dr
+0017,2023-06,221820,6000.0,Cafta-Dr
+0017,2023-07,10500,100.0,Cafta-Dr
+0017,2023-08,323046,7600.0,Cafta-Dr
+0017,2023-09,195546,4600.0,Cafta-Dr
+0017,2023-10,0,0.0,Cafta-Dr
+0017,2023-11,16800,160.0,Cafta-Dr
+0017,2023-12,0,0.0,Cafta-Dr
+0017,2024-05,140640,3000.0,Cafta-Dr
+0017,2024-06,349537,5769.0,Cafta-Dr
+0017,2024-07,0,0.0,Cafta-Dr
+0017,2024-08,0,0.0,Cafta-Dr
+0017,2024-09,55400,620.0,Cafta-Dr
+0017,2024-10,278750,5000.0,Cafta-Dr
+0017,2024-11,0,0.0,Cafta-Dr
+0017,2024-12,0,0.0,Cafta-Dr
+0017,2025-02,2225,28.0,Cafta-Dr
+0017,2025-03,27500,500.0,Cafta-Dr
+0017,2025-04,0,0.0,Cafta-Dr
+0017,2025-05,0,0.0,Cafta-Dr
+0017,2025-06,4450,50.0,Cafta-Dr
+0017,2025-07,424600,7000.0,Cafta-Dr
+0017,2025-08,0,0.0,Cafta-Dr
+0017,2025-09,47880,280.0,Cafta-Dr
+0017,2025-10,196200,3000.0,Cafta-Dr
+0017,2025-11,0,0.0,Cafta-Dr
+0017,2025-12,201750,3000.0,Cafta-Dr
+0017,2026-01,51600,300.0,Cafta-Dr
+0017,2026-02,0,0.0,Cafta-Dr
+0017,2026-03,247795,3304.0,Cafta-Dr
+0017,2026-04,453608,6868.0,Cafta-Dr
+0017,2026-05,0,0.0,Cafta-Dr
+0017,2026-06,520600,6280.0,Cafta-Dr
+0017,2026-07,0,0.0,Cafta-Dr
+0017,2026-08,273630,3000.0,Cafta-Dr
+0017,2026-09,578870,6000.0,Cafta-Dr
+0020,2013-01,62525,250.0,Usmca (Nafta)
+0020,2013-02,0,0.0,Usmca (Nafta)
+0020,2013-03,0,0.0,Usmca (Nafta)
+0020,2013-04,0,0.0,Usmca (Nafta)
+0020,2013-05,0,0.0,Usmca (Nafta)
+0020,2013-06,0,0.0,Usmca (Nafta)
+0020,2013-07,0,0.0,Usmca (Nafta)
+0020,2013-08,0,0.0,Usmca (Nafta)
+0020,2013-09,0,0.0,Usmca (Nafta)
+0020,2013-10,27489,392.0,Usmca (Nafta)
+0020,2013-11,0,0.0,Usmca (Nafta)
+0020,2013-12,3041,537.0,Usmca (Nafta)
+0020,2014-07,118676,17363.0,Usmca (Nafta)
+0020,2014-08,9608,91.0,Usmca (Nafta)
+0020,2014-09,0,0.0,Usmca (Nafta)
+0020,2014-10,0,0.0,Usmca (Nafta)
+0020,2014-11,0,0.0,Usmca (Nafta)
+0020,2014-12,0,0.0,Usmca (Nafta)
+0020,2015-04,4620,44.0,Usmca (Nafta)
+0020,2015-05,0,0.0,Usmca (Nafta)
+0020,2015-06,0,0.0,Usmca (Nafta)
+0020,2015-07,11114,68.0,Usmca (Nafta)
+0020,2015-08,0,0.0,Usmca (Nafta)
+0020,2015-09,11114,60.0,Usmca (Nafta)
+0020,2015-10,11114,78.0,Usmca (Nafta)
+0020,2015-11,0,0.0,Usmca (Nafta)
+0020,2015-12,2600,965.0,Usmca (Nafta)
+0020,2016-01,7409,1.0,Usmca (Nafta)
+0020,2016-02,0,0.0,Usmca (Nafta)
+0020,2016-03,0,0.0,Usmca (Nafta)
+0020,2016-04,3380,743.0,Usmca (Nafta)
+0020,2016-05,6438,120.0,Usmca (Nafta)
+0020,2016-06,0,0.0,Usmca (Nafta)
+0020,2016-07,0,0.0,Usmca (Nafta)
+0020,2016-08,0,0.0,Usmca (Nafta)
+0020,2016-09,0,0.0,Usmca (Nafta)
+0020,2016-10,0,0.0,Usmca (Nafta)
+0020,2016-11,26274,81.0,Usmca (Nafta)
+0020,2016-12,0,0.0,Usmca (Nafta)
+0020,2017-04,13590,51.0,Usmca (Nafta)
+0020,2017-05,0,0.0,Usmca (Nafta)
+0020,2017-06,16969,1970.0,Usmca (Nafta)
+0020,2017-07,0,0.0,Usmca (Nafta)
+0020,2017-08,0,0.0,Usmca (Nafta)
+0020,2017-09,3800,47.0,Usmca (Nafta)
+0020,2017-10,31810,1172.0,Usmca (Nafta)
+0020,2017-11,0,0.0,Usmca (Nafta)
+0020,2017-12,0,0.0,Usmca (Nafta)
+0020,2018-04,7839,22.0,Usmca (Nafta)
+0020,2018-05,6505,1643.0,Usmca (Nafta)
+0020,2018-06,0,0.0,Usmca (Nafta)
+0020,2018-07,0,0.0,Usmca (Nafta)
+0020,2018-08,0,0.0,Usmca (Nafta)
+0020,2018-09,0,0.0,Usmca (Nafta)
+0020,2018-10,0,0.0,Usmca (Nafta)
+0020,2018-11,3633,11.0,Usmca (Nafta)
+0020,2018-12,3634,11.0,Usmca (Nafta)
+0020,2019-02,8800,25.0,Usmca (Nafta)
+0020,2019-03,9059,208.0,Usmca (Nafta)
+0020,2019-04,0,0.0,Usmca (Nafta)
+0020,2019-05,0,0.0,Usmca (Nafta)
+0020,2019-06,0,0.0,Usmca (Nafta)
+0020,2019-07,0,0.0,Usmca (Nafta)
+0020,2019-08,0,0.0,Usmca (Nafta)
+0020,2019-09,0,0.0,Usmca (Nafta)
+0020,2019-10,2197,4.0,Usmca (Nafta)
+0020,2019-11,42168,1554.0,Usmca (Nafta)
+0020,2019-12,0,0.0,Usmca (Nafta)
+0020,2020-01,30936,400.0,Usmca (Nafta)
+0020,2020-02,0,0.0,Usmca (Nafta)
+0020,2020-03,6328,11.0,Usmca (Nafta)
+0020,2020-04,0,0.0,Usmca (Nafta)
+0020,2020-05,0,0.0,Usmca (Nafta)
+0020,2020-06,127848,4712.0,Usmca (Nafta)
+0020,2020-07,0,0.0,Usmca (Nafta)
+0020,2020-08,0,0.0,Usmca (Nafta)
+0020,2020-09,0,0.0,Usmca (Nafta)
+0020,2020-10,0,0.0,Usmca (Nafta)
+0020,2020-11,0,0.0,Usmca (Nafta)
+0020,2020-12,86543,14226.0,Usmca (Nafta)
+0020,2021-02,25017,922.0,Usmca (Nafta)
+0020,2021-03,9389,30.0,Usmca (Nafta)
+0020,2021-04,0,0.0,Usmca (Nafta)
+0020,2021-05,0,0.0,Usmca (Nafta)
+0020,2021-06,0,0.0,Usmca (Nafta)
+0020,2021-07,0,0.0,Usmca (Nafta)
+0020,2021-08,0,0.0,Usmca (Nafta)
+0020,2021-09,0,0.0,Usmca (Nafta)
+0020,2021-10,0,0.0,Usmca (Nafta)
+0020,2021-11,0,0.0,Usmca (Nafta)
+0020,2021-12,0,0.0,Usmca (Nafta)
+0020,2022-01,2116,20.0,Usmca (Nafta)
+0020,2022-02,9694,23.0,Usmca (Nafta)
+0020,2022-03,2400,926.0,Usmca (Nafta)
+0020,2022-04,0,0.0,Usmca (Nafta)
+0020,2022-05,4284,123.0,Usmca (Nafta)
+0020,2022-06,27341,1008.0,Usmca (Nafta)
+0020,2022-07,0,0.0,Usmca (Nafta)
+0020,2022-08,0,0.0,Usmca (Nafta)
+0020,2022-09,0,0.0,Usmca (Nafta)
+0020,2022-10,0,0.0,Usmca (Nafta)
+0020,2022-11,0,0.0,Usmca (Nafta)
+0020,2022-12,0,0.0,Usmca (Nafta)
+0020,2023-01,4612,11.0,Usmca (Nafta)
+0020,2023-02,0,0.0,Usmca (Nafta)
+0020,2023-03,0,0.0,Usmca (Nafta)
+0020,2023-04,6503,11.0,Usmca (Nafta)
+0020,2023-05,11493,845.0,Usmca (Nafta)
+0020,2023-06,0,0.0,Usmca (Nafta)
+0020,2023-07,0,0.0,Usmca (Nafta)
+0020,2023-08,5331,11.0,Usmca (Nafta)
+0020,2023-09,0,0.0,Usmca (Nafta)
+0020,2023-10,10018,369.0,Usmca (Nafta)
+0020,2023-11,10202,47.0,Usmca (Nafta)
+0020,2023-12,13463,126.0,Usmca (Nafta)
+0020,2024-01,2100,10.0,Usmca (Nafta)
+0020,2024-02,0,0.0,Usmca (Nafta)
+0020,2024-03,2180,11.0,Usmca (Nafta)
+0020,2024-04,9526,23.0,Usmca (Nafta)
+0020,2024-05,10256,22.0,Usmca (Nafta)
+0020,2024-06,0,0.0,Usmca (Nafta)
+0020,2024-07,2180,11.0,Usmca (Nafta)
+0020,2024-08,9285,64.0,Usmca (Nafta)
+0020,2024-09,5686,11.0,Usmca (Nafta)
+0020,2024-10,42014,1548.0,Usmca (Nafta)
+0020,2024-11,0,0.0,Usmca (Nafta)
+0020,2024-12,0,0.0,Usmca (Nafta)
+0020,2025-02,3270,15.0,Usmca (Nafta)
+0020,2025-03,0,0.0,Usmca (Nafta)
+0020,2025-04,3294,10.0,Usmca (Nafta)
+0020,2025-05,0,0.0,Usmca (Nafta)
+0020,2025-06,0,0.0,Usmca (Nafta)
+0020,2025-07,0,0.0,Usmca (Nafta)
+0020,2025-08,3270,15.0,Usmca (Nafta)
+0020,2025-09,0,0.0,Usmca (Nafta)
+0020,2025-10,0,0.0,Usmca (Nafta)
+0020,2025-11,0,0.0,Usmca (Nafta)
+0020,2025-12,0,0.0,Usmca (Nafta)
+0020,2026-02,4774,8.0,Usmca (Nafta)
+0020,2026-03,0,0.0,Usmca (Nafta)
+0020,2026-04,0,0.0,Usmca (Nafta)
+0020,2026-05,0,0.0,Usmca (Nafta)
+0020,2026-06,3270,15.0,Usmca (Nafta)
+0020,2026-07,0,0.0,Usmca (Nafta)
+0020,2026-08,0,0.0,Usmca (Nafta)
+0020,2026-09,0,0.0,Usmca (Nafta)
+0021,2013-01,62525,250.0,Twenty Latin American Republics
+0021,2013-02,0,0.0,Twenty Latin American Republics
+0021,2013-03,65360,380.0,Twenty Latin American Republics
+0021,2013-04,42039,17100.0,Twenty Latin American Republics
+0021,2013-05,47520,24000.0,Twenty Latin American Republics
+0021,2013-06,28786,17000.0,Twenty Latin American Republics
+0021,2013-07,46960,24000.0,Twenty Latin American Republics
+0021,2013-08,0,0.0,Twenty Latin American Republics
+0021,2013-09,5800,200.0,Twenty Latin American Republics
+0021,2013-10,27489,392.0,Twenty Latin American Republics
+0021,2013-11,0,0.0,Twenty Latin American Republics
+0021,2013-12,0,0.0,Twenty Latin American Republics
+0021,2014-05,32640,20451.0,Twenty Latin American Republics
+0021,2014-06,0,0.0,Twenty Latin American Republics
+0021,2014-07,9380,113.0,Twenty Latin American Republics
+0021,2014-08,9608,91.0,Twenty Latin American Republics
+0021,2014-09,54293,19300.0,Twenty Latin American Republics
+0021,2014-10,0,0.0,Twenty Latin American Republics
+0021,2014-11,0,0.0,Twenty Latin American Republics
+0021,2014-12,58320,24000.0,Twenty Latin American Republics
+0021,2015-03,8027,231.0,Twenty Latin American Republics
+0021,2015-04,12345,144.0,Twenty Latin American Republics
+0021,2015-05,0,0.0,Twenty Latin American Republics
+0021,2015-06,0,0.0,Twenty Latin American Republics
+0021,2015-07,11114,68.0,Twenty Latin American Republics
+0021,2015-08,0,0.0,Twenty Latin American Republics
+0021,2015-09,50894,20460.0,Twenty Latin American Republics
+0021,2015-10,38394,24078.0,Twenty Latin American Republics
+0021,2015-11,0,0.0,Twenty Latin American Republics
+0021,2015-12,46040,24965.0,Twenty Latin American Republics
+0021,2016-01,7409,1.0,Twenty Latin American Republics
+0021,2016-02,8522,100.0,Twenty Latin American Republics
+0021,2016-03,0,0.0,Twenty Latin American Republics
+0021,2016-04,44540,24743.0,Twenty Latin American Republics
+0021,2016-05,41160,24000.0,Twenty Latin American Republics
+0021,2016-06,0,0.0,Twenty Latin American Republics
+0021,2016-07,0,0.0,Twenty Latin American Republics
+0021,2016-08,8868,100.0,Twenty Latin American Republics
+0021,2016-09,0,0.0,Twenty Latin American Republics
+0021,2016-10,39912,22800.0,Twenty Latin American Republics
+0021,2016-11,26274,81.0,Twenty Latin American Republics
+0021,2016-12,38280,18400.0,Twenty Latin American Republics
+0021,2017-01,5333,24.0,Twenty Latin American Republics
+0021,2017-02,49660,2600.0,Twenty Latin American Republics
+0021,2017-03,8673,100.0,Twenty Latin American Republics
+0021,2017-04,13590,51.0,Twenty Latin American Republics
+0021,2017-05,101480,5800.0,Twenty Latin American Republics
+0021,2017-06,53801,21172.0,Twenty Latin American Republics
+0021,2017-07,88313,4040.0,Twenty Latin American Republics
+0021,2017-08,10350,460.0,Twenty Latin American Republics
+0021,2017-09,0,0.0,Twenty Latin American Republics
+0021,2017-10,122965,6317.0,Twenty Latin American Republics
+0021,2017-11,8673,100.0,Twenty Latin American Republics
+0021,2017-12,36500,2000.0,Twenty Latin American Republics
+0021,2018-01,8442,47.0,Twenty Latin American Republics
+0021,2018-02,0,0.0,Twenty Latin American Republics
+0021,2018-03,119316,26600.0,Twenty Latin American Republics
+0021,2018-04,113987,4762.0,Twenty Latin American Republics
+0021,2018-05,6505,1643.0,Twenty Latin American Republics
+0021,2018-06,9419,30.0,Twenty Latin American Republics
+0021,2018-07,37440,24000.0,Twenty Latin American Republics
+0021,2018-08,150210,5000.0,Twenty Latin American Republics
+0021,2018-09,99962,26025.0,Twenty Latin American Republics
+0021,2018-10,0,0.0,Twenty Latin American Republics
+0021,2018-11,7548,131.0,Twenty Latin American Republics
+0021,2018-12,23170,611.0,Twenty Latin American Republics
+0021,2019-02,58784,1600.0,Twenty Latin American Republics
+0021,2019-03,37619,20608.0,Twenty Latin American Republics
+0021,2019-04,225383,6020.0,Twenty Latin American Republics
+0021,2019-05,0,0.0,Twenty Latin American Republics
+0021,2019-06,257120,7000.0,Twenty Latin American Republics
+0021,2019-07,308860,8223.0,Twenty Latin American Republics
+0021,2019-08,0,0.0,Twenty Latin American Republics
+0021,2019-09,0,0.0,Twenty Latin American Republics
+0021,2019-10,20644,14304.0,Twenty Latin American Republics
+0021,2019-11,296210,8564.0,Twenty Latin American Republics
+0021,2019-12,7724,35.0,Twenty Latin American Republics
+0021,2020-01,30936,400.0,Twenty Latin American Republics
+0021,2020-02,0,0.0,Twenty Latin American Republics
+0021,2020-03,15143,111.0,Twenty Latin American Republics
+0021,2020-04,0,0.0,Twenty Latin American Republics
+0021,2020-05,0,0.0,Twenty Latin American Republics
+0021,2020-06,127848,4712.0,Twenty Latin American Republics
+0021,2020-07,173293,5100.0,Twenty Latin American Republics
+0021,2020-08,0,0.0,Twenty Latin American Republics
+0021,2020-09,230300,7000.0,Twenty Latin American Republics
+0021,2020-10,0,0.0,Twenty Latin American Republics
+0021,2020-11,0,0.0,Twenty Latin American Republics
+0021,2020-12,172100,5000.0,Twenty Latin American Republics
+0021,2021-02,25017,922.0,Twenty Latin American Republics
+0021,2021-03,0,0.0,Twenty Latin American Republics
+0021,2021-04,144500,5000.0,Twenty Latin American Republics
+0021,2021-05,177804,5434.0,Twenty Latin American Republics
+0021,2021-06,18600,600.0,Twenty Latin American Republics
+0021,2021-07,0,0.0,Twenty Latin American Republics
+0021,2021-08,208080,7200.0,Twenty Latin American Republics
+0021,2021-09,292050,9000.0,Twenty Latin American Republics
+0021,2021-10,9100,6.0,Twenty Latin American Republics
+0021,2021-11,0,0.0,Twenty Latin American Republics
+0021,2021-12,0,0.0,Twenty Latin American Republics
+0021,2022-02,9694,23.0,Twenty Latin American Republics
+0021,2022-03,74580,25426.0,Twenty Latin American Republics
+0021,2022-04,85400,2800.0,Twenty Latin American Republics
+0021,2022-05,0,0.0,Twenty Latin American Republics
+0021,2022-06,0,0.0,Twenty Latin American Republics
+0021,2022-07,299679,8027.0,Twenty Latin American Republics
+0021,2022-08,290580,30600.0,Twenty Latin American Republics
+0021,2022-09,121450,3500.0,Twenty Latin American Republics
+0021,2022-10,0,0.0,Twenty Latin American Republics
+0021,2022-11,139600,4000.0,Twenty Latin American Republics
+0021,2022-12,0,0.0,Twenty Latin American Republics
+0021,2023-01,4612,11.0,Twenty Latin American Republics
+0021,2023-02,18031,239.0,Twenty Latin American Republics
+0021,2023-03,69800,2000.0,Twenty Latin American Republics
+0021,2023-04,187519,24811.0,Twenty Latin American Republics
+0021,2023-05,9424,26.0,Twenty Latin American Republics
+0021,2023-06,221820,6000.0,Twenty Latin American Republics
+0021,2023-07,10500,100.0,Twenty Latin American Republics
+0021,2023-08,328377,7611.0,Twenty Latin American Republics
+0021,2023-09,195546,4600.0,Twenty Latin American Republics
+0021,2023-10,10018,369.0,Twenty Latin American Republics
+0021,2023-11,27002,207.0,Twenty Latin American Republics
+0021,2023-12,10338,24.0,Twenty Latin American Republics
+0021,2024-02,29184,19200.0,Twenty Latin American Republics
+0021,2024-03,0,0.0,Twenty Latin American Republics
+0021,2024-04,9526,23.0,Twenty Latin American Republics
+0021,2024-05,150896,3022.0,Twenty Latin American Republics
+0021,2024-06,349537,5769.0,Twenty Latin American Republics
+0021,2024-07,0,0.0,Twenty Latin American Republics
+0021,2024-08,0,0.0,Twenty Latin American Republics
+0021,2024-09,93342,19831.0,Twenty Latin American Republics
+0021,2024-10,320764,6548.0,Twenty Latin American Republics
+0021,2024-11,0,0.0,Twenty Latin American Republics
+0021,2024-12,0,0.0,Twenty Latin American Republics
+0021,2025-02,2225,28.0,Twenty Latin American Republics
+0021,2025-03,27500,500.0,Twenty Latin American Republics
+0021,2025-04,15000,2500.0,Twenty Latin American Republics
+0021,2025-05,0,0.0,Twenty Latin American Republics
+0021,2025-06,4450,50.0,Twenty Latin American Republics
+0021,2025-07,424600,7000.0,Twenty Latin American Republics
+0021,2025-08,0,0.0,Twenty Latin American Republics
+0021,2025-09,47880,280.0,Twenty Latin American Republics
+0021,2025-10,196200,3000.0,Twenty Latin American Republics
+0021,2025-11,28440,18000.0,Twenty Latin American Republics
+0021,2025-12,201750,3000.0,Twenty Latin American Republics
+0021,2026-01,51600,300.0,Twenty Latin American Republics
+0021,2026-02,0,0.0,Twenty Latin American Republics
+0021,2026-03,247795,3304.0,Twenty Latin American Republics
+0021,2026-04,453608,6868.0,Twenty Latin American Republics
+0021,2026-05,0,0.0,Twenty Latin American Republics
+0021,2026-06,520600,6280.0,Twenty Latin American Republics
+0021,2026-07,0,0.0,Twenty Latin American Republics
+0021,2026-08,306530,17000.0,Twenty Latin American Republics
+0021,2026-09,584142,6020.0,Twenty Latin American Republics
+0022,2013-01,528613,9350.0,Oecd
+0022,2013-02,424394,6800.0,Oecd
+0022,2013-03,477311,7328.0,Oecd
+0022,2013-04,410067,9383.0,Oecd
+0022,2013-05,355649,7146.0,Oecd
+0022,2013-06,380186,7883.0,Oecd
+0022,2013-07,436608,9966.0,Oecd
+0022,2013-08,261106,4333.0,Oecd
+0022,2013-09,400923,8152.0,Oecd
+0022,2013-10,404904,9076.0,Oecd
+0022,2013-11,393806,6995.0,Oecd
+0022,2013-12,125911,5946.0,Oecd
+0022,2014-01,375426,7747.0,Oecd
+0022,2014-02,437797,8611.0,Oecd
+0022,2014-03,414032,8808.0,Oecd
+0022,2014-04,490945,8159.0,Oecd
+0022,2014-05,579766,8718.0,Oecd
+0022,2014-06,499665,7481.0,Oecd
+0022,2014-07,618067,26143.0,Oecd
+0022,2014-08,467493,10558.0,Oecd
+0022,2014-09,263275,3734.0,Oecd
+0022,2014-10,492253,9906.0,Oecd
+0022,2014-11,350507,5464.0,Oecd
+0022,2014-12,197238,4597.0,Oecd
+0022,2015-01,469727,8265.0,Oecd
+0022,2015-02,450955,10705.0,Oecd
+0022,2015-03,478719,7035.0,Oecd
+0022,2015-04,744846,14295.0,Oecd
+0022,2015-05,457759,11885.0,Oecd
+0022,2015-06,527742,10190.0,Oecd
+0022,2015-07,860922,22294.0,Oecd
+0022,2015-08,701766,8908.0,Oecd
+0022,2015-09,654255,12862.0,Oecd
+0022,2015-10,631732,23821.0,Oecd
+0022,2015-11,472630,10211.0,Oecd
+0022,2015-12,317660,13786.0,Oecd
+0022,2016-01,515288,11746.0,Oecd
+0022,2016-02,617863,14873.0,Oecd
+0022,2016-03,786635,16982.0,Oecd
+0022,2016-04,625658,10069.0,Oecd
+0022,2016-05,1149112,34706.0,Oecd
+0022,2016-06,574389,18354.0,Oecd
+0022,2016-07,1212914,18153.0,Oecd
+0022,2016-08,757747,18195.0,Oecd
+0022,2016-09,954038,18223.0,Oecd
+0022,2016-10,551208,12587.0,Oecd
+0022,2016-11,826983,19636.0,Oecd
+0022,2016-12,600390,12011.0,Oecd
+0022,2017-01,599630,13939.0,Oecd
+0022,2017-02,736861,18092.0,Oecd
+0022,2017-03,565557,9396.0,Oecd
+0022,2017-04,571336,10479.0,Oecd
+0022,2017-05,965188,16523.0,Oecd
+0022,2017-06,1032083,27248.0,Oecd
+0022,2017-07,831565,27531.0,Oecd
+0022,2017-08,633433,11739.0,Oecd
+0022,2017-09,670331,14732.0,Oecd
+0022,2017-10,851851,24811.0,Oecd
+0022,2017-11,574689,29379.0,Oecd
+0022,2017-12,179748,4368.0,Oecd
+0022,2018-01,648118,19853.0,Oecd
+0022,2018-02,515555,9562.0,Oecd
+0022,2018-03,682568,18835.0,Oecd
+0022,2018-04,941100,26784.0,Oecd
+0022,2018-05,513037,8995.0,Oecd
+0022,2018-06,733158,18603.0,Oecd
+0022,2018-07,644499,24078.0,Oecd
+0022,2018-08,902784,21904.0,Oecd
+0022,2018-09,907554,25410.0,Oecd
+0022,2018-10,611355,19558.0,Oecd
+0022,2018-11,485390,4948.0,Oecd
+0022,2018-12,779442,26920.0,Oecd
+0022,2019-01,830379,14106.0,Oecd
+0022,2019-02,233521,4241.0,Oecd
+0022,2019-03,760984,20272.0,Oecd
+0022,2019-04,747248,20197.0,Oecd
+0022,2019-05,652292,15449.0,Oecd
+0022,2019-06,357402,9790.0,Oecd
+0022,2019-07,571078,16903.0,Oecd
+0022,2019-08,850955,26689.0,Oecd
+0022,2019-09,344858,10511.0,Oecd
+0022,2019-10,499610,10249.0,Oecd
+0022,2019-11,497415,9188.0,Oecd
+0022,2019-12,360479,10631.0,Oecd
+0022,2020-01,340890,9067.0,Oecd
+0022,2020-02,422696,8572.0,Oecd
+0022,2020-03,398864,9680.0,Oecd
+0022,2020-04,363538,7840.0,Oecd
+0022,2020-05,512298,16079.0,Oecd
+0022,2020-06,485313,16643.0,Oecd
+0022,2020-07,595170,15962.0,Oecd
+0022,2020-08,433497,6334.0,Oecd
+0022,2020-09,841682,23499.0,Oecd
+0022,2020-10,637475,17112.0,Oecd
+0022,2020-11,144320,1625.0,Oecd
+0022,2020-12,825204,47351.0,Oecd
+0022,2021-01,285125,6454.0,Oecd
+0022,2021-02,405963,6202.0,Oecd
+0022,2021-03,496134,10843.0,Oecd
+0022,2021-04,326550,6695.0,Oecd
+0022,2021-05,406535,12997.0,Oecd
+0022,2021-06,832282,59535.0,Oecd
+0022,2021-07,447895,8807.0,Oecd
+0022,2021-08,143758,2711.0,Oecd
+0022,2021-09,476834,23322.0,Oecd
+0022,2021-10,129875,1455.0,Oecd
+0022,2021-11,691039,16672.0,Oecd
+0022,2021-12,294965,6441.0,Oecd
+0022,2022-01,487450,8305.0,Oecd
+0022,2022-02,338927,7646.0,Oecd
+0022,2022-03,296439,6889.0,Oecd
+0022,2022-04,210587,2610.0,Oecd
+0022,2022-05,237906,5408.0,Oecd
+0022,2022-06,249727,4074.0,Oecd
+0022,2022-07,327649,7507.0,Oecd
+0022,2022-08,633008,15209.0,Oecd
+0022,2022-09,689307,17549.0,Oecd
+0022,2022-10,347330,8337.0,Oecd
+0022,2022-11,208535,5278.0,Oecd
+0022,2022-12,328336,7725.0,Oecd
+0022,2023-01,312261,7339.0,Oecd
+0022,2023-02,376060,5986.0,Oecd
+0022,2023-03,475282,3021.0,Oecd
+0022,2023-04,148036,1375.0,Oecd
+0022,2023-05,539682,11921.0,Oecd
+0022,2023-06,1051079,12614.0,Oecd
+0022,2023-07,190057,5363.0,Oecd
+0022,2023-08,466764,11096.0,Oecd
+0022,2023-09,64338,491.0,Oecd
+0022,2023-10,161337,3364.0,Oecd
+0022,2023-11,235914,5172.0,Oecd
+0022,2023-12,432946,8569.0,Oecd
+0022,2024-01,385649,9177.0,Oecd
+0022,2024-02,137490,2834.0,Oecd
+0022,2024-03,406564,8455.0,Oecd
+0022,2024-04,508850,12713.0,Oecd
+0022,2024-05,320656,7636.0,Oecd
+0022,2024-06,569089,11261.0,Oecd
+0022,2024-07,763985,22890.0,Oecd
+0022,2024-08,394241,8398.0,Oecd
+0022,2024-09,369195,9138.0,Oecd
+0022,2024-10,314632,6727.0,Oecd
+0022,2024-11,376196,10814.0,Oecd
+0022,2024-12,255881,4876.0,Oecd
+0022,2025-01,226844,3802.0,Oecd
+0022,2025-02,327675,8785.0,Oecd
+0022,2025-03,365485,8688.0,Oecd
+0022,2025-04,217298,3698.0,Oecd
+0022,2025-05,519784,15365.0,Oecd
+0022,2025-06,248166,4522.0,Oecd
+0022,2025-07,172354,1727.0,Oecd
+0022,2025-08,210372,5759.0,Oecd
+0022,2025-09,321041,8487.0,Oecd
+0022,2025-10,445923,8151.0,Oecd
+0022,2025-11,326188,4527.0,Oecd
+0022,2025-12,381085,8984.0,Oecd
+0022,2026-01,151244,3235.0,Oecd
+0022,2026-02,514326,13964.0,Oecd
+0022,2026-03,263942,3395.0,Oecd
+0022,2026-04,507074,13191.0,Oecd
+0022,2026-05,244573,4893.0,Oecd
+0022,2026-06,291489,3460.0,Oecd
+0022,2026-07,302863,6978.0,Oecd
+0022,2026-08,424821,8372.0,Oecd
+0022,2026-09,433047,10172.0,Oecd
+0023,2013-01,249700,4560.0,Nato
+0023,2013-02,252031,2360.0,Nato
+0023,2013-03,258982,2788.0,Nato
+0023,2013-04,237704,4916.0,Nato
+0023,2013-05,184453,2706.0,Nato
+0023,2013-06,208990,3443.0,Nato
+0023,2013-07,210170,4046.0,Nato
+0023,2013-08,185151,2113.0,Nato
+0023,2013-09,286991,4822.0,Nato
+0023,2013-10,223205,4244.0,Nato
+0023,2013-11,234383,2388.0,Nato
+0023,2013-12,125911,5946.0,Nato
+0023,2014-01,208808,3007.0,Nato
+0023,2014-02,291194,4171.0,Nato
+0023,2014-03,232734,5008.0,Nato
+0023,2014-04,359200,4459.0,Nato
+0023,2014-05,415861,4278.0,Nato
+0023,2014-06,363078,3781.0,Nato
+0023,2014-07,526735,23810.0,Nato
+0023,2014-08,289799,6027.0,Nato
+0023,2014-09,263275,3734.0,Nato
+0023,2014-10,380196,6946.0,Nato
+0023,2014-11,283994,5011.0,Nato
+0023,2014-12,88915,1637.0,Nato
+0023,2015-01,361404,5305.0,Nato
+0023,2015-02,409699,10548.0,Nato
+0023,2015-03,378036,4075.0,Nato
+0023,2015-04,486863,6601.0,Nato
+0023,2015-05,363315,8925.0,Nato
+0023,2015-06,403640,6490.0,Nato
+0023,2015-07,750630,19266.0,Nato
+0023,2015-08,571526,5929.0,Nato
+0023,2015-09,518371,9071.0,Nato
+0023,2015-10,529268,20783.0,Nato
+0023,2015-11,380889,7251.0,Nato
+0023,2015-12,223319,9834.0,Nato
+0023,2016-01,297203,4507.0,Nato
+0023,2016-02,454536,9693.0,Nato
+0023,2016-03,640263,11310.0,Nato
+0023,2016-04,468424,4886.0,Nato
+0023,2016-05,783495,24346.0,Nato
+0023,2016-06,451130,14654.0,Nato
+0023,2016-07,1091889,14638.0,Nato
+0023,2016-08,630352,14495.0,Nato
+0023,2016-09,783838,14523.0,Nato
+0023,2016-10,551208,12587.0,Nato
+0023,2016-11,539827,12155.0,Nato
+0023,2016-12,443860,7534.0,Nato
+0023,2017-01,476337,10215.0,Nato
+0023,2017-02,589175,13652.0,Nato
+0023,2017-03,442485,5696.0,Nato
+0023,2017-04,380758,5914.0,Nato
+0023,2017-05,835819,12823.0,Nato
+0023,2017-06,859871,20838.0,Nato
+0023,2017-07,702196,23831.0,Nato
+0023,2017-08,477149,7299.0,Nato
+0023,2017-09,540094,11032.0,Nato
+0023,2017-10,655219,19199.0,Nato
+0023,2017-11,574689,29379.0,Nato
+0023,2017-12,179748,4368.0,Nato
+0023,2018-01,514936,16153.0,Nato
+0023,2018-02,367869,5122.0,Nato
+0023,2018-03,549404,15135.0,Nato
+0023,2018-04,640300,18622.0,Nato
+0023,2018-05,350125,2912.0,Nato
+0023,2018-06,600465,14458.0,Nato
+0023,2018-07,472854,19590.0,Nato
+0023,2018-08,769464,18185.0,Nato
+0023,2018-09,907554,25410.0,Nato
+0023,2018-10,270758,11418.0,Nato
+0023,2018-11,481757,4937.0,Nato
+0023,2018-12,618664,22469.0,Nato
+0023,2019-01,670035,9656.0,Nato
+0023,2019-02,210332,3185.0,Nato
+0023,2019-03,625015,16364.0,Nato
+0023,2019-04,738173,20097.0,Nato
+0023,2019-05,318700,7290.0,Nato
+0023,2019-06,357402,9790.0,Nato
+0023,2019-07,287210,8757.0,Nato
+0023,2019-08,699468,22249.0,Nato
+0023,2019-09,344858,10511.0,Nato
+0023,2019-10,368674,6532.0,Nato
+0023,2019-11,233247,3194.0,Nato
+0023,2019-12,87666,2464.0,Nato
+0023,2020-01,185948,4967.0,Nato
+0023,2020-02,291029,4859.0,Nato
+0023,2020-03,269844,5969.0,Nato
+0023,2020-04,363538,7840.0,Nato
+0023,2020-05,298827,9340.0,Nato
+0023,2020-06,357465,11931.0,Nato
+0023,2020-07,415701,10967.0,Nato
+0023,2020-08,202431,2318.0,Nato
+0023,2020-09,247670,7159.0,Nato
+0023,2020-10,367969,10316.0,Nato
+0023,2020-11,99167,965.0,Nato
+0023,2020-12,544582,39951.0,Nato
+0023,2021-01,285125,6454.0,Nato
+0023,2021-02,183091,1579.0,Nato
+0023,2021-03,314745,6330.0,Nato
+0023,2021-04,177104,2995.0,Nato
+0023,2021-05,223785,8863.0,Nato
+0023,2021-06,654189,55095.0,Nato
+0023,2021-07,299484,5107.0,Nato
+0023,2021-08,143758,2711.0,Nato
+0023,2021-09,469784,23307.0,Nato
+0023,2021-10,129875,1455.0,Nato
+0023,2021-11,545204,12972.0,Nato
+0023,2021-12,153053,2741.0,Nato
+0023,2022-01,337919,4597.0,Nato
+0023,2022-02,182971,3841.0,Nato
+0023,2022-03,153611,2263.0,Nato
+0023,2022-04,210587,2610.0,Nato
+0023,2022-05,97723,1429.0,Nato
+0023,2022-06,249727,4074.0,Nato
+0023,2022-07,327649,7507.0,Nato
+0023,2022-08,205236,4049.0,Nato
+0023,2022-09,234391,6126.0,Nato
+0023,2022-10,219222,4637.0,Nato
+0023,2022-11,201132,5268.0,Nato
+0023,2022-12,195662,4024.0,Nato
+0023,2023-01,184975,3587.0,Nato
+0023,2023-02,360060,5396.0,Nato
+0023,2023-03,470246,2968.0,Nato
+0023,2023-04,127059,1314.0,Nato
+0023,2023-05,327066,5963.0,Nato
+0023,2023-06,201662,4238.0,Nato
+0023,2023-07,190057,5363.0,Nato
+0023,2023-08,256611,5160.0,Nato
+0023,2023-09,64338,491.0,Nato
+0023,2023-10,151319,2995.0,Nato
+0023,2023-11,225712,5125.0,Nato
+0023,2023-12,402425,7801.0,Nato
+0023,2024-01,181282,3222.0,Nato
+0023,2024-02,129915,2833.0,Nato
+0023,2024-03,304349,5471.0,Nato
+0023,2024-04,431944,10755.0,Nato
+0023,2024-05,166096,3174.0,Nato
+0023,2024-06,516845,9149.0,Nato
+0023,2024-07,262536,4738.0,Nato
+0023,2024-08,323315,6178.0,Nato
+0023,2024-09,292583,6907.0,Nato
+0023,2024-10,217079,3571.0,Nato
+0023,2024-11,234344,6374.0,Nato
+0023,2024-12,178349,2272.0,Nato
+0023,2025-01,226844,3802.0,Nato
+0023,2025-02,171417,5179.0,Nato
+0023,2025-03,244205,4248.0,Nato
+0023,2025-04,217298,3698.0,Nato
+0023,2025-05,388565,10555.0,Nato
+0023,2025-06,248166,4522.0,Nato
+0023,2025-07,172354,1727.0,Nato
+0023,2025-08,210372,5759.0,Nato
+0023,2025-09,321041,8487.0,Nato
+0023,2025-10,445923,8151.0,Nato
+0023,2025-11,300071,4397.0,Nato
+0023,2025-12,375185,8954.0,Nato
+0023,2026-01,151244,3235.0,Nato
+0023,2026-02,466435,13714.0,Nato
+0023,2026-03,257846,3375.0,Nato
+0023,2026-04,507074,13191.0,Nato
+0023,2026-05,244573,4893.0,Nato
+0023,2026-06,244954,3246.0,Nato
+0023,2026-07,337063,8238.0,Nato
+0023,2026-08,389124,8187.0,Nato
+0023,2026-09,420933,9972.0,Nato
+0024,2013-01,62525,250.0,Lafta
+0024,2013-02,0,0.0,Lafta
+0024,2013-03,0,0.0,Lafta
+0024,2013-04,34530,17000.0,Lafta
+0024,2013-05,47520,24000.0,Lafta
+0024,2013-06,28786,17000.0,Lafta
+0024,2013-07,46960,24000.0,Lafta
+0024,2013-08,0,0.0,Lafta
+0024,2013-09,0,0.0,Lafta
+0024,2013-10,27489,392.0,Lafta
+0024,2013-11,0,0.0,Lafta
+0024,2013-12,0,0.0,Lafta
+0024,2014-05,32640,20451.0,Lafta
+0024,2014-06,0,0.0,Lafta
+0024,2014-07,9380,113.0,Lafta
+0024,2014-08,9608,91.0,Lafta
+0024,2014-09,46656,19200.0,Lafta
+0024,2014-10,0,0.0,Lafta
+0024,2014-11,0,0.0,Lafta
+0024,2014-12,58320,24000.0,Lafta
+0024,2015-03,2230,4.0,Lafta
+0024,2015-04,4620,44.0,Lafta
+0024,2015-05,0,0.0,Lafta
+0024,2015-06,0,0.0,Lafta
+0024,2015-07,11114,68.0,Lafta
+0024,2015-08,0,0.0,Lafta
+0024,2015-09,50894,20460.0,Lafta
+0024,2015-10,38394,24078.0,Lafta
+0024,2015-11,0,0.0,Lafta
+0024,2015-12,46040,24965.0,Lafta
+0024,2016-01,7409,1.0,Lafta
+0024,2016-02,0,0.0,Lafta
+0024,2016-03,0,0.0,Lafta
+0024,2016-04,44540,24743.0,Lafta
+0024,2016-05,41160,24000.0,Lafta
+0024,2016-06,0,0.0,Lafta
+0024,2016-07,0,0.0,Lafta
+0024,2016-08,0,0.0,Lafta
+0024,2016-09,0,0.0,Lafta
+0024,2016-10,39912,22800.0,Lafta
+0024,2016-11,26274,81.0,Lafta
+0024,2016-12,30600,18000.0,Lafta
+0024,2017-04,13590,51.0,Lafta
+0024,2017-05,0,0.0,Lafta
+0024,2017-06,53801,21172.0,Lafta
+0024,2017-07,0,0.0,Lafta
+0024,2017-08,0,0.0,Lafta
+0024,2017-09,0,0.0,Lafta
+0024,2017-10,31810,1172.0,Lafta
+0024,2017-11,0,0.0,Lafta
+0024,2017-12,0,0.0,Lafta
+0024,2018-03,35316,21600.0,Lafta
+0024,2018-04,7839,22.0,Lafta
+0024,2018-05,6505,1643.0,Lafta
+0024,2018-06,0,0.0,Lafta
+0024,2018-07,37440,24000.0,Lafta
+0024,2018-08,0,0.0,Lafta
+0024,2018-09,34560,24000.0,Lafta
+0024,2018-10,0,0.0,Lafta
+0024,2018-11,3633,11.0,Lafta
+0024,2018-12,3634,11.0,Lafta
+0024,2019-03,37619,20608.0,Lafta
+0024,2019-04,0,0.0,Lafta
+0024,2019-05,0,0.0,Lafta
+0024,2019-06,0,0.0,Lafta
+0024,2019-07,8000,23.0,Lafta
+0024,2019-08,0,0.0,Lafta
+0024,2019-09,0,0.0,Lafta
+0024,2019-10,20644,14304.0,Lafta
+0024,2019-11,42168,1554.0,Lafta
+0024,2019-12,7724,35.0,Lafta
+0024,2020-01,30936,400.0,Lafta
+0024,2020-02,0,0.0,Lafta
+0024,2020-03,6328,11.0,Lafta
+0024,2020-04,0,0.0,Lafta
+0024,2020-05,0,0.0,Lafta
+0024,2020-06,127848,4712.0,Lafta
+0024,2020-07,0,0.0,Lafta
+0024,2020-08,0,0.0,Lafta
+0024,2020-09,0,0.0,Lafta
+0024,2020-10,0,0.0,Lafta
+0024,2020-11,0,0.0,Lafta
+0024,2020-12,0,0.0,Lafta
+0024,2021-02,25017,922.0,Lafta
+0024,2021-03,0,0.0,Lafta
+0024,2021-04,0,0.0,Lafta
+0024,2021-05,33304,434.0,Lafta
+0024,2021-06,0,0.0,Lafta
+0024,2021-07,0,0.0,Lafta
+0024,2021-08,0,0.0,Lafta
+0024,2021-09,0,0.0,Lafta
+0024,2021-10,0,0.0,Lafta
+0024,2021-11,0,0.0,Lafta
+0024,2021-12,0,0.0,Lafta
+0024,2022-02,9694,23.0,Lafta
+0024,2022-03,58080,24926.0,Lafta
+0024,2022-04,0,0.0,Lafta
+0024,2022-05,0,0.0,Lafta
+0024,2022-06,0,0.0,Lafta
+0024,2022-07,0,0.0,Lafta
+0024,2022-08,53280,24000.0,Lafta
+0024,2022-09,0,0.0,Lafta
+0024,2022-10,0,0.0,Lafta
+0024,2022-11,0,0.0,Lafta
+0024,2022-12,0,0.0,Lafta
+0024,2023-01,4612,11.0,Lafta
+0024,2023-02,0,0.0,Lafta
+0024,2023-03,0,0.0,Lafta
+0024,2023-04,47033,21011.0,Lafta
+0024,2023-05,9424,26.0,Lafta
+0024,2023-06,0,0.0,Lafta
+0024,2023-07,0,0.0,Lafta
+0024,2023-08,5331,11.0,Lafta
+0024,2023-09,0,0.0,Lafta
+0024,2023-10,10018,369.0,Lafta
+0024,2023-11,10202,47.0,Lafta
+0024,2023-12,10338,24.0,Lafta
+0024,2024-02,29184,19200.0,Lafta
+0024,2024-03,0,0.0,Lafta
+0024,2024-04,9526,23.0,Lafta
+0024,2024-05,10256,22.0,Lafta
+0024,2024-06,0,0.0,Lafta
+0024,2024-07,0,0.0,Lafta
+0024,2024-08,0,0.0,Lafta
+0024,2024-09,37942,19211.0,Lafta
+0024,2024-10,42014,1548.0,Lafta
+0024,2024-11,0,0.0,Lafta
+0024,2024-12,0,0.0,Lafta
+0024,2025-02,0,0.0,Lafta
+0024,2025-03,0,0.0,Lafta
+0024,2025-04,15000,2500.0,Lafta
+0024,2025-05,0,0.0,Lafta
+0024,2025-06,0,0.0,Lafta
+0024,2025-07,0,0.0,Lafta
+0024,2025-08,0,0.0,Lafta
+0024,2025-09,0,0.0,Lafta
+0024,2025-10,0,0.0,Lafta
+0024,2025-11,28440,18000.0,Lafta
+0024,2025-12,0,0.0,Lafta
+0024,2026-08,32900,14000.0,Lafta
+0024,2026-09,5272,20.0,Lafta
+0025,2013-01,233138,3950.0,Euro Area
+0025,2013-02,243369,2330.0,Euro Area
+0025,2013-03,251305,2683.0,Euro Area
+0025,2013-04,237704,4916.0,Euro Area
+0025,2013-05,167985,2104.0,Euro Area
+0025,2013-06,156790,2443.0,Euro Area
+0025,2013-07,183124,3001.0,Euro Area
+0025,2013-08,178861,1913.0,Euro Area
+0025,2013-09,184759,2019.0,Euro Area
+0025,2013-10,210741,4021.0,Euro Area
+0025,2013-11,228891,2378.0,Euro Area
+0025,2013-12,108728,5394.0,Euro Area
+0025,2014-01,206149,3000.0,Euro Area
+0025,2014-02,263832,4079.0,Euro Area
+0025,2014-03,204791,4773.0,Euro Area
+0025,2014-04,291491,3142.0,Euro Area
+0025,2014-05,344702,3873.0,Euro Area
+0025,2014-06,261571,1693.0,Euro Area
+0025,2014-07,389896,6507.0,Euro Area
+0025,2014-08,169351,2957.0,Euro Area
+0025,2014-09,207090,2444.0,Euro Area
+0025,2014-10,312437,5586.0,Euro Area
+0025,2014-11,216889,2422.0,Euro Area
+0025,2014-12,79251,1615.0,Euro Area
+0025,2015-01,341448,5269.0,Euro Area
+0025,2015-02,214712,4790.0,Euro Area
+0025,2015-03,354535,4052.0,Euro Area
+0025,2015-04,423690,5574.0,Euro Area
+0025,2015-05,272695,4640.0,Euro Area
+0025,2015-06,364184,6339.0,Euro Area
+0025,2015-07,465966,7508.0,Euro Area
+0025,2015-08,512059,4794.0,Euro Area
+0025,2015-09,494773,8748.0,Euro Area
+0025,2015-10,419248,11248.0,Euro Area
+0025,2015-11,330215,4369.0,Euro Area
+0025,2015-12,149216,3627.0,Euro Area
+0025,2016-01,251813,3145.0,Euro Area
+0025,2016-02,428102,6868.0,Euro Area
+0025,2016-03,552137,11100.0,Euro Area
+0025,2016-04,459610,4867.0,Euro Area
+0025,2016-05,766622,24047.0,Euro Area
+0025,2016-06,247533,5291.0,Euro Area
+0025,2016-07,988121,11034.0,Euro Area
+0025,2016-08,483276,5995.0,Euro Area
+0025,2016-09,732113,13030.0,Euro Area
+0025,2016-10,447298,9263.0,Euro Area
+0025,2016-11,436100,5133.0,Euro Area
+0025,2016-12,424145,7221.0,Euro Area
+0025,2017-01,476337,10215.0,Euro Area
+0025,2017-02,580377,13642.0,Euro Area
+0025,2017-03,423383,5670.0,Euro Area
+0025,2017-04,377258,5889.0,Euro Area
+0025,2017-05,745249,10028.0,Euro Area
+0025,2017-06,833647,20555.0,Euro Area
+0025,2017-07,694030,23669.0,Euro Area
+0025,2017-08,451229,5499.0,Euro Area
+0025,2017-09,512173,10787.0,Euro Area
+0025,2017-10,604760,16723.0,Euro Area
+0025,2017-11,443444,22628.0,Euro Area
+0025,2017-12,104449,888.0,Euro Area
+0025,2018-01,416440,9242.0,Euro Area
+0025,2018-02,320077,3166.0,Euro Area
+0025,2018-03,399774,6665.0,Euro Area
+0025,2018-04,472469,9254.0,Euro Area
+0025,2018-05,339102,2897.0,Euro Area
+0025,2018-06,447684,7750.0,Euro Area
+0025,2018-07,243729,7260.0,Euro Area
+0025,2018-08,671314,14147.0,Euro Area
+0025,2018-09,752146,17804.0,Euro Area
+0025,2018-10,164970,2673.0,Euro Area
+0025,2018-11,455424,4892.0,Euro Area
+0025,2018-12,506270,6314.0,Euro Area
+0025,2019-01,611081,8083.0,Euro Area
+0025,2019-02,143735,1194.0,Euro Area
+0025,2019-03,410395,9092.0,Euro Area
+0025,2019-04,565132,13878.0,Euro Area
+0025,2019-05,165570,1893.0,Euro Area
+0025,2019-06,335279,9042.0,Euro Area
+0025,2019-07,242196,6900.0,Euro Area
+0025,2019-08,624804,19763.0,Euro Area
+0025,2019-09,272094,7961.0,Euro Area
+0025,2019-10,324651,4815.0,Euro Area
+0025,2019-11,199611,2636.0,Euro Area
+0025,2019-12,62704,1637.0,Euro Area
+0025,2020-01,115551,2452.0,Euro Area
+0025,2020-02,242188,3413.0,Euro Area
+0025,2020-03,154230,1338.0,Euro Area
+0025,2020-04,338842,7630.0,Euro Area
+0025,2020-05,284169,8440.0,Euro Area
+0025,2020-06,227099,7068.0,Euro Area
+0025,2020-07,332171,8192.0,Euro Area
+0025,2020-08,198773,2317.0,Euro Area
+0025,2020-09,223910,6283.0,Euro Area
+0025,2020-10,382051,10415.0,Euro Area
+0025,2020-11,99167,965.0,Euro Area
+0025,2020-12,458039,25725.0,Euro Area
+0025,2021-01,285125,6454.0,Euro Area
+0025,2021-02,178691,1490.0,Euro Area
+0025,2021-03,293086,5848.0,Euro Area
+0025,2021-04,177104,2995.0,Euro Area
+0025,2021-05,202470,8315.0,Euro Area
+0025,2021-06,611487,54472.0,Euro Area
+0025,2021-07,299484,5107.0,Euro Area
+0025,2021-08,143758,2711.0,Euro Area
+0025,2021-09,469784,23307.0,Euro Area
+0025,2021-10,124386,1406.0,Euro Area
+0025,2021-11,545204,12972.0,Euro Area
+0025,2021-12,153053,2741.0,Euro Area
+0025,2022-01,332877,4575.0,Euro Area
+0025,2022-02,173192,3674.0,Euro Area
+0025,2022-03,153611,2263.0,Euro Area
+0025,2022-04,210587,2610.0,Euro Area
+0025,2022-05,83977,1219.0,Euro Area
+0025,2022-06,214586,3060.0,Euro Area
+0025,2022-07,325534,7505.0,Euro Area
+0025,2022-08,205236,4049.0,Euro Area
+0025,2022-09,234391,6126.0,Euro Area
+0025,2022-10,205405,4565.0,Euro Area
+0025,2022-11,201132,5268.0,Euro Area
+0025,2022-12,189965,3899.0,Euro Area
+0025,2023-01,164366,2006.0,Euro Area
+0025,2023-02,360060,5396.0,Euro Area
+0025,2023-03,442332,2768.0,Euro Area
+0025,2023-04,123319,1264.0,Euro Area
+0025,2023-05,324997,5144.0,Euro Area
+0025,2023-06,201662,4238.0,Euro Area
+0025,2023-07,190057,5363.0,Euro Area
+0025,2023-08,256611,5160.0,Euro Area
+0025,2023-09,64338,491.0,Euro Area
+0025,2023-10,148450,2850.0,Euro Area
+0025,2023-11,225712,5125.0,Euro Area
+0025,2023-12,390724,7644.0,Euro Area
+0025,2024-01,128584,1409.0,Euro Area
+0025,2024-02,120223,2824.0,Euro Area
+0025,2024-03,252303,5184.0,Euro Area
+0025,2024-04,499324,12690.0,Euro Area
+0025,2024-05,166096,3174.0,Euro Area
+0025,2024-06,497383,9040.0,Euro Area
+0025,2024-07,260356,4727.0,Euro Area
+0025,2024-08,303154,6100.0,Euro Area
+0025,2024-09,269963,6273.0,Euro Area
+0025,2024-10,200211,2949.0,Euro Area
+0025,2024-11,234344,6374.0,Euro Area
+0025,2024-12,178349,2272.0,Euro Area
+0025,2025-01,219190,3602.0,Euro Area
+0025,2025-02,157017,4391.0,Euro Area
+0025,2025-03,244205,4248.0,Euro Area
+0025,2025-04,214004,3688.0,Euro Area
+0025,2025-05,388565,10555.0,Euro Area
+0025,2025-06,248166,4522.0,Euro Area
+0025,2025-07,149427,1608.0,Euro Area
+0025,2025-08,207102,5744.0,Euro Area
+0025,2025-09,321041,8487.0,Euro Area
+0025,2025-10,445923,8151.0,Euro Area
+0025,2025-11,296968,4378.0,Euro Area
+0025,2025-12,373975,8981.0,Euro Area
+0025,2026-01,151244,3235.0,Euro Area
+0025,2026-02,461661,13706.0,Euro Area
+0025,2026-03,255350,3374.0,Euro Area
+0025,2026-04,495536,12891.0,Euro Area
+0025,2026-05,241226,4861.0,Euro Area
+0025,2026-06,241684,3231.0,Euro Area
+0025,2026-07,310170,8038.0,Euro Area
+0025,2026-08,362256,7987.0,Euro Area
+0025,2026-09,407499,9872.0,Euro Area
+0026,2013-01,232949,4690.0,Apec
+0026,2013-02,176773,4876.0,Apec
+0026,2013-03,172363,4440.0,Apec
+0026,2013-04,172363,4467.0,Apec
+0026,2013-05,171196,4440.0,Apec
+0026,2013-06,171196,4440.0,Apec
+0026,2013-07,226438,5920.0,Apec
+0026,2013-08,75955,2220.0,Apec
+0026,2013-09,113932,3330.0,Apec
+0026,2013-10,181699,4832.0,Apec
+0026,2013-11,159423,4607.0,Apec
+0026,2013-12,3041,537.0,Apec
+0026,2014-01,166618,4740.0,Apec
+0026,2014-02,151453,4574.0,Apec
+0026,2014-03,136367,3957.0,Apec
+0026,2014-04,131745,3700.0,Apec
+0026,2014-05,163905,4440.0,Apec
+0026,2014-06,136587,3700.0,Apec
+0026,2014-07,200628,19583.0,Apec
+0026,2014-08,181389,4537.0,Apec
+0026,2014-09,0,0.0,Apec
+0026,2014-10,126244,3760.0,Apec
+0026,2014-11,0,0.0,Apec
+0026,2014-12,108323,2960.0,Apec
+0026,2015-01,108323,2960.0,Apec
+0026,2015-02,41256,157.0,Apec
+0026,2015-03,100683,2960.0,Apec
+0026,2015-04,257983,7694.0,Apec
+0026,2015-05,94444,2960.0,Apec
+0026,2015-06,124102,3700.0,Apec
+0026,2015-07,110292,3028.0,Apec
+0026,2015-08,130240,2979.0,Apec
+0026,2015-09,135884,3791.0,Apec
+0026,2015-10,102464,3038.0,Apec
+0026,2015-11,96354,3134.0,Apec
+0026,2015-12,94341,3952.0,Apec
+0026,2016-01,218085,7239.0,Apec
+0026,2016-02,163327,5180.0,Apec
+0026,2016-03,104465,3760.0,Apec
+0026,2016-04,157234,5183.0,Apec
+0026,2016-05,372055,10480.0,Apec
+0026,2016-06,127459,4140.0,Apec
+0026,2016-07,121025,3515.0,Apec
+0026,2016-08,127395,3700.0,Apec
+0026,2016-09,187000,5920.0,Apec
+0026,2016-10,0,0.0,Apec
+0026,2016-11,295890,8350.0,Apec
+0026,2016-12,156530,4477.0,Apec
+0026,2017-01,134298,4528.0,Apec
+0026,2017-02,147686,4440.0,Apec
+0026,2017-03,123072,3700.0,Apec
+0026,2017-04,173174,5091.0,Apec
+0026,2017-05,143942,5040.0,Apec
+0026,2017-06,172212,6410.0,Apec
+0026,2017-07,129369,3700.0,Apec
+0026,2017-08,172319,5440.0,Apec
+0026,2017-09,136413,4052.0,Apec
+0026,2017-10,196632,5612.0,Apec
+0026,2017-11,0,0.0,Apec
+0026,2017-12,0,0.0,Apec
+0026,2018-01,140047,3725.0,Apec
+0026,2018-02,147686,4440.0,Apec
+0026,2018-03,133164,3700.0,Apec
+0026,2018-04,300800,8162.0,Apec
+0026,2018-05,165662,6683.0,Apec
+0026,2018-06,132693,4145.0,Apec
+0026,2018-07,177915,6504.0,Apec
+0026,2018-08,229753,17793.0,Apec
+0026,2018-09,226673,59770.0,Apec
+0026,2018-10,439288,16628.0,Apec
+0026,2018-11,3633,11.0,Apec
+0026,2018-12,217189,18117.0,Apec
+0026,2019-01,388716,10821.0,Apec
+0026,2019-02,21744,1041.0,Apec
+0026,2019-03,135969,3908.0,Apec
+0026,2019-04,335321,9200.0,Apec
+0026,2019-05,598599,16049.0,Apec
+0026,2019-06,2430,50.0,Apec
+0026,2019-07,455948,15201.0,Apec
+0026,2019-08,255711,8789.0,Apec
+0026,2019-09,291936,11642.0,Apec
+0026,2019-10,341796,11287.0,Apec
+0026,2019-11,516902,20642.0,Apec
+0026,2019-12,298527,10159.0,Apec
+0026,2020-01,226662,6343.0,Apec
+0026,2020-02,153387,4113.0,Apec
+0026,2020-03,265020,8723.0,Apec
+0026,2020-04,2720,4.0,Apec
+0026,2020-05,270104,12753.0,Apec
+0026,2020-06,138708,4912.0,Apec
+0026,2020-07,222689,6187.0,Apec
+0026,2020-08,242651,4166.0,Apec
+0026,2020-09,615732,16740.0,Apec
+0026,2020-10,272674,8105.0,Apec
+0026,2020-11,56983,1712.0,Apec
+0026,2020-12,420184,30431.0,Apec
+0026,2021-01,26477,420.0,Apec
+0026,2021-02,259371,8826.0,Apec
+0026,2021-03,202928,5743.0,Apec
+0026,2021-04,158116,4475.0,Apec
+0026,2021-05,186500,4634.0,Apec
+0026,2021-06,178093,4440.0,Apec
+0026,2021-07,226820,6232.0,Apec
+0026,2021-08,3942,3701.0,Apec
+0026,2021-09,7050,15.0,Apec
+0026,2021-10,25200,400.0,Apec
+0026,2021-11,177383,6808.0,Apec
+0026,2021-12,141912,3700.0,Apec
+0026,2022-01,270028,5720.0,Apec
+0026,2022-02,190107,7308.0,Apec
+0026,2022-03,142828,4626.0,Apec
+0026,2022-04,0,0.0,Apec
+0026,2022-05,144467,4102.0,Apec
+0026,2022-06,90341,2055.0,Apec
+0026,2022-07,90600,1200.0,Apec
+0026,2022-08,416744,11100.0,Apec
+0026,2022-09,471870,13244.0,Apec
+0026,2022-10,139372,21667.0,Apec
+0026,2022-11,0,0.0,Apec
+0026,2022-12,132674,3701.0,Apec
+0026,2023-01,135028,3985.0,Apec
+0026,2023-02,18059,2896.0,Apec
+0026,2023-03,95636,1253.0,Apec
+0026,2023-04,33127,509.0,Apec
+0026,2023-05,229685,6977.0,Apec
+0026,2023-06,127587,5166.0,Apec
+0026,2023-07,30000,400.0,Apec
+0026,2023-08,210153,5936.0,Apec
+0026,2023-09,2822,504.0,Apec
+0026,2023-10,55018,969.0,Apec
+0026,2023-11,59782,667.0,Apec
+0026,2023-12,13463,126.0,Apec
+0026,2024-01,206467,5965.0,Apec
+0026,2024-02,0,0.0,Apec
+0026,2024-03,104395,2995.0,Apec
+0026,2024-04,9526,23.0,Apec
+0026,2024-05,154560,4462.0,Apec
+0026,2024-06,76282,2542.0,Apec
+0026,2024-07,71274,2231.0,Apec
+0026,2024-08,110592,5510.0,Apec
+0026,2024-09,76612,2231.0,Apec
+0026,2024-10,42014,1548.0,Apec
+0026,2024-11,141852,4440.0,Apec
+0026,2024-12,108636,5987.0,Apec
+0026,2025-02,70826,3235.0,Apec
+0026,2025-03,121280,4440.0,Apec
+0026,2025-04,18294,2510.0,Apec
+0026,2025-05,131219,4810.0,Apec
+0026,2025-06,0,0.0,Apec
+0026,2025-07,34489,2486.0,Apec
+0026,2025-08,3270,15.0,Apec
+0026,2025-09,10229,1707.0,Apec
+0026,2025-10,17864,592.0,Apec
+0026,2025-11,0,0.0,Apec
+0026,2025-12,3712,2.0,Apec
+0026,2026-01,8075,470.0,Apec
+0026,2026-02,4774,8.0,Apec
+0026,2026-03,15173,730.0,Apec
+0026,2026-04,0,0.0,Apec
+0026,2026-05,24408,1360.0,Apec
+0026,2026-06,3270,15.0,Apec
+0026,2026-07,23318,1712.0,Apec
+0026,2026-08,38889,204.0,Apec
+0026,2026-09,29400,400.0,Apec
+0027,2014-10,14187,800.0,Asean
+0027,2014-11,0,0.0,Asean
+0027,2014-12,0,0.0,Asean
+0027,2015-11,4613,174.0,Asean
+0027,2015-12,0,0.0,Asean
+0027,2016-03,11135,800.0,Asean
+0027,2016-04,0,0.0,Asean
+0027,2016-05,0,0.0,Asean
+0027,2016-06,0,0.0,Asean
+0027,2016-07,0,0.0,Asean
+0027,2016-08,0,0.0,Asean
+0027,2016-09,0,0.0,Asean
+0027,2016-10,0,0.0,Asean
+0027,2016-11,0,0.0,Asean
+0027,2016-12,0,0.0,Asean
+0027,2017-01,8685,600.0,Asean
+0027,2017-02,0,0.0,Asean
+0027,2017-03,0,0.0,Asean
+0027,2017-04,0,0.0,Asean
+0027,2017-05,0,0.0,Asean
+0027,2017-06,0,0.0,Asean
+0027,2017-07,0,0.0,Asean
+0027,2017-08,16035,1000.0,Asean
+0027,2017-09,0,0.0,Asean
+0027,2017-10,0,0.0,Asean
+0027,2017-11,0,0.0,Asean
+0027,2017-12,0,0.0,Asean
+0027,2018-01,6865,25.0,Asean
+0027,2018-02,0,0.0,Asean
+0027,2018-03,0,0.0,Asean
+0027,2018-04,0,0.0,Asean
+0027,2018-05,0,0.0,Asean
+0027,2018-06,0,0.0,Asean
+0027,2018-07,0,0.0,Asean
+0027,2018-08,22218,1200.0,Asean
+0027,2018-09,0,0.0,Asean
+0027,2018-10,0,0.0,Asean
+0027,2018-11,0,0.0,Asean
+0027,2018-12,0,0.0,Asean
+0027,2019-09,24239,1369.0,Asean
+0027,2019-10,0,0.0,Asean
+0027,2019-11,0,0.0,Asean
+0027,2019-12,0,0.0,Asean
+0027,2020-04,2720,4.0,Asean
+0027,2020-05,0,0.0,Asean
+0027,2020-06,0,0.0,Asean
+0027,2020-07,0,0.0,Asean
+0027,2020-08,0,0.0,Asean
+0027,2020-09,0,0.0,Asean
+0027,2020-10,0,0.0,Asean
+0027,2020-11,0,0.0,Asean
+0027,2020-12,6500,2818.0,Asean
+0027,2021-08,3942,3701.0,Asean
+0027,2021-09,0,0.0,Asean
+0027,2021-10,0,0.0,Asean
+0027,2021-11,0,0.0,Asean
+0027,2021-12,0,0.0,Asean
+0027,2023-11,4580,20.0,Asean
+0027,2023-12,0,0.0,Asean
+0027,2025-10,17864,592.0,Asean
+0027,2025-11,0,0.0,Asean
+0027,2025-12,0,0.0,Asean
+0027,2026-01,8075,470.0,Asean
+0027,2026-02,0,0.0,Asean
+0027,2026-03,0,0.0,Asean
+0027,2026-04,0,0.0,Asean
+0027,2026-05,0,0.0,Asean
+0027,2026-06,0,0.0,Asean
+0027,2026-07,8685,150.0,Asean
+0027,2026-08,3192,19.0,Asean
+0027,2026-09,0,0.0,Asean
+0028,2013-03,65360,380.0,Cacm
+0028,2013-04,7509,100.0,Cacm
+0028,2013-05,0,0.0,Cacm
+0028,2013-06,0,0.0,Cacm
+0028,2013-07,0,0.0,Cacm
+0028,2013-08,0,0.0,Cacm
+0028,2013-09,5800,200.0,Cacm
+0028,2013-10,0,0.0,Cacm
+0028,2013-11,0,0.0,Cacm
+0028,2013-12,0,0.0,Cacm
+0028,2014-09,7637,100.0,Cacm
+0028,2014-10,0,0.0,Cacm
+0028,2014-11,0,0.0,Cacm
+0028,2014-12,0,0.0,Cacm
+0028,2015-03,5797,227.0,Cacm
+0028,2015-04,7725,100.0,Cacm
+0028,2015-05,0,0.0,Cacm
+0028,2015-06,0,0.0,Cacm
+0028,2015-07,0,0.0,Cacm
+0028,2015-08,0,0.0,Cacm
+0028,2015-09,0,0.0,Cacm
+0028,2015-10,0,0.0,Cacm
+0028,2015-11,0,0.0,Cacm
+0028,2015-12,0,0.0,Cacm
+0028,2016-02,8522,100.0,Cacm
+0028,2016-03,0,0.0,Cacm
+0028,2016-04,0,0.0,Cacm
+0028,2016-05,0,0.0,Cacm
+0028,2016-06,0,0.0,Cacm
+0028,2016-07,0,0.0,Cacm
+0028,2016-08,8868,100.0,Cacm
+0028,2016-09,0,0.0,Cacm
+0028,2016-10,0,0.0,Cacm
+0028,2016-11,0,0.0,Cacm
+0028,2016-12,7680,400.0,Cacm
+0028,2017-01,5333,24.0,Cacm
+0028,2017-02,49660,2600.0,Cacm
+0028,2017-03,8673,100.0,Cacm
+0028,2017-04,0,0.0,Cacm
+0028,2017-05,101480,5800.0,Cacm
+0028,2017-06,0,0.0,Cacm
+0028,2017-07,88313,4040.0,Cacm
+0028,2017-08,10350,460.0,Cacm
+0028,2017-09,0,0.0,Cacm
+0028,2017-10,91155,5145.0,Cacm
+0028,2017-11,8673,100.0,Cacm
+0028,2017-12,36500,2000.0,Cacm
+0028,2018-01,8442,47.0,Cacm
+0028,2018-02,0,0.0,Cacm
+0028,2018-03,84000,5000.0,Cacm
+0028,2018-04,106148,4740.0,Cacm
+0028,2018-05,0,0.0,Cacm
+0028,2018-06,9419,30.0,Cacm
+0028,2018-07,0,0.0,Cacm
+0028,2018-08,150210,5000.0,Cacm
+0028,2018-09,65402,2025.0,Cacm
+0028,2018-10,0,0.0,Cacm
+0028,2018-11,3915,120.0,Cacm
+0028,2018-12,19536,600.0,Cacm
+0028,2019-02,58784,1600.0,Cacm
+0028,2019-03,0,0.0,Cacm
+0028,2019-04,225383,6020.0,Cacm
+0028,2019-05,0,0.0,Cacm
+0028,2019-06,257120,7000.0,Cacm
+0028,2019-07,300860,8200.0,Cacm
+0028,2019-08,0,0.0,Cacm
+0028,2019-09,0,0.0,Cacm
+0028,2019-10,0,0.0,Cacm
+0028,2019-11,254042,7010.0,Cacm
+0028,2019-12,0,0.0,Cacm
+0028,2020-03,8815,100.0,Cacm
+0028,2020-04,0,0.0,Cacm
+0028,2020-05,0,0.0,Cacm
+0028,2020-06,0,0.0,Cacm
+0028,2020-07,173293,5100.0,Cacm
+0028,2020-08,0,0.0,Cacm
+0028,2020-09,230300,7000.0,Cacm
+0028,2020-10,0,0.0,Cacm
+0028,2020-11,0,0.0,Cacm
+0028,2020-12,172100,5000.0,Cacm
+0028,2021-04,144500,5000.0,Cacm
+0028,2021-05,144500,5000.0,Cacm
+0028,2021-06,18600,600.0,Cacm
+0028,2021-07,0,0.0,Cacm
+0028,2021-08,208080,7200.0,Cacm
+0028,2021-09,292050,9000.0,Cacm
+0028,2021-10,9100,6.0,Cacm
+0028,2021-11,0,0.0,Cacm
+0028,2021-12,0,0.0,Cacm
+0028,2022-03,16500,500.0,Cacm
+0028,2022-04,85400,2800.0,Cacm
+0028,2022-05,0,0.0,Cacm
+0028,2022-06,0,0.0,Cacm
+0028,2022-07,299679,8027.0,Cacm
+0028,2022-08,237300,6600.0,Cacm
+0028,2022-09,121450,3500.0,Cacm
+0028,2022-10,0,0.0,Cacm
+0028,2022-11,139600,4000.0,Cacm
+0028,2022-12,0,0.0,Cacm
+0028,2023-02,3031,39.0,Cacm
+0028,2023-03,69800,2000.0,Cacm
+0028,2023-04,140486,3800.0,Cacm
+0028,2023-05,0,0.0,Cacm
+0028,2023-06,221820,6000.0,Cacm
+0028,2023-07,10500,100.0,Cacm
+0028,2023-08,323046,7600.0,Cacm
+0028,2023-09,195546,4600.0,Cacm
+0028,2023-10,0,0.0,Cacm
+0028,2023-11,16800,160.0,Cacm
+0028,2023-12,0,0.0,Cacm
+0028,2024-05,140640,3000.0,Cacm
+0028,2024-06,349537,5769.0,Cacm
+0028,2024-07,0,0.0,Cacm
+0028,2024-08,0,0.0,Cacm
+0028,2024-09,55400,620.0,Cacm
+0028,2024-10,278750,5000.0,Cacm
+0028,2024-11,0,0.0,Cacm
+0028,2024-12,0,0.0,Cacm
+0028,2025-02,2225,28.0,Cacm
+0028,2025-03,27500,500.0,Cacm
+0028,2025-04,0,0.0,Cacm
+0028,2025-05,0,0.0,Cacm
+0028,2025-06,4450,50.0,Cacm
+0028,2025-07,424600,7000.0,Cacm
+0028,2025-08,0,0.0,Cacm
+0028,2025-09,47880,280.0,Cacm
+0028,2025-10,196200,3000.0,Cacm
+0028,2025-11,0,0.0,Cacm
+0028,2025-12,201750,3000.0,Cacm
+0028,2026-01,51600,300.0,Cacm
+0028,2026-02,0,0.0,Cacm
+0028,2026-03,247795,3304.0,Cacm
+0028,2026-04,453608,6868.0,Cacm
+0028,2026-05,0,0.0,Cacm
+0028,2026-06,520600,6280.0,Cacm
+0028,2026-07,0,0.0,Cacm
+0028,2026-08,273630,3000.0,Cacm
+0028,2026-09,578870,6000.0,Cacm
+1220,2013-12,3041,537.0,Canada
+1220,2014-07,109296,17250.0,Canada
+1220,2014-08,0,0.0,Canada
+1220,2014-09,0,0.0,Canada
+1220,2014-10,0,0.0,Canada
+1220,2014-11,0,0.0,Canada
+1220,2014-12,0,0.0,Canada
+1220,2016-05,6438,120.0,Canada
+1220,2016-06,0,0.0,Canada
+1220,2016-07,0,0.0,Canada
+1220,2016-08,0,0.0,Canada
+1220,2016-09,0,0.0,Canada
+1220,2016-10,0,0.0,Canada
+1220,2016-11,0,0.0,Canada
+1220,2016-12,0,0.0,Canada
+1220,2017-09,3800,47.0,Canada
+1220,2017-10,0,0.0,Canada
+1220,2017-11,0,0.0,Canada
+1220,2017-12,0,0.0,Canada
+1220,2019-02,8800,25.0,Canada
+1220,2019-03,0,0.0,Canada
+1220,2019-04,0,0.0,Canada
+1220,2019-05,0,0.0,Canada
+1220,2019-06,0,0.0,Canada
+1220,2019-07,0,0.0,Canada
+1220,2019-08,0,0.0,Canada
+1220,2019-09,0,0.0,Canada
+1220,2019-10,0,0.0,Canada
+1220,2019-11,0,0.0,Canada
+1220,2019-12,0,0.0,Canada
+1220,2020-12,86543,14226.0,Canada
+1220,2021-03,9389,30.0,Canada
+1220,2021-04,0,0.0,Canada
+1220,2021-05,0,0.0,Canada
+1220,2021-06,0,0.0,Canada
+1220,2021-07,0,0.0,Canada
+1220,2021-08,0,0.0,Canada
+1220,2021-09,0,0.0,Canada
+1220,2021-10,0,0.0,Canada
+1220,2021-11,0,0.0,Canada
+1220,2021-12,0,0.0,Canada
+1220,2022-01,2116,20.0,Canada
+1220,2022-02,0,0.0,Canada
+1220,2022-03,0,0.0,Canada
+1220,2022-04,0,0.0,Canada
+1220,2022-05,4284,123.0,Canada
+1220,2022-06,27341,1008.0,Canada
+1220,2022-07,0,0.0,Canada
+1220,2022-08,0,0.0,Canada
+1220,2022-09,0,0.0,Canada
+1220,2022-10,0,0.0,Canada
+1220,2022-11,0,0.0,Canada
+1220,2022-12,0,0.0,Canada
+1220,2023-05,2069,819.0,Canada
+1220,2023-06,0,0.0,Canada
+1220,2023-07,0,0.0,Canada
+1220,2023-08,0,0.0,Canada
+1220,2023-09,0,0.0,Canada
+1220,2023-10,0,0.0,Canada
+1220,2023-11,0,0.0,Canada
+1220,2023-12,3125,102.0,Canada
+1220,2024-01,2100,10.0,Canada
+1220,2024-02,0,0.0,Canada
+1220,2024-03,2180,11.0,Canada
+1220,2024-04,0,0.0,Canada
+1220,2024-05,0,0.0,Canada
+1220,2024-06,0,0.0,Canada
+1220,2024-07,2180,11.0,Canada
+1220,2024-08,9285,64.0,Canada
+1220,2024-09,0,0.0,Canada
+1220,2024-10,0,0.0,Canada
+1220,2024-11,0,0.0,Canada
+1220,2024-12,0,0.0,Canada
+1220,2025-02,3270,15.0,Canada
+1220,2025-03,0,0.0,Canada
+1220,2025-04,3294,10.0,Canada
+1220,2025-05,0,0.0,Canada
+1220,2025-06,0,0.0,Canada
+1220,2025-07,0,0.0,Canada
+1220,2025-08,3270,15.0,Canada
+1220,2025-09,0,0.0,Canada
+1220,2025-10,0,0.0,Canada
+1220,2025-11,0,0.0,Canada
+1220,2025-12,0,0.0,Canada
+1220,2026-02,4774,8.0,Canada
+1220,2026-03,0,0.0,Canada
+1220,2026-04,0,0.0,Canada
+1220,2026-05,0,0.0,Canada
+1220,2026-06,3270,15.0,Canada
+1220,2026-07,0,0.0,Canada
+1220,2026-08,0,0.0,Canada
+1220,2026-09,0,0.0,Canada
+1XXX,2013-01,62525,250.0,North America
+1XXX,2013-02,0,0.0,North America
+1XXX,2013-03,0,0.0,North America
+1XXX,2013-04,0,0.0,North America
+1XXX,2013-05,0,0.0,North America
+1XXX,2013-06,0,0.0,North America
+1XXX,2013-07,0,0.0,North America
+1XXX,2013-08,0,0.0,North America
+1XXX,2013-09,0,0.0,North America
+1XXX,2013-10,27489,392.0,North America
+1XXX,2013-11,0,0.0,North America
+1XXX,2013-12,3041,537.0,North America
+1XXX,2014-07,118676,17363.0,North America
+1XXX,2014-08,9608,91.0,North America
+1XXX,2014-09,0,0.0,North America
+1XXX,2014-10,0,0.0,North America
+1XXX,2014-11,0,0.0,North America
+1XXX,2014-12,0,0.0,North America
+1XXX,2015-04,4620,44.0,North America
+1XXX,2015-05,0,0.0,North America
+1XXX,2015-06,0,0.0,North America
+1XXX,2015-07,11114,68.0,North America
+1XXX,2015-08,0,0.0,North America
+1XXX,2015-09,11114,60.0,North America
+1XXX,2015-10,11114,78.0,North America
+1XXX,2015-11,0,0.0,North America
+1XXX,2015-12,2600,965.0,North America
+1XXX,2016-01,7409,1.0,North America
+1XXX,2016-02,0,0.0,North America
+1XXX,2016-03,0,0.0,North America
+1XXX,2016-04,3380,743.0,North America
+1XXX,2016-05,6438,120.0,North America
+1XXX,2016-06,0,0.0,North America
+1XXX,2016-07,0,0.0,North America
+1XXX,2016-08,0,0.0,North America
+1XXX,2016-09,0,0.0,North America
+1XXX,2016-10,0,0.0,North America
+1XXX,2016-11,26274,81.0,North America
+1XXX,2016-12,0,0.0,North America
+1XXX,2017-04,13590,51.0,North America
+1XXX,2017-05,0,0.0,North America
+1XXX,2017-06,16969,1970.0,North America
+1XXX,2017-07,0,0.0,North America
+1XXX,2017-08,0,0.0,North America
+1XXX,2017-09,3800,47.0,North America
+1XXX,2017-10,31810,1172.0,North America
+1XXX,2017-11,0,0.0,North America
+1XXX,2017-12,0,0.0,North America
+1XXX,2018-04,7839,22.0,North America
+1XXX,2018-05,6505,1643.0,North America
+1XXX,2018-06,0,0.0,North America
+1XXX,2018-07,0,0.0,North America
+1XXX,2018-08,0,0.0,North America
+1XXX,2018-09,0,0.0,North America
+1XXX,2018-10,0,0.0,North America
+1XXX,2018-11,3633,11.0,North America
+1XXX,2018-12,3634,11.0,North America
+1XXX,2019-02,8800,25.0,North America
+1XXX,2019-03,9059,208.0,North America
+1XXX,2019-04,0,0.0,North America
+1XXX,2019-05,0,0.0,North America
+1XXX,2019-06,0,0.0,North America
+1XXX,2019-07,0,0.0,North America
+1XXX,2019-08,0,0.0,North America
+1XXX,2019-09,0,0.0,North America
+1XXX,2019-10,2197,4.0,North America
+1XXX,2019-11,42168,1554.0,North America
+1XXX,2019-12,0,0.0,North America
+1XXX,2020-01,30936,400.0,North America
+1XXX,2020-02,0,0.0,North America
+1XXX,2020-03,6328,11.0,North America
+1XXX,2020-04,0,0.0,North America
+1XXX,2020-05,0,0.0,North America
+1XXX,2020-06,127848,4712.0,North America
+1XXX,2020-07,0,0.0,North America
+1XXX,2020-08,0,0.0,North America
+1XXX,2020-09,0,0.0,North America
+1XXX,2020-10,0,0.0,North America
+1XXX,2020-11,0,0.0,North America
+1XXX,2020-12,86543,14226.0,North America
+1XXX,2021-02,25017,922.0,North America
+1XXX,2021-03,9389,30.0,North America
+1XXX,2021-04,0,0.0,North America
+1XXX,2021-05,0,0.0,North America
+1XXX,2021-06,0,0.0,North America
+1XXX,2021-07,0,0.0,North America
+1XXX,2021-08,0,0.0,North America
+1XXX,2021-09,0,0.0,North America
+1XXX,2021-10,0,0.0,North America
+1XXX,2021-11,0,0.0,North America
+1XXX,2021-12,0,0.0,North America
+1XXX,2022-01,2116,20.0,North America
+1XXX,2022-02,9694,23.0,North America
+1XXX,2022-03,2400,926.0,North America
+1XXX,2022-04,0,0.0,North America
+1XXX,2022-05,4284,123.0,North America
+1XXX,2022-06,27341,1008.0,North America
+1XXX,2022-07,0,0.0,North America
+1XXX,2022-08,0,0.0,North America
+1XXX,2022-09,0,0.0,North America
+1XXX,2022-10,0,0.0,North America
+1XXX,2022-11,0,0.0,North America
+1XXX,2022-12,0,0.0,North America
+1XXX,2023-01,4612,11.0,North America
+1XXX,2023-02,0,0.0,North America
+1XXX,2023-03,0,0.0,North America
+1XXX,2023-04,6503,11.0,North America
+1XXX,2023-05,11493,845.0,North America
+1XXX,2023-06,0,0.0,North America
+1XXX,2023-07,0,0.0,North America
+1XXX,2023-08,5331,11.0,North America
+1XXX,2023-09,0,0.0,North America
+1XXX,2023-10,10018,369.0,North America
+1XXX,2023-11,10202,47.0,North America
+1XXX,2023-12,13463,126.0,North America
+1XXX,2024-01,2100,10.0,North America
+1XXX,2024-02,0,0.0,North America
+1XXX,2024-03,2180,11.0,North America
+1XXX,2024-04,9526,23.0,North America
+1XXX,2024-05,10256,22.0,North America
+1XXX,2024-06,0,0.0,North America
+1XXX,2024-07,2180,11.0,North America
+1XXX,2024-08,9285,64.0,North America
+1XXX,2024-09,5686,11.0,North America
+1XXX,2024-10,42014,1548.0,North America
+1XXX,2024-11,0,0.0,North America
+1XXX,2024-12,0,0.0,North America
+1XXX,2025-02,3270,15.0,North America
+1XXX,2025-03,0,0.0,North America
+1XXX,2025-04,3294,10.0,North America
+1XXX,2025-05,0,0.0,North America
+1XXX,2025-06,0,0.0,North America
+1XXX,2025-07,0,0.0,North America
+1XXX,2025-08,3270,15.0,North America
+1XXX,2025-09,0,0.0,North America
+1XXX,2025-10,0,0.0,North America
+1XXX,2025-11,0,0.0,North America
+1XXX,2025-12,0,0.0,North America
+1XXX,2026-02,4774,8.0,North America
+1XXX,2026-03,0,0.0,North America
+1XXX,2026-04,0,0.0,North America
+1XXX,2026-05,0,0.0,North America
+1XXX,2026-06,3270,15.0,North America
+1XXX,2026-07,0,0.0,North America
+1XXX,2026-08,0,0.0,North America
+1XXX,2026-09,0,0.0,North America
+2010,2013-01,62525,250.0,Mexique
+2010,2013-02,0,0.0,Mexique
+2010,2013-03,0,0.0,Mexique
+2010,2013-04,0,0.0,Mexique
+2010,2013-05,0,0.0,Mexique
+2010,2013-06,0,0.0,Mexique
+2010,2013-07,0,0.0,Mexique
+2010,2013-08,0,0.0,Mexique
+2010,2013-09,0,0.0,Mexique
+2010,2013-10,27489,392.0,Mexique
+2010,2013-11,0,0.0,Mexique
+2010,2013-12,0,0.0,Mexique
+2010,2014-07,9380,113.0,Mexique
+2010,2014-08,9608,91.0,Mexique
+2010,2014-09,0,0.0,Mexique
+2010,2014-10,0,0.0,Mexique
+2010,2014-11,0,0.0,Mexique
+2010,2014-12,0,0.0,Mexique
+2010,2015-04,4620,44.0,Mexique
+2010,2015-05,0,0.0,Mexique
+2010,2015-06,0,0.0,Mexique
+2010,2015-07,11114,68.0,Mexique
+2010,2015-08,0,0.0,Mexique
+2010,2015-09,11114,60.0,Mexique
+2010,2015-10,11114,78.0,Mexique
+2010,2015-11,0,0.0,Mexique
+2010,2015-12,2600,965.0,Mexique
+2010,2016-01,7409,1.0,Mexique
+2010,2016-02,0,0.0,Mexique
+2010,2016-03,0,0.0,Mexique
+2010,2016-04,3380,743.0,Mexique
+2010,2016-05,0,0.0,Mexique
+2010,2016-06,0,0.0,Mexique
+2010,2016-07,0,0.0,Mexique
+2010,2016-08,0,0.0,Mexique
+2010,2016-09,0,0.0,Mexique
+2010,2016-10,0,0.0,Mexique
+2010,2016-11,26274,81.0,Mexique
+2010,2016-12,0,0.0,Mexique
+2010,2017-04,13590,51.0,Mexique
+2010,2017-05,0,0.0,Mexique
+2010,2017-06,16969,1970.0,Mexique
+2010,2017-07,0,0.0,Mexique
+2010,2017-08,0,0.0,Mexique
+2010,2017-09,0,0.0,Mexique
+2010,2017-10,31810,1172.0,Mexique
+2010,2017-11,0,0.0,Mexique
+2010,2017-12,0,0.0,Mexique
+2010,2018-04,7839,22.0,Mexique
+2010,2018-05,6505,1643.0,Mexique
+2010,2018-06,0,0.0,Mexique
+2010,2018-07,0,0.0,Mexique
+2010,2018-08,0,0.0,Mexique
+2010,2018-09,0,0.0,Mexique
+2010,2018-10,0,0.0,Mexique
+2010,2018-11,3633,11.0,Mexique
+2010,2018-12,3634,11.0,Mexique
+2010,2019-03,9059,208.0,Mexique
+2010,2019-04,0,0.0,Mexique
+2010,2019-05,0,0.0,Mexique
+2010,2019-06,0,0.0,Mexique
+2010,2019-07,0,0.0,Mexique
+2010,2019-08,0,0.0,Mexique
+2010,2019-09,0,0.0,Mexique
+2010,2019-10,2197,4.0,Mexique
+2010,2019-11,42168,1554.0,Mexique
+2010,2019-12,0,0.0,Mexique
+2010,2020-01,30936,400.0,Mexique
+2010,2020-02,0,0.0,Mexique
+2010,2020-03,6328,11.0,Mexique
+2010,2020-04,0,0.0,Mexique
+2010,2020-05,0,0.0,Mexique
+2010,2020-06,127848,4712.0,Mexique
+2010,2020-07,0,0.0,Mexique
+2010,2020-08,0,0.0,Mexique
+2010,2020-09,0,0.0,Mexique
+2010,2020-10,0,0.0,Mexique
+2010,2020-11,0,0.0,Mexique
+2010,2020-12,0,0.0,Mexique
+2010,2021-02,25017,922.0,Mexique
+2010,2021-03,0,0.0,Mexique
+2010,2021-04,0,0.0,Mexique
+2010,2021-05,0,0.0,Mexique
+2010,2021-06,0,0.0,Mexique
+2010,2021-07,0,0.0,Mexique
+2010,2021-08,0,0.0,Mexique
+2010,2021-09,0,0.0,Mexique
+2010,2021-10,0,0.0,Mexique
+2010,2021-11,0,0.0,Mexique
+2010,2021-12,0,0.0,Mexique
+2010,2022-02,9694,23.0,Mexique
+2010,2022-03,2400,926.0,Mexique
+2010,2022-04,0,0.0,Mexique
+2010,2022-05,0,0.0,Mexique
+2010,2022-06,0,0.0,Mexique
+2010,2022-07,0,0.0,Mexique
+2010,2022-08,0,0.0,Mexique
+2010,2022-09,0,0.0,Mexique
+2010,2022-10,0,0.0,Mexique
+2010,2022-11,0,0.0,Mexique
+2010,2022-12,0,0.0,Mexique
+2010,2023-01,4612,11.0,Mexique
+2010,2023-02,0,0.0,Mexique
+2010,2023-03,0,0.0,Mexique
+2010,2023-04,6503,11.0,Mexique
+2010,2023-05,9424,26.0,Mexique
+2010,2023-06,0,0.0,Mexique
+2010,2023-07,0,0.0,Mexique
+2010,2023-08,5331,11.0,Mexique
+2010,2023-09,0,0.0,Mexique
+2010,2023-10,10018,369.0,Mexique
+2010,2023-11,10202,47.0,Mexique
+2010,2023-12,10338,24.0,Mexique
+2010,2024-04,9526,23.0,Mexique
+2010,2024-05,10256,22.0,Mexique
+2010,2024-06,0,0.0,Mexique
+2010,2024-07,0,0.0,Mexique
+2010,2024-08,0,0.0,Mexique
+2010,2024-09,5686,11.0,Mexique
+2010,2024-10,42014,1548.0,Mexique
+2010,2024-11,0,0.0,Mexique
+2010,2024-12,0,0.0,Mexique
+2050,2013-03,65360,380.0,Guatemala
+2050,2013-04,0,0.0,Guatemala
+2050,2013-05,0,0.0,Guatemala
+2050,2013-06,0,0.0,Guatemala
+2050,2013-07,0,0.0,Guatemala
+2050,2013-08,0,0.0,Guatemala
+2050,2013-09,0,0.0,Guatemala
+2050,2013-10,0,0.0,Guatemala
+2050,2013-11,0,0.0,Guatemala
+2050,2013-12,0,0.0,Guatemala
+2050,2017-08,10350,460.0,Guatemala
+2050,2017-09,0,0.0,Guatemala
+2050,2017-10,80500,5000.0,Guatemala
+2050,2017-11,0,0.0,Guatemala
+2050,2017-12,36500,2000.0,Guatemala
+2050,2018-04,41320,2000.0,Guatemala
+2050,2018-05,0,0.0,Guatemala
+2050,2018-06,0,0.0,Guatemala
+2050,2018-07,0,0.0,Guatemala
+2050,2018-08,55620,2000.0,Guatemala
+2050,2018-09,57620,2000.0,Guatemala
+2050,2018-10,0,0.0,Guatemala
+2050,2018-11,0,0.0,Guatemala
+2050,2018-12,19536,600.0,Guatemala
+2050,2019-02,58784,1600.0,Guatemala
+2050,2019-03,0,0.0,Guatemala
+2050,2019-04,109380,3000.0,Guatemala
+2050,2019-05,0,0.0,Guatemala
+2050,2019-06,112320,3000.0,Guatemala
+2050,2019-07,144800,4000.0,Guatemala
+2050,2019-08,0,0.0,Guatemala
+2050,2019-09,0,0.0,Guatemala
+2050,2019-10,0,0.0,Guatemala
+2050,2019-11,0,0.0,Guatemala
+2050,2019-12,0,0.0,Guatemala
+2050,2020-12,172100,5000.0,Guatemala
+2050,2021-09,292050,9000.0,Guatemala
+2050,2021-10,0,0.0,Guatemala
+2050,2021-11,0,0.0,Guatemala
+2050,2021-12,0,0.0,Guatemala
+2050,2022-07,222600,6000.0,Guatemala
+2050,2022-08,0,0.0,Guatemala
+2050,2022-09,0,0.0,Guatemala
+2050,2022-10,0,0.0,Guatemala
+2050,2022-11,0,0.0,Guatemala
+2050,2022-12,0,0.0,Guatemala
+2050,2023-02,3031,39.0,Guatemala
+2050,2023-03,0,0.0,Guatemala
+2050,2023-04,0,0.0,Guatemala
+2050,2023-05,0,0.0,Guatemala
+2050,2023-06,0,0.0,Guatemala
+2050,2023-07,0,0.0,Guatemala
+2050,2023-08,0,0.0,Guatemala
+2050,2023-09,0,0.0,Guatemala
+2050,2023-10,0,0.0,Guatemala
+2050,2023-11,0,0.0,Guatemala
+2050,2023-12,0,0.0,Guatemala
+2050,2025-02,2225,28.0,Guatemala
+2050,2025-03,0,0.0,Guatemala
+2050,2025-04,0,0.0,Guatemala
+2050,2025-05,0,0.0,Guatemala
+2050,2025-06,4450,50.0,Guatemala
+2050,2025-07,0,0.0,Guatemala
+2050,2025-08,0,0.0,Guatemala
+2050,2025-09,0,0.0,Guatemala
+2050,2025-10,0,0.0,Guatemala
+2050,2025-11,0,0.0,Guatemala
+2050,2025-12,0,0.0,Guatemala
+2050,2026-04,23558,868.0,Guatemala
+2050,2026-05,0,0.0,Guatemala
+2050,2026-06,237900,3000.0,Guatemala
+2050,2026-07,0,0.0,Guatemala
+2050,2026-08,273630,3000.0,Guatemala
+2050,2026-09,0,0.0,Guatemala
+2110,2015-03,5797,227.0,Salvador
+2110,2015-04,0,0.0,Salvador
+2110,2015-05,0,0.0,Salvador
+2110,2015-06,0,0.0,Salvador
+2110,2015-07,0,0.0,Salvador
+2110,2015-08,0,0.0,Salvador
+2110,2015-09,0,0.0,Salvador
+2110,2015-10,0,0.0,Salvador
+2110,2015-11,0,0.0,Salvador
+2110,2015-12,0,0.0,Salvador
+2110,2016-12,7680,400.0,Salvador
+2110,2017-01,5333,24.0,Salvador
+2110,2017-02,49660,2600.0,Salvador
+2110,2017-03,0,0.0,Salvador
+2110,2017-04,0,0.0,Salvador
+2110,2017-05,94080,5600.0,Salvador
+2110,2017-06,0,0.0,Salvador
+2110,2017-07,88313,4040.0,Salvador
+2110,2017-08,0,0.0,Salvador
+2110,2017-09,0,0.0,Salvador
+2110,2017-10,10655,145.0,Salvador
+2110,2017-11,0,0.0,Salvador
+2110,2017-12,0,0.0,Salvador
+2110,2018-01,8442,47.0,Salvador
+2110,2018-02,0,0.0,Salvador
+2110,2018-03,84000,5000.0,Salvador
+2110,2018-04,64828,2740.0,Salvador
+2110,2018-05,0,0.0,Salvador
+2110,2018-06,9419,30.0,Salvador
+2110,2018-07,0,0.0,Salvador
+2110,2018-08,94590,3000.0,Salvador
+2110,2018-09,7782,25.0,Salvador
+2110,2018-10,0,0.0,Salvador
+2110,2018-11,3915,120.0,Salvador
+2110,2018-12,0,0.0,Salvador
+2110,2019-04,116003,3020.0,Salvador
+2110,2019-05,0,0.0,Salvador
+2110,2019-06,144800,4000.0,Salvador
+2110,2019-07,156060,4200.0,Salvador
+2110,2019-08,0,0.0,Salvador
+2110,2019-09,0,0.0,Salvador
+2110,2019-10,0,0.0,Salvador
+2110,2019-11,254042,7010.0,Salvador
+2110,2019-12,0,0.0,Salvador
+2110,2020-07,164500,5000.0,Salvador
+2110,2020-08,0,0.0,Salvador
+2110,2020-09,230300,7000.0,Salvador
+2110,2020-10,0,0.0,Salvador
+2110,2020-11,0,0.0,Salvador
+2110,2020-12,0,0.0,Salvador
+2110,2021-04,144500,5000.0,Salvador
+2110,2021-05,144500,5000.0,Salvador
+2110,2021-06,0,0.0,Salvador
+2110,2021-07,0,0.0,Salvador
+2110,2021-08,208080,7200.0,Salvador
+2110,2021-09,0,0.0,Salvador
+2110,2021-10,0,0.0,Salvador
+2110,2021-11,0,0.0,Salvador
+2110,2021-12,0,0.0,Salvador
+2110,2022-04,85400,2800.0,Salvador
+2110,2022-05,0,0.0,Salvador
+2110,2022-06,0,0.0,Salvador
+2110,2022-07,77079,2027.0,Salvador
+2110,2022-08,209400,6000.0,Salvador
+2110,2022-09,121450,3500.0,Salvador
+2110,2022-10,0,0.0,Salvador
+2110,2022-11,139600,4000.0,Salvador
+2110,2022-12,0,0.0,Salvador
+2110,2023-03,69800,2000.0,Salvador
+2110,2023-04,140486,3800.0,Salvador
+2110,2023-05,0,0.0,Salvador
+2110,2023-06,221820,6000.0,Salvador
+2110,2023-07,0,0.0,Salvador
+2110,2023-08,323046,7600.0,Salvador
+2110,2023-09,195546,4600.0,Salvador
+2110,2023-10,0,0.0,Salvador
+2110,2023-11,0,0.0,Salvador
+2110,2023-12,0,0.0,Salvador
+2110,2024-05,140640,3000.0,Salvador
+2110,2024-06,323680,5600.0,Salvador
+2110,2024-07,0,0.0,Salvador
+2110,2024-08,0,0.0,Salvador
+2110,2024-09,0,0.0,Salvador
+2110,2024-10,278750,5000.0,Salvador
+2110,2024-11,0,0.0,Salvador
+2110,2024-12,0,0.0,Salvador
+2110,2025-07,424600,7000.0,Salvador
+2110,2025-08,0,0.0,Salvador
+2110,2025-09,0,0.0,Salvador
+2110,2025-10,196200,3000.0,Salvador
+2110,2025-11,0,0.0,Salvador
+2110,2025-12,201750,3000.0,Salvador
+2110,2026-03,199620,3000.0,Salvador
+2110,2026-04,430050,6000.0,Salvador
+2110,2026-05,0,0.0,Salvador
+2110,2026-06,233700,3000.0,Salvador
+2110,2026-07,0,0.0,Salvador
+2110,2026-08,0,0.0,Salvador
+2110,2026-09,578870,6000.0,Salvador
+2150,2013-04,7509,100.0,Honduras
+2150,2013-05,0,0.0,Honduras
+2150,2013-06,0,0.0,Honduras
+2150,2013-07,0,0.0,Honduras
+2150,2013-08,0,0.0,Honduras
+2150,2013-09,5800,200.0,Honduras
+2150,2013-10,0,0.0,Honduras
+2150,2013-11,0,0.0,Honduras
+2150,2013-12,0,0.0,Honduras
+2150,2014-09,7637,100.0,Honduras
+2150,2014-10,0,0.0,Honduras
+2150,2014-11,0,0.0,Honduras
+2150,2014-12,0,0.0,Honduras
+2150,2015-04,7725,100.0,Honduras
+2150,2015-05,0,0.0,Honduras
+2150,2015-06,0,0.0,Honduras
+2150,2015-07,0,0.0,Honduras
+2150,2015-08,0,0.0,Honduras
+2150,2015-09,0,0.0,Honduras
+2150,2015-10,0,0.0,Honduras
+2150,2015-11,0,0.0,Honduras
+2150,2015-12,0,0.0,Honduras
+2150,2016-02,8522,100.0,Honduras
+2150,2016-03,0,0.0,Honduras
+2150,2016-04,0,0.0,Honduras
+2150,2016-05,0,0.0,Honduras
+2150,2016-06,0,0.0,Honduras
+2150,2016-07,0,0.0,Honduras
+2150,2016-08,8868,100.0,Honduras
+2150,2016-09,0,0.0,Honduras
+2150,2016-10,0,0.0,Honduras
+2150,2016-11,0,0.0,Honduras
+2150,2016-12,0,0.0,Honduras
+2150,2017-03,8673,100.0,Honduras
+2150,2017-04,0,0.0,Honduras
+2150,2017-05,7400,200.0,Honduras
+2150,2017-06,0,0.0,Honduras
+2150,2017-07,0,0.0,Honduras
+2150,2017-08,0,0.0,Honduras
+2150,2017-09,0,0.0,Honduras
+2150,2017-10,0,0.0,Honduras
+2150,2017-11,8673,100.0,Honduras
+2150,2017-12,0,0.0,Honduras
+2150,2020-03,8815,100.0,Honduras
+2150,2020-04,0,0.0,Honduras
+2150,2020-05,0,0.0,Honduras
+2150,2020-06,0,0.0,Honduras
+2150,2020-07,8793,100.0,Honduras
+2150,2020-08,0,0.0,Honduras
+2150,2020-09,0,0.0,Honduras
+2150,2020-10,0,0.0,Honduras
+2150,2020-11,0,0.0,Honduras
+2150,2020-12,0,0.0,Honduras
+2150,2021-06,18600,600.0,Honduras
+2150,2021-07,0,0.0,Honduras
+2150,2021-08,0,0.0,Honduras
+2150,2021-09,0,0.0,Honduras
+2150,2021-10,9100,6.0,Honduras
+2150,2021-11,0,0.0,Honduras
+2150,2021-12,0,0.0,Honduras
+2150,2022-03,16500,500.0,Honduras
+2150,2022-04,0,0.0,Honduras
+2150,2022-05,0,0.0,Honduras
+2150,2022-06,0,0.0,Honduras
+2150,2022-07,0,0.0,Honduras
+2150,2022-08,27900,600.0,Honduras
+2150,2022-09,0,0.0,Honduras
+2150,2022-10,0,0.0,Honduras
+2150,2022-11,0,0.0,Honduras
+2150,2022-12,0,0.0,Honduras
+2150,2023-07,10500,100.0,Honduras
+2150,2023-08,0,0.0,Honduras
+2150,2023-09,0,0.0,Honduras
+2150,2023-10,0,0.0,Honduras
+2150,2023-11,16800,160.0,Honduras
+2150,2023-12,0,0.0,Honduras
+2150,2024-06,25857,169.0,Honduras
+2150,2024-07,0,0.0,Honduras
+2150,2024-08,0,0.0,Honduras
+2150,2024-09,55400,620.0,Honduras
+2150,2024-10,0,0.0,Honduras
+2150,2024-11,0,0.0,Honduras
+2150,2024-12,0,0.0,Honduras
+2150,2025-03,27500,500.0,Honduras
+2150,2025-04,0,0.0,Honduras
+2150,2025-05,0,0.0,Honduras
+2150,2025-06,0,0.0,Honduras
+2150,2025-07,0,0.0,Honduras
+2150,2025-08,0,0.0,Honduras
+2150,2025-09,47880,280.0,Honduras
+2150,2025-10,0,0.0,Honduras
+2150,2025-11,0,0.0,Honduras
+2150,2025-12,0,0.0,Honduras
+2150,2026-01,51600,300.0,Honduras
+2150,2026-02,0,0.0,Honduras
+2150,2026-03,48175,304.0,Honduras
+2150,2026-04,0,0.0,Honduras
+2150,2026-05,0,0.0,Honduras
+2150,2026-06,49000,280.0,Honduras
+2150,2026-07,0,0.0,Honduras
+2150,2026-08,0,0.0,Honduras
+2150,2026-09,0,0.0,Honduras
+2410,2016-04,2800,66.0,Jamaïque
+2410,2016-05,0,0.0,Jamaïque
+2410,2016-06,0,0.0,Jamaïque
+2410,2016-07,0,0.0,Jamaïque
+2410,2016-08,0,0.0,Jamaïque
+2410,2016-09,0,0.0,Jamaïque
+2410,2016-10,0,0.0,Jamaïque
+2410,2016-11,0,0.0,Jamaïque
+2410,2016-12,0,0.0,Jamaïque
+2450,2023-02,15000,200.0,Haïti
+2450,2023-03,0,0.0,Haïti
+2450,2023-04,0,0.0,Haïti
+2450,2023-05,0,0.0,Haïti
+2450,2023-06,0,0.0,Haïti
+2450,2023-07,0,0.0,Haïti
+2450,2023-08,0,0.0,Haïti
+2450,2023-09,0,0.0,Haïti
+2450,2023-10,0,0.0,Haïti
+2450,2023-11,0,0.0,Haïti
+2450,2023-12,0,0.0,Haïti
+2740,2023-04,4212,720.0,Trinidad And Tobago
+2740,2023-05,0,0.0,Trinidad And Tobago
+2740,2023-06,0,0.0,Trinidad And Tobago
+2740,2023-07,0,0.0,Trinidad And Tobago
+2740,2023-08,0,0.0,Trinidad And Tobago
+2740,2023-09,0,0.0,Trinidad And Tobago
+2740,2023-10,0,0.0,Trinidad And Tobago
+2740,2023-11,0,0.0,Trinidad And Tobago
+2740,2023-12,0,0.0,Trinidad And Tobago
+2XXX,2013-03,65360,380.0,Central America
+2XXX,2013-04,7509,100.0,Central America
+2XXX,2013-05,0,0.0,Central America
+2XXX,2013-06,0,0.0,Central America
+2XXX,2013-07,0,0.0,Central America
+2XXX,2013-08,0,0.0,Central America
+2XXX,2013-09,5800,200.0,Central America
+2XXX,2013-10,0,0.0,Central America
+2XXX,2013-11,0,0.0,Central America
+2XXX,2013-12,0,0.0,Central America
+2XXX,2014-09,7637,100.0,Central America
+2XXX,2014-10,0,0.0,Central America
+2XXX,2014-11,0,0.0,Central America
+2XXX,2014-12,0,0.0,Central America
+2XXX,2015-03,5797,227.0,Central America
+2XXX,2015-04,7725,100.0,Central America
+2XXX,2015-05,0,0.0,Central America
+2XXX,2015-06,0,0.0,Central America
+2XXX,2015-07,0,0.0,Central America
+2XXX,2015-08,0,0.0,Central America
+2XXX,2015-09,0,0.0,Central America
+2XXX,2015-10,0,0.0,Central America
+2XXX,2015-11,0,0.0,Central America
+2XXX,2015-12,0,0.0,Central America
+2XXX,2016-02,8522,100.0,Central America
+2XXX,2016-03,0,0.0,Central America
+2XXX,2016-04,2800,66.0,Central America
+2XXX,2016-05,0,0.0,Central America
+2XXX,2016-06,0,0.0,Central America
+2XXX,2016-07,0,0.0,Central America
+2XXX,2016-08,8868,100.0,Central America
+2XXX,2016-09,0,0.0,Central America
+2XXX,2016-10,0,0.0,Central America
+2XXX,2016-11,0,0.0,Central America
+2XXX,2016-12,7680,400.0,Central America
+2XXX,2017-01,5333,24.0,Central America
+2XXX,2017-02,49660,2600.0,Central America
+2XXX,2017-03,8673,100.0,Central America
+2XXX,2017-04,0,0.0,Central America
+2XXX,2017-05,101480,5800.0,Central America
+2XXX,2017-06,0,0.0,Central America
+2XXX,2017-07,88313,4040.0,Central America
+2XXX,2017-08,10350,460.0,Central America
+2XXX,2017-09,0,0.0,Central America
+2XXX,2017-10,91155,5145.0,Central America
+2XXX,2017-11,8673,100.0,Central America
+2XXX,2017-12,36500,2000.0,Central America
+2XXX,2018-01,8442,47.0,Central America
+2XXX,2018-02,0,0.0,Central America
+2XXX,2018-03,84000,5000.0,Central America
+2XXX,2018-04,106148,4740.0,Central America
+2XXX,2018-05,0,0.0,Central America
+2XXX,2018-06,9419,30.0,Central America
+2XXX,2018-07,0,0.0,Central America
+2XXX,2018-08,150210,5000.0,Central America
+2XXX,2018-09,65402,2025.0,Central America
+2XXX,2018-10,0,0.0,Central America
+2XXX,2018-11,3915,120.0,Central America
+2XXX,2018-12,19536,600.0,Central America
+2XXX,2019-02,58784,1600.0,Central America
+2XXX,2019-03,0,0.0,Central America
+2XXX,2019-04,225383,6020.0,Central America
+2XXX,2019-05,0,0.0,Central America
+2XXX,2019-06,257120,7000.0,Central America
+2XXX,2019-07,300860,8200.0,Central America
+2XXX,2019-08,0,0.0,Central America
+2XXX,2019-09,0,0.0,Central America
+2XXX,2019-10,0,0.0,Central America
+2XXX,2019-11,254042,7010.0,Central America
+2XXX,2019-12,0,0.0,Central America
+2XXX,2020-03,8815,100.0,Central America
+2XXX,2020-04,0,0.0,Central America
+2XXX,2020-05,0,0.0,Central America
+2XXX,2020-06,0,0.0,Central America
+2XXX,2020-07,173293,5100.0,Central America
+2XXX,2020-08,0,0.0,Central America
+2XXX,2020-09,230300,7000.0,Central America
+2XXX,2020-10,0,0.0,Central America
+2XXX,2020-11,0,0.0,Central America
+2XXX,2020-12,172100,5000.0,Central America
+2XXX,2021-04,144500,5000.0,Central America
+2XXX,2021-05,144500,5000.0,Central America
+2XXX,2021-06,18600,600.0,Central America
+2XXX,2021-07,0,0.0,Central America
+2XXX,2021-08,208080,7200.0,Central America
+2XXX,2021-09,292050,9000.0,Central America
+2XXX,2021-10,9100,6.0,Central America
+2XXX,2021-11,0,0.0,Central America
+2XXX,2021-12,0,0.0,Central America
+2XXX,2022-03,16500,500.0,Central America
+2XXX,2022-04,85400,2800.0,Central America
+2XXX,2022-05,0,0.0,Central America
+2XXX,2022-06,0,0.0,Central America
+2XXX,2022-07,299679,8027.0,Central America
+2XXX,2022-08,237300,6600.0,Central America
+2XXX,2022-09,121450,3500.0,Central America
+2XXX,2022-10,0,0.0,Central America
+2XXX,2022-11,139600,4000.0,Central America
+2XXX,2022-12,0,0.0,Central America
+2XXX,2023-02,18031,239.0,Central America
+2XXX,2023-03,69800,2000.0,Central America
+2XXX,2023-04,144698,4520.0,Central America
+2XXX,2023-05,0,0.0,Central America
+2XXX,2023-06,221820,6000.0,Central America
+2XXX,2023-07,10500,100.0,Central America
+2XXX,2023-08,323046,7600.0,Central America
+2XXX,2023-09,195546,4600.0,Central America
+2XXX,2023-10,0,0.0,Central America
+2XXX,2023-11,16800,160.0,Central America
+2XXX,2023-12,0,0.0,Central America
+2XXX,2024-05,140640,3000.0,Central America
+2XXX,2024-06,349537,5769.0,Central America
+2XXX,2024-07,0,0.0,Central America
+2XXX,2024-08,0,0.0,Central America
+2XXX,2024-09,55400,620.0,Central America
+2XXX,2024-10,278750,5000.0,Central America
+2XXX,2024-11,0,0.0,Central America
+2XXX,2024-12,0,0.0,Central America
+2XXX,2025-02,2225,28.0,Central America
+2XXX,2025-03,27500,500.0,Central America
+2XXX,2025-04,0,0.0,Central America
+2XXX,2025-05,0,0.0,Central America
+2XXX,2025-06,4450,50.0,Central America
+2XXX,2025-07,424600,7000.0,Central America
+2XXX,2025-08,0,0.0,Central America
+2XXX,2025-09,47880,280.0,Central America
+2XXX,2025-10,196200,3000.0,Central America
+2XXX,2025-11,0,0.0,Central America
+2XXX,2025-12,201750,3000.0,Central America
+2XXX,2026-01,51600,300.0,Central America
+2XXX,2026-02,0,0.0,Central America
+2XXX,2026-03,247795,3304.0,Central America
+2XXX,2026-04,453608,6868.0,Central America
+2XXX,2026-05,0,0.0,Central America
+2XXX,2026-06,520600,6280.0,Central America
+2XXX,2026-07,0,0.0,Central America
+2XXX,2026-08,273630,3000.0,Central America
+2XXX,2026-09,578870,6000.0,Central America
+3010,2015-03,2230,4.0,Colombie
+3010,2015-04,0,0.0,Colombie
+3010,2015-05,0,0.0,Colombie
+3010,2015-06,0,0.0,Colombie
+3010,2015-07,0,0.0,Colombie
+3010,2015-08,0,0.0,Colombie
+3010,2015-09,0,0.0,Colombie
+3010,2015-10,0,0.0,Colombie
+3010,2015-11,0,0.0,Colombie
+3010,2015-12,0,0.0,Colombie
+3310,2017-06,4000,2.0,Équateur
+3310,2017-07,0,0.0,Équateur
+3310,2017-08,0,0.0,Équateur
+3310,2017-09,0,0.0,Équateur
+3310,2017-10,0,0.0,Équateur
+3310,2017-11,0,0.0,Équateur
+3310,2017-12,0,0.0,Équateur
+3330,2025-04,15000,2500.0,Pérou
+3330,2025-05,0,0.0,Pérou
+3330,2025-06,0,0.0,Pérou
+3330,2025-07,0,0.0,Pérou
+3330,2025-08,0,0.0,Pérou
+3330,2025-09,0,0.0,Pérou
+3330,2025-10,0,0.0,Pérou
+3330,2025-11,0,0.0,Pérou
+3330,2025-12,0,0.0,Pérou
+3370,2021-05,33304,434.0,Chili
+3370,2021-06,0,0.0,Chili
+3370,2021-07,0,0.0,Chili
+3370,2021-08,0,0.0,Chili
+3370,2021-09,0,0.0,Chili
+3370,2021-10,0,0.0,Chili
+3370,2021-11,0,0.0,Chili
+3370,2021-12,0,0.0,Chili
+3510,2013-04,34530,17000.0,Brésil
+3510,2013-05,47520,24000.0,Brésil
+3510,2013-06,28786,17000.0,Brésil
+3510,2013-07,46960,24000.0,Brésil
+3510,2013-08,0,0.0,Brésil
+3510,2013-09,0,0.0,Brésil
+3510,2013-10,0,0.0,Brésil
+3510,2013-11,0,0.0,Brésil
+3510,2013-12,0,0.0,Brésil
+3510,2014-05,32640,20451.0,Brésil
+3510,2014-06,0,0.0,Brésil
+3510,2014-07,0,0.0,Brésil
+3510,2014-08,0,0.0,Brésil
+3510,2014-09,46656,19200.0,Brésil
+3510,2014-10,0,0.0,Brésil
+3510,2014-11,0,0.0,Brésil
+3510,2014-12,58320,24000.0,Brésil
+3510,2015-09,39780,20400.0,Brésil
+3510,2015-10,27280,24000.0,Brésil
+3510,2015-11,0,0.0,Brésil
+3510,2015-12,43440,24000.0,Brésil
+3510,2016-04,41160,24000.0,Brésil
+3510,2016-05,41160,24000.0,Brésil
+3510,2016-06,0,0.0,Brésil
+3510,2016-07,0,0.0,Brésil
+3510,2016-08,0,0.0,Brésil
+3510,2016-09,0,0.0,Brésil
+3510,2016-10,39912,22800.0,Brésil
+3510,2016-11,0,0.0,Brésil
+3510,2016-12,30600,18000.0,Brésil
+3510,2017-06,32832,19200.0,Brésil
+3510,2017-07,0,0.0,Brésil
+3510,2017-08,0,0.0,Brésil
+3510,2017-09,0,0.0,Brésil
+3510,2017-10,0,0.0,Brésil
+3510,2017-11,0,0.0,Brésil
+3510,2017-12,0,0.0,Brésil
+3510,2018-03,35316,21600.0,Brésil
+3510,2018-04,0,0.0,Brésil
+3510,2018-05,0,0.0,Brésil
+3510,2018-06,0,0.0,Brésil
+3510,2018-07,37440,24000.0,Brésil
+3510,2018-08,0,0.0,Brésil
+3510,2018-09,34560,24000.0,Brésil
+3510,2018-10,0,0.0,Brésil
+3510,2018-11,0,0.0,Brésil
+3510,2018-12,0,0.0,Brésil
+3510,2019-03,28560,20400.0,Brésil
+3510,2019-04,0,0.0,Brésil
+3510,2019-05,0,0.0,Brésil
+3510,2019-06,0,0.0,Brésil
+3510,2019-07,0,0.0,Brésil
+3510,2019-08,0,0.0,Brésil
+3510,2019-09,0,0.0,Brésil
+3510,2019-10,18447,14300.0,Brésil
+3510,2019-11,0,0.0,Brésil
+3510,2019-12,7724,35.0,Brésil
+3510,2022-03,55680,24000.0,Brésil
+3510,2022-04,0,0.0,Brésil
+3510,2022-05,0,0.0,Brésil
+3510,2022-06,0,0.0,Brésil
+3510,2022-07,0,0.0,Brésil
+3510,2022-08,53280,24000.0,Brésil
+3510,2022-09,0,0.0,Brésil
+3510,2022-10,0,0.0,Brésil
+3510,2022-11,0,0.0,Brésil
+3510,2022-12,0,0.0,Brésil
+3510,2023-04,40530,21000.0,Brésil
+3510,2023-05,0,0.0,Brésil
+3510,2023-06,0,0.0,Brésil
+3510,2023-07,0,0.0,Brésil
+3510,2023-08,0,0.0,Brésil
+3510,2023-09,0,0.0,Brésil
+3510,2023-10,0,0.0,Brésil
+3510,2023-11,0,0.0,Brésil
+3510,2023-12,0,0.0,Brésil
+3510,2024-02,29184,19200.0,Brésil
+3510,2024-03,0,0.0,Brésil
+3510,2024-04,0,0.0,Brésil
+3510,2024-05,0,0.0,Brésil
+3510,2024-06,0,0.0,Brésil
+3510,2024-07,0,0.0,Brésil
+3510,2024-08,0,0.0,Brésil
+3510,2024-09,32256,19200.0,Brésil
+3510,2024-10,0,0.0,Brésil
+3510,2024-11,0,0.0,Brésil
+3510,2024-12,0,0.0,Brésil
+3510,2025-02,0,0.0,Brésil
+3510,2025-03,0,0.0,Brésil
+3510,2025-04,0,0.0,Brésil
+3510,2025-05,0,0.0,Brésil
+3510,2025-06,0,0.0,Brésil
+3510,2025-07,0,0.0,Brésil
+3510,2025-08,0,0.0,Brésil
+3510,2025-09,0,0.0,Brésil
+3510,2025-10,0,0.0,Brésil
+3510,2025-11,28440,18000.0,Brésil
+3510,2025-12,0,0.0,Brésil
+3510,2026-08,32900,14000.0,Brésil
+3510,2026-09,5272,20.0,Brésil
+3570,2019-07,8000,23.0,Argentine
+3570,2019-08,0,0.0,Argentine
+3570,2019-09,0,0.0,Argentine
+3570,2019-10,0,0.0,Argentine
+3570,2019-11,0,0.0,Argentine
+3570,2019-12,0,0.0,Argentine
+3XXX,2013-04,34530,17000.0,South America
+3XXX,2013-05,47520,24000.0,South America
+3XXX,2013-06,28786,17000.0,South America
+3XXX,2013-07,46960,24000.0,South America
+3XXX,2013-08,0,0.0,South America
+3XXX,2013-09,0,0.0,South America
+3XXX,2013-10,0,0.0,South America
+3XXX,2013-11,0,0.0,South America
+3XXX,2013-12,0,0.0,South America
+3XXX,2014-05,32640,20451.0,South America
+3XXX,2014-06,0,0.0,South America
+3XXX,2014-07,0,0.0,South America
+3XXX,2014-08,0,0.0,South America
+3XXX,2014-09,46656,19200.0,South America
+3XXX,2014-10,0,0.0,South America
+3XXX,2014-11,0,0.0,South America
+3XXX,2014-12,58320,24000.0,South America
+3XXX,2015-03,2230,4.0,South America
+3XXX,2015-04,0,0.0,South America
+3XXX,2015-05,0,0.0,South America
+3XXX,2015-06,0,0.0,South America
+3XXX,2015-07,0,0.0,South America
+3XXX,2015-08,0,0.0,South America
+3XXX,2015-09,39780,20400.0,South America
+3XXX,2015-10,27280,24000.0,South America
+3XXX,2015-11,0,0.0,South America
+3XXX,2015-12,43440,24000.0,South America
+3XXX,2016-04,41160,24000.0,South America
+3XXX,2016-05,41160,24000.0,South America
+3XXX,2016-06,0,0.0,South America
+3XXX,2016-07,0,0.0,South America
+3XXX,2016-08,0,0.0,South America
+3XXX,2016-09,0,0.0,South America
+3XXX,2016-10,39912,22800.0,South America
+3XXX,2016-11,0,0.0,South America
+3XXX,2016-12,30600,18000.0,South America
+3XXX,2017-06,36832,19202.0,South America
+3XXX,2017-07,0,0.0,South America
+3XXX,2017-08,0,0.0,South America
+3XXX,2017-09,0,0.0,South America
+3XXX,2017-10,0,0.0,South America
+3XXX,2017-11,0,0.0,South America
+3XXX,2017-12,0,0.0,South America
+3XXX,2018-03,35316,21600.0,South America
+3XXX,2018-04,0,0.0,South America
+3XXX,2018-05,0,0.0,South America
+3XXX,2018-06,0,0.0,South America
+3XXX,2018-07,37440,24000.0,South America
+3XXX,2018-08,0,0.0,South America
+3XXX,2018-09,34560,24000.0,South America
+3XXX,2018-10,0,0.0,South America
+3XXX,2018-11,0,0.0,South America
+3XXX,2018-12,0,0.0,South America
+3XXX,2019-03,28560,20400.0,South America
+3XXX,2019-04,0,0.0,South America
+3XXX,2019-05,0,0.0,South America
+3XXX,2019-06,0,0.0,South America
+3XXX,2019-07,8000,23.0,South America
+3XXX,2019-08,0,0.0,South America
+3XXX,2019-09,0,0.0,South America
+3XXX,2019-10,18447,14300.0,South America
+3XXX,2019-11,0,0.0,South America
+3XXX,2019-12,7724,35.0,South America
+3XXX,2021-05,33304,434.0,South America
+3XXX,2021-06,0,0.0,South America
+3XXX,2021-07,0,0.0,South America
+3XXX,2021-08,0,0.0,South America
+3XXX,2021-09,0,0.0,South America
+3XXX,2021-10,0,0.0,South America
+3XXX,2021-11,0,0.0,South America
+3XXX,2021-12,0,0.0,South America
+3XXX,2022-03,55680,24000.0,South America
+3XXX,2022-04,0,0.0,South America
+3XXX,2022-05,0,0.0,South America
+3XXX,2022-06,0,0.0,South America
+3XXX,2022-07,0,0.0,South America
+3XXX,2022-08,53280,24000.0,South America
+3XXX,2022-09,0,0.0,South America
+3XXX,2022-10,0,0.0,South America
+3XXX,2022-11,0,0.0,South America
+3XXX,2022-12,0,0.0,South America
+3XXX,2023-04,40530,21000.0,South America
+3XXX,2023-05,0,0.0,South America
+3XXX,2023-06,0,0.0,South America
+3XXX,2023-07,0,0.0,South America
+3XXX,2023-08,0,0.0,South America
+3XXX,2023-09,0,0.0,South America
+3XXX,2023-10,0,0.0,South America
+3XXX,2023-11,0,0.0,South America
+3XXX,2023-12,0,0.0,South America
+3XXX,2024-02,29184,19200.0,South America
+3XXX,2024-03,0,0.0,South America
+3XXX,2024-04,0,0.0,South America
+3XXX,2024-05,0,0.0,South America
+3XXX,2024-06,0,0.0,South America
+3XXX,2024-07,0,0.0,South America
+3XXX,2024-08,0,0.0,South America
+3XXX,2024-09,32256,19200.0,South America
+3XXX,2024-10,0,0.0,South America
+3XXX,2024-11,0,0.0,South America
+3XXX,2024-12,0,0.0,South America
+3XXX,2025-02,0,0.0,South America
+3XXX,2025-03,0,0.0,South America
+3XXX,2025-04,15000,2500.0,South America
+3XXX,2025-05,0,0.0,South America
+3XXX,2025-06,0,0.0,South America
+3XXX,2025-07,0,0.0,South America
+3XXX,2025-08,0,0.0,South America
+3XXX,2025-09,0,0.0,South America
+3XXX,2025-10,0,0.0,South America
+3XXX,2025-11,28440,18000.0,South America
+3XXX,2025-12,0,0.0,South America
+3XXX,2026-08,32900,14000.0,South America
+3XXX,2026-09,5272,20.0,South America
+4120,2013-01,16562,610.0,Royaume-Uni
+4120,2013-02,8662,30.0,Royaume-Uni
+4120,2013-03,7677,105.0,Royaume-Uni
+4120,2013-04,0,0.0,Royaume-Uni
+4120,2013-05,16468,602.0,Royaume-Uni
+4120,2013-06,52200,1000.0,Royaume-Uni
+4120,2013-07,27046,1045.0,Royaume-Uni
+4120,2013-08,6290,200.0,Royaume-Uni
+4120,2013-09,102232,2803.0,Royaume-Uni
+4120,2013-10,12464,223.0,Royaume-Uni
+4120,2013-11,5492,10.0,Royaume-Uni
+4120,2013-12,14142,15.0,Royaume-Uni
+4120,2014-01,2659,7.0,Royaume-Uni
+4120,2014-02,27362,92.0,Royaume-Uni
+4120,2014-03,27943,235.0,Royaume-Uni
+4120,2014-04,67709,1317.0,Royaume-Uni
+4120,2014-05,71159,405.0,Royaume-Uni
+4120,2014-06,101507,2088.0,Royaume-Uni
+4120,2014-07,27543,53.0,Royaume-Uni
+4120,2014-08,120448,3070.0,Royaume-Uni
+4120,2014-09,56185,1290.0,Royaume-Uni
+4120,2014-10,67759,1360.0,Royaume-Uni
+4120,2014-11,67105,2589.0,Royaume-Uni
+4120,2014-12,9664,22.0,Royaume-Uni
+4120,2015-01,19956,36.0,Royaume-Uni
+4120,2015-02,194987,5758.0,Royaume-Uni
+4120,2015-03,23501,23.0,Royaume-Uni
+4120,2015-04,63173,1027.0,Royaume-Uni
+4120,2015-05,90620,4285.0,Royaume-Uni
+4120,2015-06,39456,151.0,Royaume-Uni
+4120,2015-07,284664,11758.0,Royaume-Uni
+4120,2015-08,59467,1135.0,Royaume-Uni
+4120,2015-09,23598,323.0,Royaume-Uni
+4120,2015-10,110020,9535.0,Royaume-Uni
+4120,2015-11,50674,2882.0,Royaume-Uni
+4120,2015-12,74103,6207.0,Royaume-Uni
+4120,2016-01,45390,1362.0,Royaume-Uni
+4120,2016-02,26434,2825.0,Royaume-Uni
+4120,2016-03,113603,2585.0,Royaume-Uni
+4120,2016-04,8814,19.0,Royaume-Uni
+4120,2016-05,10435,179.0,Royaume-Uni
+4120,2016-06,203597,9363.0,Royaume-Uni
+4120,2016-07,103768,3604.0,Royaume-Uni
+4120,2016-08,147076,8500.0,Royaume-Uni
+4120,2016-09,51725,1493.0,Royaume-Uni
+4120,2016-10,103910,3324.0,Royaume-Uni
+4120,2016-11,103727,7022.0,Royaume-Uni
+4120,2016-12,19715,313.0,Royaume-Uni
+4120,2017-02,8798,10.0,Royaume-Uni
+4120,2017-03,19102,26.0,Royaume-Uni
+4120,2017-04,0,0.0,Royaume-Uni
+4120,2017-05,90570,2795.0,Royaume-Uni
+4120,2017-06,26224,283.0,Royaume-Uni
+4120,2017-07,8166,162.0,Royaume-Uni
+4120,2017-08,25920,1800.0,Royaume-Uni
+4120,2017-09,7401,8.0,Royaume-Uni
+4120,2017-10,50459,2476.0,Royaume-Uni
+4120,2017-11,131245,6751.0,Royaume-Uni
+4120,2017-12,75299,3480.0,Royaume-Uni
+4120,2018-01,98496,6911.0,Royaume-Uni
+4120,2018-02,47792,1956.0,Royaume-Uni
+4120,2018-03,149630,8470.0,Royaume-Uni
+4120,2018-04,167831,9368.0,Royaume-Uni
+4120,2018-05,11023,15.0,Royaume-Uni
+4120,2018-06,152781,6708.0,Royaume-Uni
+4120,2018-07,229125,12330.0,Royaume-Uni
+4120,2018-08,98150,4038.0,Royaume-Uni
+4120,2018-09,155408,7606.0,Royaume-Uni
+4120,2018-10,51009,867.0,Royaume-Uni
+4120,2018-11,26333,45.0,Royaume-Uni
+4120,2018-12,15804,155.0,Royaume-Uni
+4120,2019-01,58954,1573.0,Royaume-Uni
+4120,2019-02,20710,396.0,Royaume-Uni
+4120,2019-03,76206,2171.0,Royaume-Uni
+4120,2019-04,14841,389.0,Royaume-Uni
+4120,2019-05,10750,150.0,Royaume-Uni
+4120,2019-06,22123,748.0,Royaume-Uni
+4120,2019-07,45014,1857.0,Royaume-Uni
+4120,2019-08,15339,300.0,Royaume-Uni
+4120,2019-09,72764,2550.0,Royaume-Uni
+4120,2019-10,44023,1717.0,Royaume-Uni
+4120,2019-11,33636,558.0,Royaume-Uni
+4120,2019-12,2614,3.0,Royaume-Uni
+4120,2020-01,70397,2515.0,Royaume-Uni
+4120,2020-02,48841,1446.0,Royaume-Uni
+4120,2020-03,115614,4631.0,Royaume-Uni
+4120,2020-04,24696,210.0,Royaume-Uni
+4120,2020-05,14658,900.0,Royaume-Uni
+4120,2020-06,130366,4863.0,Royaume-Uni
+4120,2020-07,83530,2775.0,Royaume-Uni
+4120,2020-08,3658,1.0,Royaume-Uni
+4120,2020-09,0,0.0,Royaume-Uni
+4120,2020-10,3351,1.0,Royaume-Uni
+4120,2020-11,0,0.0,Royaume-Uni
+4120,2020-12,0,0.0,Royaume-Uni
+4120,2021-02,4400,89.0,Royaume-Uni
+4120,2021-03,12270,452.0,Royaume-Uni
+4120,2021-04,0,0.0,Royaume-Uni
+4120,2021-05,6470,1.0,Royaume-Uni
+4120,2021-06,42702,623.0,Royaume-Uni
+4120,2021-07,0,0.0,Royaume-Uni
+4120,2021-08,0,0.0,Royaume-Uni
+4120,2021-09,0,0.0,Royaume-Uni
+4120,2021-10,5489,49.0,Royaume-Uni
+4120,2021-11,0,0.0,Royaume-Uni
+4120,2021-12,0,0.0,Royaume-Uni
+4120,2022-01,2926,2.0,Royaume-Uni
+4120,2022-02,9779,167.0,Royaume-Uni
+4120,2022-03,0,0.0,Royaume-Uni
+4120,2022-04,0,0.0,Royaume-Uni
+4120,2022-05,2396,86.0,Royaume-Uni
+4120,2022-06,0,0.0,Royaume-Uni
+4120,2022-07,2115,2.0,Royaume-Uni
+4120,2022-08,0,0.0,Royaume-Uni
+4120,2022-09,0,0.0,Royaume-Uni
+4120,2022-10,13817,72.0,Royaume-Uni
+4120,2022-11,0,0.0,Royaume-Uni
+4120,2022-12,5697,125.0,Royaume-Uni
+4120,2023-01,13957,100.0,Royaume-Uni
+4120,2023-02,0,0.0,Royaume-Uni
+4120,2023-03,27914,200.0,Royaume-Uni
+4120,2023-04,3740,50.0,Royaume-Uni
+4120,2023-05,0,0.0,Royaume-Uni
+4120,2023-06,0,0.0,Royaume-Uni
+4120,2023-07,0,0.0,Royaume-Uni
+4120,2023-08,0,0.0,Royaume-Uni
+4120,2023-09,0,0.0,Royaume-Uni
+4120,2023-10,0,0.0,Royaume-Uni
+4120,2023-11,0,0.0,Royaume-Uni
+4120,2023-12,3740,50.0,Royaume-Uni
+4120,2024-01,2598,34.0,Royaume-Uni
+4120,2024-02,0,0.0,Royaume-Uni
+4120,2024-03,34893,250.0,Royaume-Uni
+4120,2024-04,0,0.0,Royaume-Uni
+4120,2024-05,0,0.0,Royaume-Uni
+4120,2024-06,2612,1.0,Royaume-Uni
+4120,2024-07,0,0.0,Royaume-Uni
+4120,2024-08,2486,2.0,Royaume-Uni
+4120,2024-09,22620,634.0,Royaume-Uni
+4120,2024-10,0,0.0,Royaume-Uni
+4120,2024-11,0,0.0,Royaume-Uni
+4120,2024-12,0,0.0,Royaume-Uni
+4120,2025-01,7654,200.0,Royaume-Uni
+4120,2025-02,4110,1.0,Royaume-Uni
+4120,2025-03,0,0.0,Royaume-Uni
+4120,2025-04,0,0.0,Royaume-Uni
+4120,2025-05,0,0.0,Royaume-Uni
+4120,2025-06,0,0.0,Royaume-Uni
+4120,2025-07,22927,119.0,Royaume-Uni
+4120,2025-08,0,0.0,Royaume-Uni
+4120,2025-09,0,0.0,Royaume-Uni
+4120,2025-10,0,0.0,Royaume-Uni
+4120,2025-11,3103,19.0,Royaume-Uni
+4120,2025-12,3398,1.0,Royaume-Uni
+4120,2026-03,2496,1.0,Royaume-Uni
+4120,2026-04,11538,300.0,Royaume-Uni
+4120,2026-05,3347,32.0,Royaume-Uni
+4120,2026-06,0,0.0,Royaume-Uni
+4120,2026-07,26893,200.0,Royaume-Uni
+4120,2026-08,26868,200.0,Royaume-Uni
+4120,2026-09,13434,100.0,Royaume-Uni
+4190,2024-04,67380,1935.0,Irlande
+4190,2024-05,0,0.0,Irlande
+4190,2024-06,0,0.0,Irlande
+4190,2024-07,0,0.0,Irlande
+4190,2024-08,0,0.0,Irlande
+4190,2024-09,0,0.0,Irlande
+4190,2024-10,0,0.0,Irlande
+4190,2024-11,0,0.0,Irlande
+4190,2024-12,0,0.0,Irlande
+4210,2013-10,2531,40.0,Pays-Bas
+4210,2013-11,0,0.0,Pays-Bas
+4210,2013-12,0,0.0,Pays-Bas
+4210,2016-08,2595,1.0,Pays-Bas
+4210,2016-09,2588,5.0,Pays-Bas
+4210,2016-10,0,0.0,Pays-Bas
+4210,2016-11,0,0.0,Pays-Bas
+4210,2016-12,0,0.0,Pays-Bas
+4210,2017-07,13938,9484.0,Pays-Bas
+4210,2017-08,0,0.0,Pays-Bas
+4210,2017-09,0,0.0,Pays-Bas
+4210,2017-10,0,0.0,Pays-Bas
+4210,2017-11,0,0.0,Pays-Bas
+4210,2017-12,0,0.0,Pays-Bas
+4210,2019-03,3981,5.0,Pays-Bas
+4210,2019-04,0,0.0,Pays-Bas
+4210,2019-05,0,0.0,Pays-Bas
+4210,2019-06,0,0.0,Pays-Bas
+4210,2019-07,0,0.0,Pays-Bas
+4210,2019-08,0,0.0,Pays-Bas
+4210,2019-09,2771,155.0,Pays-Bas
+4210,2019-10,0,0.0,Pays-Bas
+4210,2019-11,0,0.0,Pays-Bas
+4210,2019-12,0,0.0,Pays-Bas
+4210,2020-12,43632,17862.0,Pays-Bas
+4210,2022-01,2759,4.0,Pays-Bas
+4210,2022-02,0,0.0,Pays-Bas
+4210,2022-03,0,0.0,Pays-Bas
+4210,2022-04,3871,15.0,Pays-Bas
+4210,2022-05,0,0.0,Pays-Bas
+4210,2022-06,0,0.0,Pays-Bas
+4210,2022-07,0,0.0,Pays-Bas
+4210,2022-08,0,0.0,Pays-Bas
+4210,2022-09,0,0.0,Pays-Bas
+4210,2022-10,0,0.0,Pays-Bas
+4210,2022-11,0,0.0,Pays-Bas
+4210,2022-12,0,0.0,Pays-Bas
+4210,2024-02,2100,25.0,Pays-Bas
+4210,2024-03,0,0.0,Pays-Bas
+4210,2024-04,0,0.0,Pays-Bas
+4210,2024-05,0,0.0,Pays-Bas
+4210,2024-06,0,0.0,Pays-Bas
+4210,2024-07,0,0.0,Pays-Bas
+4210,2024-08,0,0.0,Pays-Bas
+4210,2024-09,0,0.0,Pays-Bas
+4210,2024-10,0,0.0,Pays-Bas
+4210,2024-11,0,0.0,Pays-Bas
+4210,2024-12,0,0.0,Pays-Bas
+4231,2016-10,2237,62.0,Belgique
+4231,2016-11,0,0.0,Belgique
+4231,2016-12,0,0.0,Belgique
+4231,2019-03,2582,60.0,Belgique
+4231,2019-04,0,0.0,Belgique
+4231,2019-05,0,0.0,Belgique
+4231,2019-06,0,0.0,Belgique
+4231,2019-07,0,0.0,Belgique
+4231,2019-08,0,0.0,Belgique
+4231,2019-09,0,0.0,Belgique
+4231,2019-10,0,0.0,Belgique
+4231,2019-11,0,0.0,Belgique
+4231,2019-12,0,0.0,Belgique
+4231,2022-10,5272,5.0,Belgique
+4231,2022-11,0,0.0,Belgique
+4231,2022-12,0,0.0,Belgique
+4231,2023-02,47242,1037.0,Belgique
+4231,2023-03,0,0.0,Belgique
+4231,2023-04,0,0.0,Belgique
+4231,2023-05,0,0.0,Belgique
+4231,2023-06,0,0.0,Belgique
+4231,2023-07,0,0.0,Belgique
+4231,2023-08,0,0.0,Belgique
+4231,2023-09,0,0.0,Belgique
+4231,2023-10,0,0.0,Belgique
+4231,2023-11,0,0.0,Belgique
+4231,2023-12,0,0.0,Belgique
+4279,2013-01,148006,3443.0,France
+4279,2013-02,73873,1210.0,France
+4279,2013-03,121631,1715.0,France
+4279,2013-04,214142,4315.0,France
+4279,2013-05,126272,1500.0,France
+4279,2013-06,140790,2431.0,France
+4279,2013-07,150142,2389.0,France
+4279,2013-08,169762,1873.0,France
+4279,2013-09,110532,1726.0,France
+4279,2013-10,174235,3480.0,France
+4279,2013-11,210715,2311.0,France
+4279,2013-12,96134,1414.0,France
+4279,2014-01,170476,2081.0,France
+4279,2014-02,199262,2609.0,France
+4279,2014-03,168008,4243.0,France
+4279,2014-04,256360,2938.0,France
+4279,2014-05,311280,3473.0,France
+4279,2014-06,246692,1443.0,France
+4279,2014-07,363135,6355.0,France
+4279,2014-08,118482,1862.0,France
+4279,2014-09,184134,2376.0,France
+4279,2014-10,182152,1405.0,France
+4279,2014-11,208822,2372.0,France
+4279,2014-12,48866,1399.0,France
+4279,2015-01,336223,5219.0,France
+4279,2015-02,202348,4590.0,France
+4279,2015-03,321681,3595.0,France
+4279,2015-04,420135,5564.0,France
+4279,2015-05,251507,4186.0,France
+4279,2015-06,329935,5633.0,France
+4279,2015-07,395023,6017.0,France
+4279,2015-08,434380,3905.0,France
+4279,2015-09,488523,8723.0,France
+4279,2015-10,402379,10960.0,France
+4279,2015-11,317635,3956.0,France
+4279,2015-12,126689,3107.0,France
+4279,2016-01,246925,3120.0,France
+4279,2016-02,371191,6167.0,France
+4279,2016-03,507596,8505.0,France
+4279,2016-04,415785,4579.0,France
+4279,2016-05,737643,23692.0,France
+4279,2016-06,223112,5192.0,France
+4279,2016-07,953747,10683.0,France
+4279,2016-08,414597,5229.0,France
+4279,2016-09,724828,13015.0,France
+4279,2016-10,421036,8971.0,France
+4279,2016-11,436100,5133.0,France
+4279,2016-12,400118,6971.0,France
+4279,2017-01,421867,8557.0,France
+4279,2017-02,529702,12000.0,France
+4279,2017-03,359636,4136.0,France
+4279,2017-04,373577,5789.0,France
+4279,2017-05,552329,5645.0,France
+4279,2017-06,817061,20248.0,France
+4279,2017-07,647396,13921.0,France
+4279,2017-08,442390,5374.0,France
+4279,2017-09,493151,10552.0,France
+4279,2017-10,569035,16365.0,France
+4279,2017-11,415672,12258.0,France
+4279,2017-12,90257,702.0,France
+4279,2018-01,393902,9127.0,France
+4279,2018-02,287563,2893.0,France
+4279,2018-03,359210,5615.0,France
+4279,2018-04,277696,2291.0,France
+4279,2018-05,319107,2774.0,France
+4279,2018-06,417518,7380.0,France
+4279,2018-07,223157,7140.0,France
+4279,2018-08,660431,14097.0,France
+4279,2018-09,725409,17384.0,France
+4279,2018-10,157970,2663.0,France
+4279,2018-11,422769,4536.0,France
+4279,2018-12,492202,6134.0,France
+4279,2019-01,596605,8050.0,France
+4279,2019-02,91326,666.0,France
+4279,2019-03,389709,8789.0,France
+4279,2019-04,537295,13687.0,France
+4279,2019-05,138391,1571.0,France
+4279,2019-06,305625,8752.0,France
+4279,2019-07,219247,6839.0,France
+4279,2019-08,511452,16394.0,France
+4279,2019-09,252196,7706.0,France
+4279,2019-10,286184,4023.0,France
+4279,2019-11,179645,2583.0,France
+4279,2019-12,43055,985.0,France
+4279,2020-01,108408,2397.0,France
+4279,2020-02,204358,2572.0,France
+4279,2020-03,126565,1102.0,France
+4279,2020-04,308224,7127.0,France
+4279,2020-05,264481,8246.0,France
+4279,2020-06,209255,6978.0,France
+4279,2020-07,294050,7826.0,France
+4279,2020-08,148891,1946.0,France
+4279,2020-09,111444,2670.0,France
+4279,2020-10,327650,9761.0,France
+4279,2020-11,97152,960.0,France
+4279,2020-12,291827,4515.0,France
+4279,2021-01,254658,6074.0,France
+4279,2021-02,142921,971.0,France
+4279,2021-03,267900,5558.0,France
+4279,2021-04,146542,2170.0,France
+4279,2021-05,58618,618.0,France
+4279,2021-06,308282,9133.0,France
+4279,2021-07,268669,4440.0,France
+4279,2021-08,122333,2661.0,France
+4279,2021-09,254038,16276.0,France
+4279,2021-10,90303,1229.0,France
+4279,2021-11,506593,12614.0,France
+4279,2021-12,135154,2477.0,France
+4279,2022-01,321768,4446.0,France
+4279,2022-02,161275,3633.0,France
+4279,2022-03,90075,834.0,France
+4279,2022-04,173516,1308.0,France
+4279,2022-05,56952,861.0,France
+4279,2022-06,211806,3010.0,France
+4279,2022-07,269907,5932.0,France
+4279,2022-08,116176,1647.0,France
+4279,2022-09,210657,5581.0,France
+4279,2022-10,126553,2896.0,France
+4279,2022-11,119605,2014.0,France
+4279,2022-12,65691,565.0,France
+4279,2023-01,154649,1781.0,France
+4279,2023-02,211107,2577.0,France
+4279,2023-03,432190,2705.0,France
+4279,2023-04,107313,1086.0,France
+4279,2023-05,307615,4874.0,France
+4279,2023-06,172434,3569.0,France
+4279,2023-07,113029,2623.0,France
+4279,2023-08,152741,3413.0,France
+4279,2023-09,48310,264.0,France
+4279,2023-10,104967,2060.0,France
+4279,2023-11,213268,4900.0,France
+4279,2023-12,321146,6394.0,France
+4279,2024-01,124203,1354.0,France
+4279,2024-02,82104,1999.0,France
+4279,2024-03,200335,4005.0,France
+4279,2024-04,415310,10635.0,France
+4279,2024-05,126587,2096.0,France
+4279,2024-06,468833,8172.0,France
+4279,2024-07,165514,1990.0,France
+4279,2024-08,227846,3481.0,France
+4279,2024-09,221465,4904.0,France
+4279,2024-10,187237,2942.0,France
+4279,2024-11,209418,6084.0,France
+4279,2024-12,109913,737.0,France
+4279,2025-01,196928,3476.0,France
+4279,2025-02,134161,4273.0,France
+4279,2025-03,162363,2620.0,France
+4279,2025-04,105423,1855.0,France
+4279,2025-05,378748,10480.0,France
+4279,2025-06,241747,4492.0,France
+4279,2025-07,116019,1463.0,France
+4279,2025-08,190820,5664.0,France
+4279,2025-09,262586,8077.0,France
+4279,2025-10,384906,6984.0,France
+4279,2025-11,241855,3007.0,France
+4279,2025-12,371787,8953.0,France
+4279,2026-01,137931,2744.0,France
+4279,2026-02,430081,13246.0,France
+4279,2026-03,139604,2282.0,France
+4279,2026-04,489191,12841.0,France
+4279,2026-05,103118,1596.0,France
+4279,2026-06,174434,1960.0,France
+4279,2026-07,275970,6778.0,France
+4279,2026-08,300028,7491.0,France
+4279,2026-09,345301,9466.0,France
+4280,2013-01,65258,470.0,Allemagne
+4280,2013-02,154050,845.0,Allemagne
+4280,2013-03,120000,843.0,Allemagne
+4280,2013-04,7840,356.0,Allemagne
+4280,2013-05,4507,8.0,Allemagne
+4280,2013-06,0,0.0,Allemagne
+4280,2013-07,2758,5.0,Allemagne
+4280,2013-08,2849,15.0,Allemagne
+4280,2013-09,47317,100.0,Allemagne
+4280,2013-10,2811,5.0,Allemagne
+4280,2013-11,2876,15.0,Allemagne
+4280,2013-12,4882,25.0,Allemagne
+4280,2014-02,12388,25.0,Allemagne
+4280,2014-03,8000,30.0,Allemagne
+4280,2014-04,19081,94.0,Allemagne
+4280,2014-05,0,0.0,Allemagne
+4280,2014-06,0,0.0,Allemagne
+4280,2014-07,13224,24.0,Allemagne
+4280,2014-08,40155,270.0,Allemagne
+4280,2014-09,6134,10.0,Allemagne
+4280,2014-10,104221,3610.0,Allemagne
+4280,2014-11,0,0.0,Allemagne
+4280,2014-12,20620,118.0,Allemagne
+4280,2015-03,5139,27.0,Allemagne
+4280,2015-04,3555,10.0,Allemagne
+4280,2015-05,0,0.0,Allemagne
+4280,2015-06,10636,35.0,Allemagne
+4280,2015-07,46466,850.0,Allemagne
+4280,2015-08,31080,156.0,Allemagne
+4280,2015-09,0,0.0,Allemagne
+4280,2015-10,0,0.0,Allemagne
+4280,2015-11,0,0.0,Allemagne
+4280,2015-12,0,0.0,Allemagne
+4280,2016-02,37212,401.0,Allemagne
+4280,2016-03,0,0.0,Allemagne
+4280,2016-04,28923,83.0,Allemagne
+4280,2016-05,0,0.0,Allemagne
+4280,2016-06,21561,79.0,Allemagne
+4280,2016-07,9492,1.0,Allemagne
+4280,2016-08,36802,115.0,Allemagne
+4280,2016-09,4697,10.0,Allemagne
+4280,2016-10,0,0.0,Allemagne
+4280,2016-11,0,0.0,Allemagne
+4280,2016-12,6080,60.0,Allemagne
+4280,2017-01,37418,1379.0,Allemagne
+4280,2017-02,38447,1417.0,Allemagne
+4280,2017-03,31847,1174.0,Allemagne
+4280,2017-04,0,0.0,Allemagne
+4280,2017-05,7647,13.0,Allemagne
+4280,2017-06,0,0.0,Allemagne
+4280,2017-07,14103,30.0,Allemagne
+4280,2017-08,0,0.0,Allemagne
+4280,2017-09,3598,25.0,Allemagne
+4280,2017-10,15786,48.0,Allemagne
+4280,2017-11,4720,10000.0,Allemagne
+4280,2017-12,3353,31.0,Allemagne
+4280,2018-01,16288,90.0,Allemagne
+4280,2018-02,8813,25.0,Allemagne
+4280,2018-03,33564,1040.0,Allemagne
+4280,2018-04,181476,6688.0,Allemagne
+4280,2018-05,5209,10.0,Allemagne
+4280,2018-06,5113,10.0,Allemagne
+4280,2018-07,4937,10.0,Allemagne
+4280,2018-08,0,0.0,Allemagne
+4280,2018-09,9880,20.0,Allemagne
+4280,2018-10,0,0.0,Allemagne
+4280,2018-11,11965,26.0,Allemagne
+4280,2018-12,2840,25.0,Allemagne
+4280,2019-01,7476,23.0,Allemagne
+4280,2019-02,12864,40.0,Allemagne
+4280,2019-03,4845,25.0,Allemagne
+4280,2019-04,8649,20.0,Allemagne
+4280,2019-05,6385,20.0,Allemagne
+4280,2019-06,11460,40.0,Allemagne
+4280,2019-07,22949,61.0,Allemagne
+4280,2019-08,84074,2948.0,Allemagne
+4280,2019-09,11919,25.0,Allemagne
+4280,2019-10,31875,728.0,Allemagne
+4280,2019-11,19966,53.0,Allemagne
+4280,2019-12,11669,452.0,Allemagne
+4280,2020-02,31761,716.0,Allemagne
+4280,2020-03,9035,25.0,Allemagne
+4280,2020-04,12444,65.0,Allemagne
+4280,2020-05,8774,22.0,Allemagne
+4280,2020-06,17844,90.0,Allemagne
+4280,2020-07,12970,40.0,Allemagne
+4280,2020-08,19258,40.0,Allemagne
+4280,2020-09,95522,3520.0,Allemagne
+4280,2020-10,25617,497.0,Allemagne
+4280,2020-11,0,0.0,Allemagne
+4280,2020-12,95014,3067.0,Allemagne
+4280,2021-01,7402,20.0,Allemagne
+4280,2021-02,12512,30.0,Allemagne
+4280,2021-03,0,0.0,Allemagne
+4280,2021-04,21446,790.0,Allemagne
+4280,2021-05,92440,3254.0,Allemagne
+4280,2021-06,0,0.0,Allemagne
+4280,2021-07,10697,394.0,Allemagne
+4280,2021-08,10551,15.0,Allemagne
+4280,2021-09,126934,4153.0,Allemagne
+4280,2021-10,14495,50.0,Allemagne
+4280,2021-11,5233,10.0,Allemagne
+4280,2021-12,3341,26.0,Allemagne
+4280,2022-02,2173,6.0,Allemagne
+4280,2022-03,39725,1161.0,Allemagne
+4280,2022-04,23734,1086.0,Allemagne
+4280,2022-05,0,0.0,Allemagne
+4280,2022-06,0,0.0,Allemagne
+4280,2022-07,37229,1148.0,Allemagne
+4280,2022-08,70430,2239.0,Allemagne
+4280,2022-09,13358,492.0,Allemagne
+4280,2022-10,58040,1522.0,Allemagne
+4280,2022-11,67066,3004.0,Allemagne
+4280,2022-12,114864,3259.0,Allemagne
+4280,2023-02,80490,1575.0,Allemagne
+4280,2023-03,0,0.0,Allemagne
+4280,2023-04,0,0.0,Allemagne
+4280,2023-05,3930,5.0,Allemagne
+4280,2023-06,26943,619.0,Allemagne
+4280,2023-07,49529,1825.0,Allemagne
+4280,2023-08,96306,1697.0,Allemagne
+4280,2023-09,2110,2.0,Allemagne
+4280,2023-10,24737,175.0,Allemagne
+4280,2023-11,0,0.0,Allemagne
+4280,2023-12,57270,1075.0,Allemagne
+4280,2024-02,13541,101.0,Allemagne
+4280,2024-03,40578,954.0,Allemagne
+4280,2024-04,0,0.0,Allemagne
+4280,2024-05,0,0.0,Allemagne
+4280,2024-06,23920,843.0,Allemagne
+4280,2024-07,79767,2624.0,Allemagne
+4280,2024-08,69712,2569.0,Allemagne
+4280,2024-09,33489,1234.0,Allemagne
+4280,2024-10,0,0.0,Allemagne
+4280,2024-11,0,0.0,Allemagne
+4280,2024-12,35328,1302.0,Allemagne
+4280,2025-01,14850,100.0,Allemagne
+4280,2025-02,5038,27.0,Allemagne
+4280,2025-03,53073,1393.0,Allemagne
+4280,2025-04,103147,1808.0,Allemagne
+4280,2025-05,0,0.0,Allemagne
+4280,2025-06,0,0.0,Allemagne
+4280,2025-07,0,0.0,Allemagne
+4280,2025-08,0,0.0,Allemagne
+4280,2025-09,0,0.0,Allemagne
+4280,2025-10,26231,967.0,Allemagne
+4280,2025-11,34460,1270.0,Allemagne
+4280,2025-12,0,0.0,Allemagne
+4280,2026-03,94319,982.0,Allemagne
+4280,2026-04,0,0.0,Allemagne
+4280,2026-05,39834,160.0,Allemagne
+4280,2026-06,4882,1.0,Allemagne
+4280,2026-07,0,0.0,Allemagne
+4280,2026-08,34377,233.0,Allemagne
+4280,2026-09,49990,326.0,Allemagne
+4330,2016-03,25477,2375.0,Autriche
+4330,2016-04,0,0.0,Autriche
+4330,2016-05,0,0.0,Autriche
+4330,2016-06,0,0.0,Autriche
+4330,2016-07,0,0.0,Autriche
+4330,2016-08,0,0.0,Autriche
+4330,2016-09,0,0.0,Autriche
+4330,2016-10,0,0.0,Autriche
+4330,2016-11,0,0.0,Autriche
+4330,2016-12,0,0.0,Autriche
+4330,2019-02,10245,40.0,Autriche
+4330,2019-03,0,0.0,Autriche
+4330,2019-04,0,0.0,Autriche
+4330,2019-05,0,0.0,Autriche
+4330,2019-06,0,0.0,Autriche
+4330,2019-07,0,0.0,Autriche
+4330,2019-08,0,0.0,Autriche
+4330,2019-09,0,0.0,Autriche
+4330,2019-10,0,0.0,Autriche
+4330,2019-11,0,0.0,Autriche
+4330,2019-12,0,0.0,Autriche
+4330,2020-10,17433,100.0,Autriche
+4330,2020-11,0,0.0,Autriche
+4330,2020-12,0,0.0,Autriche
+4330,2025-12,2188,28.0,Autriche
+4351,2019-02,47332,1610.0,Czech Republic
+4351,2019-03,138414,5101.0,Czech Republic
+4351,2019-04,158200,5830.0,Czech Republic
+4351,2019-05,142380,5247.0,Czech Republic
+4351,2019-06,0,0.0,Czech Republic
+4351,2019-07,0,0.0,Czech Republic
+4351,2019-08,59325,2186.0,Czech Republic
+4351,2019-09,0,0.0,Czech Republic
+4351,2019-10,0,0.0,Czech Republic
+4351,2019-11,0,0.0,Czech Republic
+4351,2019-12,0,0.0,Czech Republic
+4351,2023-12,4836,5.0,Czech Republic
+4351,2024-01,48000,1769.0,Czech Republic
+4351,2024-02,9692,9.0,Czech Republic
+4351,2024-03,14973,26.0,Czech Republic
+4351,2024-04,0,0.0,Czech Republic
+4351,2024-05,0,0.0,Czech Republic
+4351,2024-06,0,0.0,Czech Republic
+4351,2024-07,0,0.0,Czech Republic
+4351,2024-08,0,0.0,Czech Republic
+4351,2024-09,0,0.0,Czech Republic
+4351,2024-10,0,0.0,Czech Republic
+4351,2024-11,0,0.0,Czech Republic
+4351,2024-12,0,0.0,Czech Republic
+4370,2017-04,3500,25.0,Hongrie
+4370,2017-05,0,0.0,Hongrie
+4370,2017-06,0,0.0,Hongrie
+4370,2017-07,0,0.0,Hongrie
+4370,2017-08,0,0.0,Hongrie
+4370,2017-09,16720,190.0,Hongrie
+4370,2017-10,0,0.0,Hongrie
+4370,2017-11,0,0.0,Hongrie
+4370,2017-12,0,0.0,Hongrie
+4370,2022-06,7800,6.0,Hongrie
+4370,2022-07,0,0.0,Hongrie
+4370,2022-08,0,0.0,Hongrie
+4370,2022-09,0,0.0,Hongrie
+4370,2022-10,0,0.0,Hongrie
+4370,2022-11,0,0.0,Hongrie
+4370,2022-12,0,0.0,Hongrie
+4419,2013-01,45964,100.0,Suisse
+4419,2013-02,0,0.0,Suisse
+4419,2013-03,45966,100.0,Suisse
+4419,2013-04,0,0.0,Suisse
+4419,2013-05,0,0.0,Suisse
+4419,2013-06,0,0.0,Suisse
+4419,2013-07,0,0.0,Suisse
+4419,2013-08,0,0.0,Suisse
+4419,2013-09,0,0.0,Suisse
+4419,2013-10,0,0.0,Suisse
+4419,2013-11,0,0.0,Suisse
+4419,2013-12,0,0.0,Suisse
+4419,2014-03,49553,100.0,Suisse
+4419,2014-04,0,0.0,Suisse
+4419,2014-05,0,0.0,Suisse
+4419,2014-06,0,0.0,Suisse
+4419,2014-07,0,0.0,Suisse
+4419,2014-08,0,0.0,Suisse
+4419,2014-09,0,0.0,Suisse
+4419,2014-10,0,0.0,Suisse
+4419,2014-11,66513,453.0,Suisse
+4419,2014-12,0,0.0,Suisse
+4419,2016-01,0,0.0,Suisse
+4419,2016-02,0,0.0,Suisse
+4419,2016-03,27565,337.0,Suisse
+4419,2016-04,0,0.0,Suisse
+4419,2016-05,0,0.0,Suisse
+4419,2016-06,0,0.0,Suisse
+4419,2016-07,0,0.0,Suisse
+4419,2016-08,0,0.0,Suisse
+4419,2016-09,0,0.0,Suisse
+4419,2016-10,0,0.0,Suisse
+4419,2016-11,0,0.0,Suisse
+4419,2016-12,0,0.0,Suisse
+4419,2017-04,20254,74.0,Suisse
+4419,2017-05,0,0.0,Suisse
+4419,2017-06,0,0.0,Suisse
+4419,2017-07,0,0.0,Suisse
+4419,2017-08,0,0.0,Suisse
+4419,2017-09,0,0.0,Suisse
+4419,2017-10,0,0.0,Suisse
+4419,2017-11,0,0.0,Suisse
+4419,2017-12,0,0.0,Suisse
+4419,2018-07,15238,48.0,Suisse
+4419,2018-08,0,0.0,Suisse
+4419,2018-09,0,0.0,Suisse
+4419,2018-10,0,0.0,Suisse
+4419,2018-11,0,0.0,Suisse
+4419,2018-12,0,0.0,Suisse
+4419,2022-01,7619,8.0,Suisse
+4419,2022-02,4350,37.0,Suisse
+4419,2022-03,0,0.0,Suisse
+4419,2022-04,0,0.0,Suisse
+4419,2022-05,0,0.0,Suisse
+4419,2022-06,0,0.0,Suisse
+4419,2022-07,0,0.0,Suisse
+4419,2022-08,11028,60.0,Suisse
+4419,2022-09,0,0.0,Suisse
+4419,2022-10,0,0.0,Suisse
+4419,2022-11,7403,10.0,Suisse
+4419,2022-12,0,0.0,Suisse
+4419,2023-06,736830,3410.0,Suisse
+4419,2023-07,0,0.0,Suisse
+4419,2023-08,0,0.0,Suisse
+4419,2023-09,0,0.0,Suisse
+4419,2023-10,0,0.0,Suisse
+4419,2023-11,0,0.0,Suisse
+4419,2023-12,20183,744.0,Suisse
+4419,2024-02,7575,1.0,Suisse
+4419,2024-03,0,0.0,Suisse
+4419,2024-04,0,0.0,Suisse
+4419,2024-05,0,0.0,Suisse
+4419,2024-06,0,0.0,Suisse
+4419,2024-07,432355,15932.0,Suisse
+4419,2024-08,0,0.0,Suisse
+4419,2024-09,0,0.0,Suisse
+4419,2024-10,55539,1608.0,Suisse
+4419,2024-11,0,0.0,Suisse
+4419,2024-12,0,0.0,Suisse
+4419,2025-02,88702,386.0,Suisse
+4419,2025-03,0,0.0,Suisse
+4419,2025-04,0,0.0,Suisse
+4419,2025-05,0,0.0,Suisse
+4419,2025-06,0,0.0,Suisse
+4419,2025-07,0,0.0,Suisse
+4419,2025-08,0,0.0,Suisse
+4419,2025-09,0,0.0,Suisse
+4419,2025-10,0,0.0,Suisse
+4419,2025-11,26117,130.0,Suisse
+4419,2025-12,0,0.0,Suisse
+4419,2026-02,47891,250.0,Suisse
+4419,2026-03,0,0.0,Suisse
+4419,2026-04,0,0.0,Suisse
+4419,2026-05,0,0.0,Suisse
+4419,2026-06,46535,214.0,Suisse
+4419,2026-07,0,0.0,Suisse
+4419,2026-08,0,0.0,Suisse
+4419,2026-09,12114,200.0,Suisse
+4510,2020-08,5931,1.0,Lithuania
+4510,2020-09,0,0.0,Lithuania
+4510,2020-10,4000,1.0,Lithuania
+4510,2020-11,0,0.0,Lithuania
+4510,2020-12,0,0.0,Lithuania
+4550,2023-01,6652,1481.0,Pologne
+4550,2023-02,0,0.0,Pologne
+4550,2023-03,0,0.0,Pologne
+4550,2023-04,0,0.0,Pologne
+4550,2023-05,0,0.0,Pologne
+4550,2023-06,0,0.0,Pologne
+4550,2023-07,0,0.0,Pologne
+4550,2023-08,0,0.0,Pologne
+4550,2023-09,0,0.0,Pologne
+4550,2023-10,0,0.0,Pologne
+4550,2023-11,0,0.0,Pologne
+4550,2023-12,0,0.0,Pologne
+4623,2016-05,3637,56.0,Ukraine
+4623,2016-06,0,0.0,Ukraine
+4623,2016-07,0,0.0,Ukraine
+4623,2016-08,4056,155.0,Ukraine
+4623,2016-09,0,0.0,Ukraine
+4623,2016-10,0,0.0,Ukraine
+4623,2016-11,0,0.0,Ukraine
+4623,2016-12,0,0.0,Ukraine
+4623,2026-03,2003,300.0,Ukraine
+4623,2026-04,0,0.0,Ukraine
+4623,2026-05,0,0.0,Ukraine
+4623,2026-06,0,0.0,Ukraine
+4623,2026-07,0,0.0,Ukraine
+4623,2026-08,0,0.0,Ukraine
+4623,2026-09,0,0.0,Ukraine
+4700,2013-01,10874,35.0,Espagne
+4700,2013-02,15446,275.0,Espagne
+4700,2013-03,9674,125.0,Espagne
+4700,2013-04,15722,245.0,Espagne
+4700,2013-05,34016,588.0,Espagne
+4700,2013-06,7000,10.0,Espagne
+4700,2013-07,30224,607.0,Espagne
+4700,2013-08,6250,25.0,Espagne
+4700,2013-09,17910,191.0,Espagne
+4700,2013-10,16104,90.0,Espagne
+4700,2013-11,6300,50.0,Espagne
+4700,2013-12,7712,3955.0,Espagne
+4700,2014-01,13173,90.0,Espagne
+4700,2014-02,25182,450.0,Espagne
+4700,2014-03,28783,500.0,Espagne
+4700,2014-04,7000,10.0,Espagne
+4700,2014-05,33422,400.0,Espagne
+4700,2014-06,14879,250.0,Espagne
+4700,2014-07,13537,128.0,Espagne
+4700,2014-08,3193,25.0,Espagne
+4700,2014-09,16822,58.0,Espagne
+4700,2014-10,26064,571.0,Espagne
+4700,2014-11,8067,50.0,Espagne
+4700,2014-12,7557,78.0,Espagne
+4700,2015-01,5225,50.0,Espagne
+4700,2015-02,12364,200.0,Espagne
+4700,2015-03,27715,430.0,Espagne
+4700,2015-04,0,0.0,Espagne
+4700,2015-05,21188,454.0,Espagne
+4700,2015-06,23613,671.0,Espagne
+4700,2015-07,24477,641.0,Espagne
+4700,2015-08,46599,733.0,Espagne
+4700,2015-09,6250,25.0,Espagne
+4700,2015-10,16869,288.0,Espagne
+4700,2015-11,12580,413.0,Espagne
+4700,2015-12,22527,520.0,Espagne
+4700,2016-01,4888,25.0,Espagne
+4700,2016-02,19699,300.0,Espagne
+4700,2016-03,19064,220.0,Espagne
+4700,2016-04,14902,205.0,Espagne
+4700,2016-05,28979,355.0,Espagne
+4700,2016-06,2860,20.0,Espagne
+4700,2016-07,24882,350.0,Espagne
+4700,2016-08,29282,650.0,Espagne
+4700,2016-09,0,0.0,Espagne
+4700,2016-10,24025,230.0,Espagne
+4700,2016-11,0,0.0,Espagne
+4700,2016-12,17947,190.0,Espagne
+4700,2017-01,17052,279.0,Espagne
+4700,2017-02,12228,225.0,Espagne
+4700,2017-03,31900,360.0,Espagne
+4700,2017-04,3681,100.0,Espagne
+4700,2017-05,185273,4370.0,Espagne
+4700,2017-06,16586,307.0,Espagne
+4700,2017-07,18593,234.0,Espagne
+4700,2017-08,8839,125.0,Espagne
+4700,2017-09,15424,210.0,Espagne
+4700,2017-10,19939,310.0,Espagne
+4700,2017-11,23052,370.0,Espagne
+4700,2017-12,10839,155.0,Espagne
+4700,2018-01,6250,25.0,Espagne
+4700,2018-02,23701,248.0,Espagne
+4700,2018-03,7000,10.0,Espagne
+4700,2018-04,13297,275.0,Espagne
+4700,2018-05,14786,113.0,Espagne
+4700,2018-06,25053,360.0,Espagne
+4700,2018-07,15635,110.0,Espagne
+4700,2018-08,10883,50.0,Espagne
+4700,2018-09,16857,400.0,Espagne
+4700,2018-10,7000,10.0,Espagne
+4700,2018-11,20690,330.0,Espagne
+4700,2018-12,11228,155.0,Espagne
+4700,2019-01,7000,10.0,Espagne
+4700,2019-02,29300,448.0,Espagne
+4700,2019-03,9278,213.0,Espagne
+4700,2019-04,19188,171.0,Espagne
+4700,2019-05,20794,302.0,Espagne
+4700,2019-06,18194,250.0,Espagne
+4700,2019-07,0,0.0,Espagne
+4700,2019-08,29278,421.0,Espagne
+4700,2019-09,5208,75.0,Espagne
+4700,2019-10,6592,64.0,Espagne
+4700,2019-11,0,0.0,Espagne
+4700,2019-12,7980,200.0,Espagne
+4700,2020-01,7143,55.0,Espagne
+4700,2020-02,6069,125.0,Espagne
+4700,2020-03,18630,211.0,Espagne
+4700,2020-04,18174,438.0,Espagne
+4700,2020-05,10914,172.0,Espagne
+4700,2020-06,0,0.0,Espagne
+4700,2020-07,25151,326.0,Espagne
+4700,2020-08,24693,330.0,Espagne
+4700,2020-09,16944,93.0,Espagne
+4700,2020-10,7351,56.0,Espagne
+4700,2020-11,2015,5.0,Espagne
+4700,2020-12,27566,281.0,Espagne
+4700,2021-01,23065,360.0,Espagne
+4700,2021-02,10590,48.0,Espagne
+4700,2021-03,25186,290.0,Espagne
+4700,2021-04,9116,35.0,Espagne
+4700,2021-05,51412,4443.0,Espagne
+4700,2021-06,303205,45339.0,Espagne
+4700,2021-07,20118,273.0,Espagne
+4700,2021-08,10874,35.0,Espagne
+4700,2021-09,22933,450.0,Espagne
+4700,2021-10,16969,75.0,Espagne
+4700,2021-11,33378,348.0,Espagne
+4700,2021-12,14558,238.0,Espagne
+4700,2022-01,8350,125.0,Espagne
+4700,2022-02,9744,35.0,Espagne
+4700,2022-03,23811,268.0,Espagne
+4700,2022-04,7400,200.0,Espagne
+4700,2022-05,27025,358.0,Espagne
+4700,2022-06,2780,50.0,Espagne
+4700,2022-07,18398,425.0,Espagne
+4700,2022-08,18630,163.0,Espagne
+4700,2022-09,10376,53.0,Espagne
+4700,2022-10,15540,142.0,Espagne
+4700,2022-11,14461,250.0,Espagne
+4700,2022-12,9410,75.0,Espagne
+4700,2023-01,9717,225.0,Espagne
+4700,2023-02,21221,207.0,Espagne
+4700,2023-03,10142,63.0,Espagne
+4700,2023-04,16006,178.0,Espagne
+4700,2023-05,13452,265.0,Espagne
+4700,2023-06,2285,50.0,Espagne
+4700,2023-07,20850,375.0,Espagne
+4700,2023-08,7564,50.0,Espagne
+4700,2023-09,13918,225.0,Espagne
+4700,2023-10,18746,615.0,Espagne
+4700,2023-11,12444,225.0,Espagne
+4700,2023-12,12308,175.0,Espagne
+4700,2024-01,4381,55.0,Espagne
+4700,2024-02,22478,699.0,Espagne
+4700,2024-03,11390,225.0,Espagne
+4700,2024-04,16634,120.0,Espagne
+4700,2024-05,37338,1053.0,Espagne
+4700,2024-06,4630,25.0,Espagne
+4700,2024-07,15075,113.0,Espagne
+4700,2024-08,5596,50.0,Espagne
+4700,2024-09,15009,135.0,Espagne
+4700,2024-10,0,0.0,Espagne
+4700,2024-11,17552,250.0,Espagne
+4700,2024-12,33108,233.0,Espagne
+4700,2025-01,7412,26.0,Espagne
+4700,2025-02,8475,75.0,Espagne
+4700,2025-03,28769,235.0,Espagne
+4700,2025-04,5434,25.0,Espagne
+4700,2025-05,9817,75.0,Espagne
+4700,2025-06,6419,30.0,Espagne
+4700,2025-07,33408,145.0,Espagne
+4700,2025-08,16282,80.0,Espagne
+4700,2025-09,58455,410.0,Espagne
+4700,2025-10,34786,200.0,Espagne
+4700,2025-11,20653,101.0,Espagne
+4700,2025-12,0,0.0,Espagne
+4700,2026-02,11672,75.0,Espagne
+4700,2026-03,21427,110.0,Espagne
+4700,2026-04,6345,50.0,Espagne
+4700,2026-05,8771,60.0,Espagne
+4700,2026-06,34273,235.0,Espagne
+4700,2026-07,0,0.0,Espagne
+4700,2026-08,27851,263.0,Espagne
+4700,2026-09,12208,80.0,Espagne
+4759,2013-01,9000,2.0,Italie
+4759,2013-02,0,0.0,Italie
+4759,2013-03,0,0.0,Italie
+4759,2013-04,0,0.0,Italie
+4759,2013-05,3190,8.0,Italie
+4759,2013-06,9000,2.0,Italie
+4759,2013-07,0,0.0,Italie
+4759,2013-08,0,0.0,Italie
+4759,2013-09,9000,2.0,Italie
+4759,2013-10,15060,406.0,Italie
+4759,2013-11,9000,2.0,Italie
+4759,2013-12,0,0.0,Italie
+4759,2014-01,22500,829.0,Italie
+4759,2014-02,27000,995.0,Italie
+4759,2014-03,0,0.0,Italie
+4759,2014-04,9050,100.0,Italie
+4759,2014-05,0,0.0,Italie
+4759,2014-06,0,0.0,Italie
+4759,2014-07,0,0.0,Italie
+4759,2014-08,7521,800.0,Italie
+4759,2014-09,0,0.0,Italie
+4759,2014-10,0,0.0,Italie
+4759,2014-11,0,0.0,Italie
+4759,2014-12,2208,20.0,Italie
+4759,2021-02,12668,441.0,Italie
+4759,2021-03,0,0.0,Italie
+4759,2021-04,0,0.0,Italie
+4759,2021-05,0,0.0,Italie
+4759,2021-06,0,0.0,Italie
+4759,2021-07,0,0.0,Italie
+4759,2021-08,0,0.0,Italie
+4759,2021-09,0,0.0,Italie
+4759,2021-10,2619,52.0,Italie
+4759,2021-11,0,0.0,Italie
+4759,2021-12,0,0.0,Italie
+4759,2024-05,2171,25.0,Italie
+4759,2024-06,0,0.0,Italie
+4759,2024-07,0,0.0,Italie
+4759,2024-08,0,0.0,Italie
+4759,2024-09,0,0.0,Italie
+4759,2024-10,0,0.0,Italie
+4759,2024-11,7374,40.0,Italie
+4759,2024-12,0,0.0,Italie
+4759,2026-05,6935,2.0,Italie
+4759,2026-06,0,0.0,Italie
+4759,2026-07,0,0.0,Italie
+4759,2026-08,0,0.0,Italie
+4759,2026-09,0,0.0,Italie
+4792,2021-09,65879,2428.0,Slovenia
+4792,2021-10,0,0.0,Slovenia
+4792,2021-11,0,0.0,Slovenia
+4792,2021-12,0,0.0,Slovenia
+4792,2026-06,28095,1035.0,Slovenia
+4792,2026-07,0,0.0,Slovenia
+4792,2026-08,0,0.0,Slovenia
+4792,2026-09,0,0.0,Slovenia
+4810,2016-11,3875,25.0,Albanie
+4810,2016-12,0,0.0,Albanie
+4840,2022-04,2066,1.0,Grèce
+4840,2022-05,0,0.0,Grèce
+4840,2022-06,0,0.0,Grèce
+4840,2022-07,0,0.0,Grèce
+4840,2022-08,0,0.0,Grèce
+4840,2022-09,0,0.0,Grèce
+4840,2022-10,0,0.0,Grèce
+4840,2022-11,0,0.0,Grèce
+4840,2022-12,0,0.0,Grèce
+4840,2023-07,6649,540.0,Grèce
+4840,2023-08,0,0.0,Grèce
+4840,2023-09,0,0.0,Grèce
+4840,2023-10,0,0.0,Grèce
+4840,2023-11,0,0.0,Grèce
+4840,2023-12,0,0.0,Grèce
+4840,2024-10,12974,7.0,Grèce
+4840,2024-11,0,0.0,Grèce
+4840,2024-12,0,0.0,Grèce
+4840,2025-02,9343,16.0,Grèce
+4840,2025-03,0,0.0,Grèce
+4840,2025-04,0,0.0,Grèce
+4840,2025-05,0,0.0,Grèce
+4840,2025-06,0,0.0,Grèce
+4840,2025-07,0,0.0,Grèce
+4840,2025-08,0,0.0,Grèce
+4840,2025-09,0,0.0,Grèce
+4840,2025-10,0,0.0,Grèce
+4840,2025-11,0,0.0,Grèce
+4840,2025-12,0,0.0,Grèce
+4840,2026-01,13313,491.0,Grèce
+4840,2026-02,19908,385.0,Grèce
+4840,2026-03,0,0.0,Grèce
+4840,2026-04,0,0.0,Grèce
+4840,2026-05,82568,3043.0,Grèce
+4840,2026-06,0,0.0,Grèce
+4840,2026-07,0,0.0,Grèce
+4840,2026-08,0,0.0,Grèce
+4840,2026-09,0,0.0,Grèce
+4870,2024-06,16850,108.0,Bulgarie
+4870,2024-07,0,0.0,Bulgarie
+4870,2024-08,0,0.0,Bulgarie
+4870,2024-09,0,0.0,Bulgarie
+4870,2024-10,0,0.0,Bulgarie
+4870,2024-11,0,0.0,Bulgarie
+4870,2024-12,0,0.0,Bulgarie
+4870,2026-07,34200,1260.0,Bulgarie
+4870,2026-08,0,0.0,Bulgarie
+4870,2026-09,0,0.0,Bulgarie
+4890,2018-10,54779,7878.0,Turquie
+4890,2018-11,0,0.0,Turquie
+4890,2018-12,96590,16000.0,Turquie
+4890,2019-12,22348,824.0,Turquie
+4890,2020-09,23760,876.0,Turquie
+4890,2020-10,0,0.0,Turquie
+4890,2020-11,0,0.0,Turquie
+4890,2020-12,0,0.0,Turquie
+4890,2021-05,14845,547.0,Turquie
+4890,2021-06,0,0.0,Turquie
+4890,2021-07,0,0.0,Turquie
+4890,2021-08,0,0.0,Turquie
+4890,2021-09,0,0.0,Turquie
+4890,2021-10,0,0.0,Turquie
+4890,2021-11,0,0.0,Turquie
+4890,2021-12,0,0.0,Turquie
+4890,2022-05,7066,1.0,Turquie
+4890,2022-06,0,0.0,Turquie
+4890,2022-07,0,0.0,Turquie
+4890,2022-08,0,0.0,Turquie
+4890,2022-09,0,0.0,Turquie
+4890,2022-10,0,0.0,Turquie
+4890,2022-11,0,0.0,Turquie
+4890,2022-12,0,0.0,Turquie
+4890,2023-10,2869,145.0,Turquie
+4890,2023-11,0,0.0,Turquie
+4890,2023-12,0,0.0,Turquie
+4890,2024-08,8390,12.0,Turquie
+4890,2024-09,0,0.0,Turquie
+4890,2024-10,16868,622.0,Turquie
+4890,2024-11,0,0.0,Turquie
+4890,2024-12,0,0.0,Turquie
+4890,2025-02,7020,772.0,Turquie
+4890,2025-03,0,0.0,Turquie
+4890,2025-04,0,0.0,Turquie
+4890,2025-05,0,0.0,Turquie
+4890,2025-06,0,0.0,Turquie
+4890,2025-07,0,0.0,Turquie
+4890,2025-08,0,0.0,Turquie
+4890,2025-09,0,0.0,Turquie
+4890,2025-10,0,0.0,Turquie
+4890,2025-11,0,0.0,Turquie
+4890,2025-12,0,0.0,Turquie
+4XXX,2013-01,295664,4660.0,Europe
+4XXX,2013-02,252031,2360.0,Europe
+4XXX,2013-03,304948,2888.0,Europe
+4XXX,2013-04,237704,4916.0,Europe
+4XXX,2013-05,184453,2706.0,Europe
+4XXX,2013-06,208990,3443.0,Europe
+4XXX,2013-07,210170,4046.0,Europe
+4XXX,2013-08,185151,2113.0,Europe
+4XXX,2013-09,286991,4822.0,Europe
+4XXX,2013-10,223205,4244.0,Europe
+4XXX,2013-11,234383,2388.0,Europe
+4XXX,2013-12,122870,5409.0,Europe
+4XXX,2014-01,208808,3007.0,Europe
+4XXX,2014-02,291194,4171.0,Europe
+4XXX,2014-03,282287,5108.0,Europe
+4XXX,2014-04,359200,4459.0,Europe
+4XXX,2014-05,415861,4278.0,Europe
+4XXX,2014-06,363078,3781.0,Europe
+4XXX,2014-07,417439,6560.0,Europe
+4XXX,2014-08,289799,6027.0,Europe
+4XXX,2014-09,263275,3734.0,Europe
+4XXX,2014-10,380196,6946.0,Europe
+4XXX,2014-11,350507,5464.0,Europe
+4XXX,2014-12,88915,1637.0,Europe
+4XXX,2015-01,361404,5305.0,Europe
+4XXX,2015-02,409699,10548.0,Europe
+4XXX,2015-03,378036,4075.0,Europe
+4XXX,2015-04,486863,6601.0,Europe
+4XXX,2015-05,363315,8925.0,Europe
+4XXX,2015-06,403640,6490.0,Europe
+4XXX,2015-07,750630,19266.0,Europe
+4XXX,2015-08,571526,5929.0,Europe
+4XXX,2015-09,518371,9071.0,Europe
+4XXX,2015-10,529268,20783.0,Europe
+4XXX,2015-11,380889,7251.0,Europe
+4XXX,2015-12,223319,9834.0,Europe
+4XXX,2016-01,297203,4507.0,Europe
+4XXX,2016-02,454536,9693.0,Europe
+4XXX,2016-03,693305,14022.0,Europe
+4XXX,2016-04,468424,4886.0,Europe
+4XXX,2016-05,780694,24282.0,Europe
+4XXX,2016-06,451130,14654.0,Europe
+4XXX,2016-07,1091889,14638.0,Europe
+4XXX,2016-08,634408,14650.0,Europe
+4XXX,2016-09,783838,14523.0,Europe
+4XXX,2016-10,551208,12587.0,Europe
+4XXX,2016-11,543702,12180.0,Europe
+4XXX,2016-12,443860,7534.0,Europe
+4XXX,2017-01,476337,10215.0,Europe
+4XXX,2017-02,589175,13652.0,Europe
+4XXX,2017-03,442485,5696.0,Europe
+4XXX,2017-04,401012,5988.0,Europe
+4XXX,2017-05,835819,12823.0,Europe
+4XXX,2017-06,859871,20838.0,Europe
+4XXX,2017-07,702196,23831.0,Europe
+4XXX,2017-08,477149,7299.0,Europe
+4XXX,2017-09,536294,10985.0,Europe
+4XXX,2017-10,655219,19199.0,Europe
+4XXX,2017-11,574689,29379.0,Europe
+4XXX,2017-12,179748,4368.0,Europe
+4XXX,2018-01,514936,16153.0,Europe
+4XXX,2018-02,367869,5122.0,Europe
+4XXX,2018-03,549404,15135.0,Europe
+4XXX,2018-04,640300,18622.0,Europe
+4XXX,2018-05,350125,2912.0,Europe
+4XXX,2018-06,600465,14458.0,Europe
+4XXX,2018-07,488092,19638.0,Europe
+4XXX,2018-08,769464,18185.0,Europe
+4XXX,2018-09,907554,25410.0,Europe
+4XXX,2018-10,270758,11418.0,Europe
+4XXX,2018-11,481757,4937.0,Europe
+4XXX,2018-12,618664,22469.0,Europe
+4XXX,2019-01,670035,9656.0,Europe
+4XXX,2019-02,211777,3200.0,Europe
+4XXX,2019-03,625015,16364.0,Europe
+4XXX,2019-04,738173,20097.0,Europe
+4XXX,2019-05,318700,7290.0,Europe
+4XXX,2019-06,357402,9790.0,Europe
+4XXX,2019-07,287210,8757.0,Europe
+4XXX,2019-08,699468,22249.0,Europe
+4XXX,2019-09,344858,10511.0,Europe
+4XXX,2019-10,368674,6532.0,Europe
+4XXX,2019-11,233247,3194.0,Europe
+4XXX,2019-12,87666,2464.0,Europe
+4XXX,2020-01,185948,4967.0,Europe
+4XXX,2020-02,291029,4859.0,Europe
+4XXX,2020-03,269844,5969.0,Europe
+4XXX,2020-04,363538,7840.0,Europe
+4XXX,2020-05,298827,9340.0,Europe
+4XXX,2020-06,357465,11931.0,Europe
+4XXX,2020-07,415701,10967.0,Europe
+4XXX,2020-08,202431,2318.0,Europe
+4XXX,2020-09,247670,7159.0,Europe
+4XXX,2020-10,385402,10416.0,Europe
+4XXX,2020-11,99167,965.0,Europe
+4XXX,2020-12,458039,25725.0,Europe
+4XXX,2021-01,285125,6454.0,Europe
+4XXX,2021-02,183091,1579.0,Europe
+4XXX,2021-03,305356,6300.0,Europe
+4XXX,2021-04,177104,2995.0,Europe
+4XXX,2021-05,223785,8863.0,Europe
+4XXX,2021-06,654189,55095.0,Europe
+4XXX,2021-07,299484,5107.0,Europe
+4XXX,2021-08,143758,2711.0,Europe
+4XXX,2021-09,469784,23307.0,Europe
+4XXX,2021-10,129875,1455.0,Europe
+4XXX,2021-11,545204,12972.0,Europe
+4XXX,2021-12,153053,2741.0,Europe
+4XXX,2022-01,343422,4585.0,Europe
+4XXX,2022-02,187321,3878.0,Europe
+4XXX,2022-03,153611,2263.0,Europe
+4XXX,2022-04,210587,2610.0,Europe
+4XXX,2022-05,93439,1306.0,Europe
+4XXX,2022-06,222386,3066.0,Europe
+4XXX,2022-07,327649,7507.0,Europe
+4XXX,2022-08,216264,4109.0,Europe
+4XXX,2022-09,234391,6126.0,Europe
+4XXX,2022-10,219222,4637.0,Europe
+4XXX,2022-11,208535,5278.0,Europe
+4XXX,2022-12,195662,4024.0,Europe
+4XXX,2023-01,184975,3587.0,Europe
+4XXX,2023-02,360060,5396.0,Europe
+4XXX,2023-03,470246,2968.0,Europe
+4XXX,2023-04,127059,1314.0,Europe
+4XXX,2023-05,324997,5144.0,Europe
+4XXX,2023-06,938492,7648.0,Europe
+4XXX,2023-07,190057,5363.0,Europe
+4XXX,2023-08,256611,5160.0,Europe
+4XXX,2023-09,64338,491.0,Europe
+4XXX,2023-10,151319,2995.0,Europe
+4XXX,2023-11,225712,5125.0,Europe
+4XXX,2023-12,419483,8443.0,Europe
+4XXX,2024-01,179182,3212.0,Europe
+4XXX,2024-02,137490,2834.0,Europe
+4XXX,2024-03,302169,5460.0,Europe
+4XXX,2024-04,499324,12690.0,Europe
+4XXX,2024-05,166096,3174.0,Europe
+4XXX,2024-06,516845,9149.0,Europe
+4XXX,2024-07,692711,20659.0,Europe
+4XXX,2024-08,314030,6114.0,Europe
+4XXX,2024-09,292583,6907.0,Europe
+4XXX,2024-10,272618,5179.0,Europe
+4XXX,2024-11,234344,6374.0,Europe
+4XXX,2024-12,178349,2272.0,Europe
+4XXX,2025-01,226844,3802.0,Europe
+4XXX,2025-02,256849,5550.0,Europe
+4XXX,2025-03,244205,4248.0,Europe
+4XXX,2025-04,214004,3688.0,Europe
+4XXX,2025-05,388565,10555.0,Europe
+4XXX,2025-06,248166,4522.0,Europe
+4XXX,2025-07,172354,1727.0,Europe
+4XXX,2025-08,207102,5744.0,Europe
+4XXX,2025-09,321041,8487.0,Europe
+4XXX,2025-10,445923,8151.0,Europe
+4XXX,2025-11,326188,4527.0,Europe
+4XXX,2025-12,377373,8982.0,Europe
+4XXX,2026-01,151244,3235.0,Europe
+4XXX,2026-02,509552,13956.0,Europe
+4XXX,2026-03,259849,3675.0,Europe
+4XXX,2026-04,507074,13191.0,Europe
+4XXX,2026-05,244573,4893.0,Europe
+4XXX,2026-06,288219,3445.0,Europe
+4XXX,2026-07,337063,8238.0,Europe
+4XXX,2026-08,389124,8187.0,Europe
+4XXX,2026-09,433047,10172.0,Europe
+5081,2021-02,2680,1.0,Israël
+5081,2021-03,0,0.0,Israël
+5081,2021-04,0,0.0,Israël
+5081,2021-05,0,0.0,Israël
+5081,2021-06,0,0.0,Israël
+5081,2021-07,0,0.0,Israël
+5081,2021-08,0,0.0,Israël
+5081,2021-09,0,0.0,Israël
+5081,2021-10,0,0.0,Israël
+5081,2021-11,0,0.0,Israël
+5081,2021-12,0,0.0,Israël
+5200,2014-09,22000,80.0,Émirats arabes unis
+5200,2014-10,0,0.0,Émirats arabes unis
+5200,2014-11,0,0.0,Émirats arabes unis
+5200,2014-12,0,0.0,Émirats arabes unis
+5200,2020-10,73350,51300.0,Émirats arabes unis
+5200,2020-11,0,0.0,Émirats arabes unis
+5200,2020-12,13000,5636.0,Émirats arabes unis
+5200,2024-05,3998,10.0,Émirats arabes unis
+5200,2024-06,0,0.0,Émirats arabes unis
+5200,2024-07,0,0.0,Émirats arabes unis
+5200,2024-08,5132,5.0,Émirats arabes unis
+5200,2024-09,5749,20.0,Émirats arabes unis
+5200,2024-10,0,0.0,Émirats arabes unis
+5200,2024-11,0,0.0,Émirats arabes unis
+5200,2024-12,0,0.0,Émirats arabes unis
+5200,2026-04,18200,671.0,Émirats arabes unis
+5200,2026-05,0,0.0,Émirats arabes unis
+5200,2026-06,0,0.0,Émirats arabes unis
+5200,2026-07,0,0.0,Émirats arabes unis
+5200,2026-08,0,0.0,Émirats arabes unis
+5200,2026-09,0,0.0,Émirats arabes unis
+5230,2014-11,8800,400.0,Oman
+5230,2014-12,0,0.0,Oman
+5230,2019-02,29550,193.0,Oman
+5230,2019-03,0,0.0,Oman
+5230,2019-04,29550,197.0,Oman
+5230,2019-05,0,0.0,Oman
+5230,2019-06,0,0.0,Oman
+5230,2019-07,30000,212.0,Oman
+5230,2019-08,0,0.0,Oman
+5230,2019-09,0,0.0,Oman
+5230,2019-10,67500,434.0,Oman
+5230,2019-11,0,0.0,Oman
+5230,2019-12,0,0.0,Oman
+5230,2020-07,66373,2446.0,Oman
+5230,2020-08,0,0.0,Oman
+5230,2020-09,0,0.0,Oman
+5230,2020-10,0,0.0,Oman
+5230,2020-11,0,0.0,Oman
+5230,2020-12,0,0.0,Oman
+5230,2023-08,9805,33.0,Oman
+5230,2023-09,0,0.0,Oman
+5230,2023-10,0,0.0,Oman
+5230,2023-11,0,0.0,Oman
+5230,2023-12,0,0.0,Oman
+5330,2013-03,4035,15.0,Inde
+5330,2013-04,0,0.0,Inde
+5330,2013-05,447597,2310.0,Inde
+5330,2013-06,4800,13.0,Inde
+5330,2013-07,0,0.0,Inde
+5330,2013-08,0,0.0,Inde
+5330,2013-09,56536,1249.0,Inde
+5330,2013-10,0,0.0,Inde
+5330,2013-11,168000,1400.0,Inde
+5330,2013-12,3018,17.0,Inde
+5330,2014-01,172800,1413.0,Inde
+5330,2014-02,14828,363.0,Inde
+5330,2014-03,9250,250.0,Inde
+5330,2014-04,0,0.0,Inde
+5330,2014-05,231803,1940.0,Inde
+5330,2014-06,90815,725.0,Inde
+5330,2014-07,72700,1040.0,Inde
+5330,2014-08,0,0.0,Inde
+5330,2014-09,59700,600.0,Inde
+5330,2014-10,11750,200.0,Inde
+5330,2014-11,69650,700.0,Inde
+5330,2014-12,5000,360.0,Inde
+5330,2015-02,11952,120.0,Inde
+5330,2015-03,9625,1110.0,Inde
+5330,2015-04,122000,1220.0,Inde
+5330,2015-05,5000,360.0,Inde
+5330,2015-06,33830,340.0,Inde
+5330,2015-07,185288,1860.0,Inde
+5330,2015-08,7625,200.0,Inde
+5330,2015-09,0,0.0,Inde
+5330,2015-10,10004,328.0,Inde
+5330,2015-11,4961,101.0,Inde
+5330,2015-12,2946,63.0,Inde
+5330,2016-01,9499,453.0,Inde
+5330,2016-02,9656,219.0,Inde
+5330,2016-03,2226,45.0,Inde
+5330,2016-04,8872,425.0,Inde
+5330,2016-05,5280,2.0,Inde
+5330,2016-06,91150,1169.0,Inde
+5330,2016-07,73002,920.0,Inde
+5330,2016-08,7111,405.0,Inde
+5330,2016-09,44248,560.0,Inde
+5330,2016-10,26979,340.0,Inde
+5330,2016-11,10580,140.0,Inde
+5330,2016-12,0,0.0,Inde
+5330,2017-01,5999,96.0,Inde
+5330,2017-02,25323,934.0,Inde
+5330,2017-03,8026,400.0,Inde
+5330,2017-04,14948,481.0,Inde
+5330,2017-05,28012,560.0,Inde
+5330,2017-06,24871,621.0,Inde
+5330,2017-07,10728,556.0,Inde
+5330,2017-08,12400,3.0,Inde
+5330,2017-09,0,0.0,Inde
+5330,2017-10,44295,1163.0,Inde
+5330,2017-11,0,0.0,Inde
+5330,2017-12,14100,100.0,Inde
+5330,2018-01,6896,106.0,Inde
+5330,2018-02,2628,60.0,Inde
+5330,2018-03,30532,1010.0,Inde
+5330,2018-04,7103,140.0,Inde
+5330,2018-05,10072,421.0,Inde
+5330,2018-06,0,0.0,Inde
+5330,2018-07,8956,190.0,Inde
+5330,2018-08,3987,65.0,Inde
+5330,2018-09,4197,50.0,Inde
+5330,2018-10,0,0.0,Inde
+5330,2018-11,16242,489.0,Inde
+5330,2018-12,5019,61.0,Inde
+5330,2019-01,12744,555.0,Inde
+5330,2019-02,5006,60.0,Inde
+5330,2019-03,8787,42.0,Inde
+5330,2019-04,12870,418.0,Inde
+5330,2019-05,16206,891.0,Inde
+5330,2019-06,3340,41.0,Inde
+5330,2019-07,5450,2.0,Inde
+5330,2019-08,3337,40.0,Inde
+5330,2019-09,0,0.0,Inde
+5330,2019-10,3337,40.0,Inde
+5330,2019-11,35717,1037.0,Inde
+5330,2019-12,61290,2110.0,Inde
+5330,2020-01,13500,497.0,Inde
+5330,2020-02,10072,371.0,Inde
+5330,2020-03,6528,184.0,Inde
+5330,2020-04,0,0.0,Inde
+5330,2020-05,2134,20.0,Inde
+5330,2020-06,22400,100.0,Inde
+5330,2020-07,0,0.0,Inde
+5330,2020-08,23083,451.0,Inde
+5330,2020-09,5020,2.0,Inde
+5330,2020-10,2321,20.0,Inde
+5330,2020-11,22749,838.0,Inde
+5330,2020-12,32724,8851.0,Inde
+5330,2021-01,44482,1639.0,Inde
+5330,2021-02,30921,301.0,Inde
+5330,2021-03,22479,222.0,Inde
+5330,2021-04,4800,2.0,Inde
+5330,2021-05,8500,1.0,Inde
+5330,2021-06,16530,184.0,Inde
+5330,2021-07,24914,808.0,Inde
+5330,2021-08,5454,65.0,Inde
+5330,2021-09,10908,130.0,Inde
+5330,2021-10,4823,45.0,Inde
+5330,2021-11,33325,533.0,Inde
+5330,2021-12,15827,83.0,Inde
+5330,2022-01,16620,324.0,Inde
+5330,2022-02,10813,94.0,Inde
+5330,2022-03,9358,110.0,Inde
+5330,2022-04,17000,626.0,Inde
+5330,2022-05,5986,54.0,Inde
+5330,2022-06,5986,54.0,Inde
+5330,2022-07,19952,236.0,Inde
+5330,2022-08,28612,166.0,Inde
+5330,2022-09,0,0.0,Inde
+5330,2022-10,25500,940.0,Inde
+5330,2022-11,16059,357.0,Inde
+5330,2022-12,3393,45.0,Inde
+5330,2023-01,5144,40.0,Inde
+5330,2023-02,21162,499.0,Inde
+5330,2023-03,12886,92.0,Inde
+5330,2023-04,27078,735.0,Inde
+5330,2023-05,99245,6550.0,Inde
+5330,2023-06,30500,519.0,Inde
+5330,2023-07,13133,292.0,Inde
+5330,2023-08,6219,308.0,Inde
+5330,2023-09,37451,1016.0,Inde
+5330,2023-10,6335,56.0,Inde
+5330,2023-11,72220,2268.0,Inde
+5330,2023-12,8944,252.0,Inde
+5330,2024-01,35842,597.0,Inde
+5330,2024-02,39974,1833.0,Inde
+5330,2024-03,32362,175.0,Inde
+5330,2024-04,40261,888.0,Inde
+5330,2024-05,54956,2388.0,Inde
+5330,2024-06,17000,626.0,Inde
+5330,2024-07,31639,976.0,Inde
+5330,2024-08,26039,83.0,Inde
+5330,2024-09,48201,927.0,Inde
+5330,2024-10,10148,9.0,Inde
+5330,2024-11,29700,274.0,Inde
+5330,2024-12,5144,2.0,Inde
+5330,2025-01,20365,45.0,Inde
+5330,2025-02,4970,40.0,Inde
+5330,2025-03,38462,1195.0,Inde
+5330,2025-04,32061,876.0,Inde
+5330,2025-05,14508,130.0,Inde
+5330,2025-06,11616,42.0,Inde
+5330,2025-07,12168,113.0,Inde
+5330,2025-08,43737,1629.0,Inde
+5330,2025-09,10260,378.0,Inde
+5330,2025-10,26317,898.0,Inde
+5330,2025-11,0,0.0,Inde
+5330,2025-12,23319,65.0,Inde
+5330,2026-01,5333,54.0,Inde
+5330,2026-02,19042,149.0,Inde
+5330,2026-03,7111,72.0,Inde
+5330,2026-04,13776,43.0,Inde
+5330,2026-05,30505,234.0,Inde
+5330,2026-06,48831,356.0,Inde
+5330,2026-07,9735,22.0,Inde
+5330,2026-08,97569,980.0,Inde
+5330,2026-09,15300,64.0,Inde
+5420,2021-01,2985,10.0,Sri Lanka
+5420,2021-02,0,0.0,Sri Lanka
+5420,2021-03,0,0.0,Sri Lanka
+5420,2021-04,0,0.0,Sri Lanka
+5420,2021-05,0,0.0,Sri Lanka
+5420,2021-06,0,0.0,Sri Lanka
+5420,2021-07,0,0.0,Sri Lanka
+5420,2021-08,0,0.0,Sri Lanka
+5420,2021-09,0,0.0,Sri Lanka
+5420,2021-10,0,0.0,Sri Lanka
+5420,2021-11,0,0.0,Sri Lanka
+5420,2021-12,0,0.0,Sri Lanka
+5490,2018-01,6865,25.0,Thaïlande
+5490,2018-02,0,0.0,Thaïlande
+5490,2018-03,0,0.0,Thaïlande
+5490,2018-04,0,0.0,Thaïlande
+5490,2018-05,0,0.0,Thaïlande
+5490,2018-06,0,0.0,Thaïlande
+5490,2018-07,0,0.0,Thaïlande
+5490,2018-08,0,0.0,Thaïlande
+5490,2018-09,0,0.0,Thaïlande
+5490,2018-10,0,0.0,Thaïlande
+5490,2018-11,0,0.0,Thaïlande
+5490,2018-12,0,0.0,Thaïlande
+5490,2020-04,2720,4.0,Thaïlande
+5490,2020-05,0,0.0,Thaïlande
+5490,2020-06,0,0.0,Thaïlande
+5490,2020-07,0,0.0,Thaïlande
+5490,2020-08,0,0.0,Thaïlande
+5490,2020-09,0,0.0,Thaïlande
+5490,2020-10,0,0.0,Thaïlande
+5490,2020-11,0,0.0,Thaïlande
+5490,2020-12,0,0.0,Thaïlande
+5520,2025-10,14450,532.0,Viêt Nam
+5520,2025-11,0,0.0,Viêt Nam
+5520,2025-12,0,0.0,Viêt Nam
+5570,2021-08,3942,3701.0,Malaisie
+5570,2021-09,0,0.0,Malaisie
+5570,2021-10,0,0.0,Malaisie
+5570,2021-11,0,0.0,Malaisie
+5570,2021-12,0,0.0,Malaisie
+5590,2014-10,14187,800.0,Singapour
+5590,2014-11,0,0.0,Singapour
+5590,2014-12,0,0.0,Singapour
+5590,2016-03,11135,800.0,Singapour
+5590,2016-04,0,0.0,Singapour
+5590,2016-05,0,0.0,Singapour
+5590,2016-06,0,0.0,Singapour
+5590,2016-07,0,0.0,Singapour
+5590,2016-08,0,0.0,Singapour
+5590,2016-09,0,0.0,Singapour
+5590,2016-10,0,0.0,Singapour
+5590,2016-11,0,0.0,Singapour
+5590,2016-12,0,0.0,Singapour
+5590,2017-01,8685,600.0,Singapour
+5590,2017-02,0,0.0,Singapour
+5590,2017-03,0,0.0,Singapour
+5590,2017-04,0,0.0,Singapour
+5590,2017-05,0,0.0,Singapour
+5590,2017-06,0,0.0,Singapour
+5590,2017-07,0,0.0,Singapour
+5590,2017-08,16035,1000.0,Singapour
+5590,2017-09,0,0.0,Singapour
+5590,2017-10,0,0.0,Singapour
+5590,2017-11,0,0.0,Singapour
+5590,2017-12,0,0.0,Singapour
+5590,2018-08,22218,1200.0,Singapour
+5590,2018-09,0,0.0,Singapour
+5590,2018-10,0,0.0,Singapour
+5590,2018-11,0,0.0,Singapour
+5590,2018-12,0,0.0,Singapour
+5590,2019-09,24239,1369.0,Singapour
+5590,2019-10,0,0.0,Singapour
+5590,2019-11,0,0.0,Singapour
+5590,2019-12,0,0.0,Singapour
+5590,2020-12,6500,2818.0,Singapour
+5600,2015-11,4613,174.0,Indonésie
+5600,2015-12,0,0.0,Indonésie
+5600,2023-11,4580,20.0,Indonésie
+5600,2023-12,0,0.0,Indonésie
+5600,2025-10,3414,60.0,Indonésie
+5600,2025-11,0,0.0,Indonésie
+5600,2025-12,0,0.0,Indonésie
+5600,2026-01,8075,470.0,Indonésie
+5600,2026-02,0,0.0,Indonésie
+5600,2026-03,0,0.0,Indonésie
+5600,2026-04,0,0.0,Indonésie
+5600,2026-05,0,0.0,Indonésie
+5600,2026-06,0,0.0,Indonésie
+5600,2026-07,8685,150.0,Indonésie
+5600,2026-08,3192,19.0,Indonésie
+5600,2026-09,0,0.0,Indonésie
+5700,2013-02,4410,436.0,Chine
+5700,2013-03,0,0.0,Chine
+5700,2013-04,0,0.0,Chine
+5700,2013-05,0,0.0,Chine
+5700,2013-06,0,0.0,Chine
+5700,2013-07,0,0.0,Chine
+5700,2013-08,0,0.0,Chine
+5700,2013-09,0,0.0,Chine
+5700,2013-10,0,0.0,Chine
+5700,2013-11,0,0.0,Chine
+5700,2013-12,0,0.0,Chine
+5700,2014-02,4850,134.0,Chine
+5700,2014-03,4622,257.0,Chine
+5700,2014-04,0,0.0,Chine
+5700,2014-05,0,0.0,Chine
+5700,2014-06,0,0.0,Chine
+5700,2014-07,0,0.0,Chine
+5700,2014-08,3695,6.0,Chine
+5700,2014-09,0,0.0,Chine
+5700,2014-10,0,0.0,Chine
+5700,2014-11,0,0.0,Chine
+5700,2014-12,0,0.0,Chine
+5700,2016-06,4200,440.0,Chine
+5700,2016-07,0,0.0,Chine
+5700,2016-08,0,0.0,Chine
+5700,2016-09,16800,2220.0,Chine
+5700,2016-10,0,0.0,Chine
+5700,2016-11,8734,869.0,Chine
+5700,2016-12,0,0.0,Chine
+5700,2017-01,2320,204.0,Chine
+5700,2017-02,0,0.0,Chine
+5700,2017-03,0,0.0,Chine
+5700,2017-04,2850,600.0,Chine
+5700,2017-05,14573,1340.0,Chine
+5700,2017-06,0,0.0,Chine
+5700,2017-07,0,0.0,Chine
+5700,2017-08,0,0.0,Chine
+5700,2017-09,2376,305.0,Chine
+5700,2017-10,0,0.0,Chine
+5700,2017-11,0,0.0,Chine
+5700,2017-12,0,0.0,Chine
+5700,2018-05,2750,600.0,Chine
+5700,2018-06,0,0.0,Chine
+5700,2018-07,21508,2064.0,Chine
+5700,2018-08,74215,12874.0,Chine
+5700,2018-09,226673,59770.0,Chine
+5700,2018-10,98691,8488.0,Chine
+5700,2018-11,0,0.0,Chine
+5700,2018-12,56411,13666.0,Chine
+5700,2019-01,228372,6371.0,Chine
+5700,2019-02,0,0.0,Chine
+5700,2019-03,0,0.0,Chine
+5700,2019-04,326246,9100.0,Chine
+5700,2019-05,265007,7890.0,Chine
+5700,2019-06,2430,50.0,Chine
+5700,2019-07,172080,7055.0,Chine
+5700,2019-08,104224,4349.0,Chine
+5700,2019-09,267697,10273.0,Chine
+5700,2019-10,210860,7570.0,Chine
+5700,2019-11,252734,14648.0,Chine
+5700,2019-12,25714,1992.0,Chine
+5700,2020-01,71720,2243.0,Chine
+5700,2020-02,21720,400.0,Chine
+5700,2020-03,136000,5012.0,Chine
+5700,2020-04,0,0.0,Chine
+5700,2020-05,56633,6014.0,Chine
+5700,2020-06,10860,200.0,Chine
+5700,2020-07,43220,1192.0,Chine
+5700,2020-08,5654,149.0,Chine
+5700,2020-09,21720,400.0,Chine
+5700,2020-10,16601,1408.0,Chine
+5700,2020-11,11830,1052.0,Chine
+5700,2020-12,46519,5987.0,Chine
+5700,2021-01,26477,420.0,Chine
+5700,2021-02,39179,4204.0,Chine
+5700,2021-03,12150,1200.0,Chine
+5700,2021-04,8670,775.0,Chine
+5700,2021-05,3750,500.0,Chine
+5700,2021-06,0,0.0,Chine
+5700,2021-07,78409,2532.0,Chine
+5700,2021-08,0,0.0,Chine
+5700,2021-09,0,0.0,Chine
+5700,2021-10,25200,400.0,Chine
+5700,2021-11,31548,3108.0,Chine
+5700,2021-12,0,0.0,Chine
+5700,2022-01,126000,2000.0,Chine
+5700,2022-02,38501,3540.0,Chine
+5700,2022-03,0,0.0,Chine
+5700,2022-04,0,0.0,Chine
+5700,2022-05,0,0.0,Chine
+5700,2022-06,63000,1047.0,Chine
+5700,2022-07,90600,1200.0,Chine
+5700,2022-08,0,0.0,Chine
+5700,2022-09,16954,1821.0,Chine
+5700,2022-10,11264,17967.0,Chine
+5700,2022-11,0,0.0,Chine
+5700,2022-12,0,0.0,Chine
+5700,2023-01,7742,233.0,Chine
+5700,2023-02,2059,2306.0,Chine
+5700,2023-03,90600,1200.0,Chine
+5700,2023-04,0,0.0,Chine
+5700,2023-05,15000,200.0,Chine
+5700,2023-06,15000,200.0,Chine
+5700,2023-07,30000,400.0,Chine
+5700,2023-08,0,0.0,Chine
+5700,2023-09,2822,504.0,Chine
+5700,2023-10,45000,600.0,Chine
+5700,2023-11,45000,600.0,Chine
+5700,2023-12,0,0.0,Chine
+5700,2024-08,30381,3226.0,Chine
+5700,2024-09,0,0.0,Chine
+5700,2024-10,0,0.0,Chine
+5700,2024-11,0,0.0,Chine
+5700,2024-12,31104,3383.0,Chine
+5700,2025-07,34489,2486.0,Chine
+5700,2025-08,0,0.0,Chine
+5700,2025-09,10229,1707.0,Chine
+5700,2025-10,0,0.0,Chine
+5700,2025-11,0,0.0,Chine
+5700,2025-12,0,0.0,Chine
+5700,2026-03,9077,710.0,Chine
+5700,2026-04,0,0.0,Chine
+5700,2026-05,24408,1360.0,Chine
+5700,2026-06,0,0.0,Chine
+5700,2026-07,14633,1562.0,Chine
+5700,2026-08,0,0.0,Chine
+5700,2026-09,29400,400.0,Chine
+5800,2020-05,2835,46.0,Corée du Sud
+5800,2020-06,0,0.0,Corée du Sud
+5800,2020-07,0,0.0,Corée du Sud
+5800,2020-08,2787,274.0,Corée du Sud
+5800,2020-09,0,0.0,Corée du Sud
+5800,2020-10,0,0.0,Corée du Sud
+5800,2020-11,0,0.0,Corée du Sud
+5800,2020-12,0,0.0,Corée du Sud
+5800,2021-03,2054,73.0,Corée du Sud
+5800,2021-04,0,0.0,Corée du Sud
+5800,2021-05,0,0.0,Corée du Sud
+5800,2021-06,0,0.0,Corée du Sud
+5800,2021-07,0,0.0,Corée du Sud
+5800,2021-08,0,0.0,Corée du Sud
+5800,2021-09,0,0.0,Corée du Sud
+5800,2021-10,0,0.0,Corée du Sud
+5800,2021-11,0,0.0,Corée du Sud
+5800,2021-12,0,0.0,Corée du Sud
+5800,2023-03,5036,53.0,Corée du Sud
+5800,2023-04,0,0.0,Corée du Sud
+5800,2023-05,0,0.0,Corée du Sud
+5800,2023-06,0,0.0,Corée du Sud
+5800,2023-07,0,0.0,Corée du Sud
+5800,2023-08,0,0.0,Corée du Sud
+5800,2023-09,0,0.0,Corée du Sud
+5800,2023-10,0,0.0,Corée du Sud
+5800,2023-11,0,0.0,Corée du Sud
+5800,2023-12,0,0.0,Corée du Sud
+5830,2023-04,12150,448.0,Taïwan
+5830,2023-05,0,0.0,Taïwan
+5830,2023-06,0,0.0,Taïwan
+5830,2023-07,0,0.0,Taïwan
+5830,2023-08,0,0.0,Taïwan
+5830,2023-09,0,0.0,Taïwan
+5830,2023-10,0,0.0,Taïwan
+5830,2023-11,0,0.0,Taïwan
+5830,2023-12,0,0.0,Taïwan
+5830,2024-06,7188,322.0,Taïwan
+5830,2024-07,0,0.0,Taïwan
+5830,2024-08,0,0.0,Taïwan
+5830,2024-09,0,0.0,Taïwan
+5830,2024-10,0,0.0,Taïwan
+5830,2024-11,0,0.0,Taïwan
+5830,2024-12,0,0.0,Taïwan
+5880,2018-06,2354,1.0,Japon
+5880,2018-07,0,0.0,Japon
+5880,2018-08,0,0.0,Japon
+5880,2018-09,0,0.0,Japon
+5880,2018-10,0,0.0,Japon
+5880,2018-11,0,0.0,Japon
+5880,2018-12,0,0.0,Japon
+5880,2019-01,3200,10.0,Japon
+5880,2019-02,8674,16.0,Japon
+5880,2019-03,0,0.0,Japon
+5880,2019-04,3174,10.0,Japon
+5880,2019-05,0,0.0,Japon
+5880,2019-06,0,0.0,Japon
+5880,2019-07,0,0.0,Japon
+5880,2019-08,0,0.0,Japon
+5880,2019-09,0,0.0,Japon
+5880,2019-10,2500,13.0,Japon
+5880,2019-11,0,0.0,Japon
+5880,2019-12,0,0.0,Japon
+5880,2020-02,2500,13.0,Japon
+5880,2020-03,0,0.0,Japon
+5880,2020-04,0,0.0,Japon
+5880,2020-05,7273,33.0,Japon
+5880,2020-06,0,0.0,Japon
+5880,2020-07,0,0.0,Japon
+5880,2020-08,0,0.0,Japon
+5880,2020-09,0,0.0,Japon
+5880,2020-10,0,0.0,Japon
+5880,2020-11,45153,660.0,Japon
+5880,2020-12,0,0.0,Japon
+5880,2021-09,7050,15.0,Japon
+5880,2021-10,0,0.0,Japon
+5880,2021-11,0,0.0,Japon
+5880,2021-12,0,0.0,Japon
+5880,2022-05,4413,279.0,Japon
+5880,2022-06,0,0.0,Japon
+5880,2022-07,0,0.0,Japon
+5880,2022-08,0,0.0,Japon
+5880,2022-09,0,0.0,Japon
+5880,2022-10,0,0.0,Japon
+5880,2022-11,0,0.0,Japon
+5880,2022-12,0,0.0,Japon
+5880,2025-12,3712,2.0,Japon
+5XXX,2013-02,4410,436.0,Asia
+5XXX,2013-03,4035,15.0,Asia
+5XXX,2013-04,0,0.0,Asia
+5XXX,2013-05,447597,2310.0,Asia
+5XXX,2013-06,4800,13.0,Asia
+5XXX,2013-07,0,0.0,Asia
+5XXX,2013-08,0,0.0,Asia
+5XXX,2013-09,56536,1249.0,Asia
+5XXX,2013-10,0,0.0,Asia
+5XXX,2013-11,168000,1400.0,Asia
+5XXX,2013-12,3018,17.0,Asia
+5XXX,2014-01,172800,1413.0,Asia
+5XXX,2014-02,19678,497.0,Asia
+5XXX,2014-03,13872,507.0,Asia
+5XXX,2014-04,0,0.0,Asia
+5XXX,2014-05,231803,1940.0,Asia
+5XXX,2014-06,90815,725.0,Asia
+5XXX,2014-07,72700,1040.0,Asia
+5XXX,2014-08,3695,6.0,Asia
+5XXX,2014-09,81700,680.0,Asia
+5XXX,2014-10,25937,1000.0,Asia
+5XXX,2014-11,78450,1100.0,Asia
+5XXX,2014-12,5000,360.0,Asia
+5XXX,2015-02,11952,120.0,Asia
+5XXX,2015-03,9625,1110.0,Asia
+5XXX,2015-04,122000,1220.0,Asia
+5XXX,2015-05,5000,360.0,Asia
+5XXX,2015-06,33830,340.0,Asia
+5XXX,2015-07,185288,1860.0,Asia
+5XXX,2015-08,7625,200.0,Asia
+5XXX,2015-09,0,0.0,Asia
+5XXX,2015-10,10004,328.0,Asia
+5XXX,2015-11,9574,275.0,Asia
+5XXX,2015-12,2946,63.0,Asia
+5XXX,2016-01,9499,453.0,Asia
+5XXX,2016-02,9656,219.0,Asia
+5XXX,2016-03,13361,845.0,Asia
+5XXX,2016-04,8872,425.0,Asia
+5XXX,2016-05,5280,2.0,Asia
+5XXX,2016-06,95350,1609.0,Asia
+5XXX,2016-07,73002,920.0,Asia
+5XXX,2016-08,7111,405.0,Asia
+5XXX,2016-09,61048,2780.0,Asia
+5XXX,2016-10,26979,340.0,Asia
+5XXX,2016-11,19314,1009.0,Asia
+5XXX,2016-12,0,0.0,Asia
+5XXX,2017-01,17004,900.0,Asia
+5XXX,2017-02,25323,934.0,Asia
+5XXX,2017-03,8026,400.0,Asia
+5XXX,2017-04,17798,1081.0,Asia
+5XXX,2017-05,42585,1900.0,Asia
+5XXX,2017-06,24871,621.0,Asia
+5XXX,2017-07,10728,556.0,Asia
+5XXX,2017-08,28435,1003.0,Asia
+5XXX,2017-09,2376,305.0,Asia
+5XXX,2017-10,44295,1163.0,Asia
+5XXX,2017-11,0,0.0,Asia
+5XXX,2017-12,14100,100.0,Asia
+5XXX,2018-01,13761,131.0,Asia
+5XXX,2018-02,2628,60.0,Asia
+5XXX,2018-03,30532,1010.0,Asia
+5XXX,2018-04,7103,140.0,Asia
+5XXX,2018-05,12822,1021.0,Asia
+5XXX,2018-06,2354,1.0,Asia
+5XXX,2018-07,30464,2254.0,Asia
+5XXX,2018-08,100420,14139.0,Asia
+5XXX,2018-09,230870,59820.0,Asia
+5XXX,2018-10,98691,8488.0,Asia
+5XXX,2018-11,16242,489.0,Asia
+5XXX,2018-12,61430,13727.0,Asia
+5XXX,2019-01,244316,6936.0,Asia
+5XXX,2019-02,43230,269.0,Asia
+5XXX,2019-03,8787,42.0,Asia
+5XXX,2019-04,371840,9725.0,Asia
+5XXX,2019-05,281213,8781.0,Asia
+5XXX,2019-06,5770,91.0,Asia
+5XXX,2019-07,207530,7269.0,Asia
+5XXX,2019-08,107561,4389.0,Asia
+5XXX,2019-09,291936,11642.0,Asia
+5XXX,2019-10,284197,8057.0,Asia
+5XXX,2019-11,288451,15685.0,Asia
+5XXX,2019-12,87004,4102.0,Asia
+5XXX,2020-01,85220,2740.0,Asia
+5XXX,2020-02,34292,784.0,Asia
+5XXX,2020-03,142528,5196.0,Asia
+5XXX,2020-04,2720,4.0,Asia
+5XXX,2020-05,68875,6113.0,Asia
+5XXX,2020-06,33260,300.0,Asia
+5XXX,2020-07,109593,3638.0,Asia
+5XXX,2020-08,31524,874.0,Asia
+5XXX,2020-09,26740,402.0,Asia
+5XXX,2020-10,92272,52728.0,Asia
+5XXX,2020-11,79732,2550.0,Asia
+5XXX,2020-12,98743,23292.0,Asia
+5XXX,2021-01,73944,2069.0,Asia
+5XXX,2021-02,72780,4506.0,Asia
+5XXX,2021-03,36683,1495.0,Asia
+5XXX,2021-04,13470,777.0,Asia
+5XXX,2021-05,12250,501.0,Asia
+5XXX,2021-06,16530,184.0,Asia
+5XXX,2021-07,103323,3340.0,Asia
+5XXX,2021-08,9396,3766.0,Asia
+5XXX,2021-09,17958,145.0,Asia
+5XXX,2021-10,30023,445.0,Asia
+5XXX,2021-11,64873,3641.0,Asia
+5XXX,2021-12,15827,83.0,Asia
+5XXX,2022-01,142620,2324.0,Asia
+5XXX,2022-02,49314,3634.0,Asia
+5XXX,2022-03,9358,110.0,Asia
+5XXX,2022-04,17000,626.0,Asia
+5XXX,2022-05,10399,333.0,Asia
+5XXX,2022-06,68986,1101.0,Asia
+5XXX,2022-07,110552,1436.0,Asia
+5XXX,2022-08,28612,166.0,Asia
+5XXX,2022-09,16954,1821.0,Asia
+5XXX,2022-10,36764,18907.0,Asia
+5XXX,2022-11,16059,357.0,Asia
+5XXX,2022-12,3393,45.0,Asia
+5XXX,2023-01,12886,273.0,Asia
+5XXX,2023-02,23221,2805.0,Asia
+5XXX,2023-03,108522,1345.0,Asia
+5XXX,2023-04,39228,1183.0,Asia
+5XXX,2023-05,114245,6750.0,Asia
+5XXX,2023-06,45500,719.0,Asia
+5XXX,2023-07,43133,692.0,Asia
+5XXX,2023-08,16024,341.0,Asia
+5XXX,2023-09,40273,1520.0,Asia
+5XXX,2023-10,51335,656.0,Asia
+5XXX,2023-11,121800,2888.0,Asia
+5XXX,2023-12,8944,252.0,Asia
+5XXX,2024-01,35842,597.0,Asia
+5XXX,2024-02,39974,1833.0,Asia
+5XXX,2024-03,32362,175.0,Asia
+5XXX,2024-04,40261,888.0,Asia
+5XXX,2024-05,58954,2398.0,Asia
+5XXX,2024-06,24188,948.0,Asia
+5XXX,2024-07,31639,976.0,Asia
+5XXX,2024-08,61552,3314.0,Asia
+5XXX,2024-09,53950,947.0,Asia
+5XXX,2024-10,10148,9.0,Asia
+5XXX,2024-11,29700,274.0,Asia
+5XXX,2024-12,36248,3385.0,Asia
+5XXX,2025-01,20365,45.0,Asia
+5XXX,2025-02,4970,40.0,Asia
+5XXX,2025-03,38462,1195.0,Asia
+5XXX,2025-04,32061,876.0,Asia
+5XXX,2025-05,14508,130.0,Asia
+5XXX,2025-06,11616,42.0,Asia
+5XXX,2025-07,46657,2599.0,Asia
+5XXX,2025-08,43737,1629.0,Asia
+5XXX,2025-09,20489,2085.0,Asia
+5XXX,2025-10,44181,1490.0,Asia
+5XXX,2025-11,0,0.0,Asia
+5XXX,2025-12,27031,67.0,Asia
+5XXX,2026-01,13408,524.0,Asia
+5XXX,2026-02,19042,149.0,Asia
+5XXX,2026-03,16188,782.0,Asia
+5XXX,2026-04,31976,714.0,Asia
+5XXX,2026-05,54913,1594.0,Asia
+5XXX,2026-06,48831,356.0,Asia
+5XXX,2026-07,33053,1734.0,Asia
+5XXX,2026-08,100761,999.0,Asia
+5XXX,2026-09,44700,464.0,Asia
+6021,2013-01,170424,4440.0,Australie
+6021,2013-02,172363,4440.0,Australie
+6021,2013-03,172363,4440.0,Australie
+6021,2013-04,172363,4467.0,Australie
+6021,2013-05,171196,4440.0,Australie
+6021,2013-06,171196,4440.0,Australie
+6021,2013-07,226438,5920.0,Australie
+6021,2013-08,75955,2220.0,Australie
+6021,2013-09,113932,3330.0,Australie
+6021,2013-10,154210,4440.0,Australie
+6021,2013-11,159423,4607.0,Australie
+6021,2013-12,0,0.0,Australie
+6021,2014-01,154210,4440.0,Australie
+6021,2014-02,146603,4440.0,Australie
+6021,2014-03,131745,3700.0,Australie
+6021,2014-04,131745,3700.0,Australie
+6021,2014-05,163905,4440.0,Australie
+6021,2014-06,136587,3700.0,Australie
+6021,2014-07,81952,2220.0,Australie
+6021,2014-08,168086,4440.0,Australie
+6021,2014-09,0,0.0,Australie
+6021,2014-10,112057,2960.0,Australie
+6021,2014-11,0,0.0,Australie
+6021,2014-12,108323,2960.0,Australie
+6021,2015-01,108323,2960.0,Australie
+6021,2015-02,41256,157.0,Australie
+6021,2015-03,100683,2960.0,Australie
+6021,2015-04,253363,7650.0,Australie
+6021,2015-05,94444,2960.0,Australie
+6021,2015-06,124102,3700.0,Australie
+6021,2015-07,99178,2960.0,Australie
+6021,2015-08,130240,2979.0,Australie
+6021,2015-09,124770,3731.0,Australie
+6021,2015-10,91350,2960.0,Australie
+6021,2015-11,91741,2960.0,Australie
+6021,2015-12,91741,2987.0,Australie
+6021,2016-01,114676,3700.0,Australie
+6021,2016-02,163327,5180.0,Australie
+6021,2016-03,93330,2960.0,Australie
+6021,2016-04,153854,4440.0,Australie
+6021,2016-05,365617,10360.0,Australie
+6021,2016-06,123259,3700.0,Australie
+6021,2016-07,121025,3515.0,Australie
+6021,2016-08,127395,3700.0,Australie
+6021,2016-09,170200,3700.0,Australie
+6021,2016-10,0,0.0,Australie
+6021,2016-11,260882,7400.0,Australie
+6021,2016-12,156530,4477.0,Australie
+6021,2017-01,123293,3724.0,Australie
+6021,2017-02,147686,4440.0,Australie
+6021,2017-03,123072,3700.0,Australie
+6021,2017-04,156734,4440.0,Australie
+6021,2017-05,129369,3700.0,Australie
+6021,2017-06,155243,4440.0,Australie
+6021,2017-07,129369,3700.0,Australie
+6021,2017-08,156284,4440.0,Australie
+6021,2017-09,130237,3700.0,Australie
+6021,2017-10,164822,4440.0,Australie
+6021,2017-11,0,0.0,Australie
+6021,2017-12,0,0.0,Australie
+6021,2018-01,133182,3700.0,Australie
+6021,2018-02,147686,4440.0,Australie
+6021,2018-03,133164,3700.0,Australie
+6021,2018-04,292961,8140.0,Australie
+6021,2018-05,156407,4440.0,Australie
+6021,2018-06,130339,4144.0,Australie
+6021,2018-07,156407,4440.0,Australie
+6021,2018-08,133320,3719.0,Australie
+6021,2018-09,0,0.0,Australie
+6021,2018-10,340597,8140.0,Australie
+6021,2018-11,0,0.0,Australie
+6021,2018-12,157144,4440.0,Australie
+6021,2019-01,157144,4440.0,Australie
+6021,2019-02,4270,1000.0,Australie
+6021,2019-03,126910,3700.0,Australie
+6021,2019-04,5901,90.0,Australie
+6021,2019-05,333592,8159.0,Australie
+6021,2019-06,0,0.0,Australie
+6021,2019-07,283868,8146.0,Australie
+6021,2019-08,151487,4440.0,Australie
+6021,2019-09,0,0.0,Australie
+6021,2019-10,126239,3700.0,Australie
+6021,2019-11,222000,4440.0,Australie
+6021,2019-12,272813,8167.0,Australie
+6021,2020-01,124006,3700.0,Australie
+6021,2020-02,129167,3700.0,Australie
+6021,2020-03,122692,3700.0,Australie
+6021,2020-04,0,0.0,Australie
+6021,2020-05,203363,6660.0,Australie
+6021,2020-06,0,0.0,Australie
+6021,2020-07,179469,4995.0,Australie
+6021,2020-08,234210,3743.0,Australie
+6021,2020-09,594012,16340.0,Australie
+6021,2020-10,256073,6697.0,Australie
+6021,2020-11,0,0.0,Australie
+6021,2020-12,280622,7400.0,Australie
+6021,2021-02,195175,3700.0,Australie
+6021,2021-03,179335,4440.0,Australie
+6021,2021-04,149446,3700.0,Australie
+6021,2021-05,149446,3700.0,Australie
+6021,2021-06,178093,4440.0,Australie
+6021,2021-07,148411,3700.0,Australie
+6021,2021-08,0,0.0,Australie
+6021,2021-09,0,0.0,Australie
+6021,2021-10,0,0.0,Australie
+6021,2021-11,145835,3700.0,Australie
+6021,2021-12,141912,3700.0,Australie
+6021,2022-01,141912,3700.0,Australie
+6021,2022-02,141912,3745.0,Australie
+6021,2022-03,140428,3700.0,Australie
+6021,2022-04,0,0.0,Australie
+6021,2022-05,135770,3700.0,Australie
+6021,2022-06,0,0.0,Australie
+6021,2022-07,0,0.0,Australie
+6021,2022-08,416744,11100.0,Australie
+6021,2022-09,454916,11423.0,Australie
+6021,2022-10,128108,3700.0,Australie
+6021,2022-11,0,0.0,Australie
+6021,2022-12,132674,3701.0,Australie
+6021,2023-01,122674,3741.0,Australie
+6021,2023-02,16000,590.0,Australie
+6021,2023-03,0,0.0,Australie
+6021,2023-04,0,0.0,Australie
+6021,2023-05,203192,5932.0,Australie
+6021,2023-06,112587,4966.0,Australie
+6021,2023-07,0,0.0,Australie
+6021,2023-08,204822,5925.0,Australie
+6021,2023-09,0,0.0,Australie
+6021,2023-10,0,0.0,Australie
+6021,2023-11,0,0.0,Australie
+6021,2023-12,0,0.0,Australie
+6021,2024-01,204367,5955.0,Australie
+6021,2024-02,0,0.0,Australie
+6021,2024-03,102215,2984.0,Australie
+6021,2024-04,0,0.0,Australie
+6021,2024-05,144304,4440.0,Australie
+6021,2024-06,69094,2220.0,Australie
+6021,2024-07,69094,2220.0,Australie
+6021,2024-08,70926,2220.0,Australie
+6021,2024-09,70926,2220.0,Australie
+6021,2024-10,0,0.0,Australie
+6021,2024-11,141852,4440.0,Australie
+6021,2024-12,77532,2604.0,Australie
+6021,2025-02,67556,3220.0,Australie
+6021,2025-03,121280,4440.0,Australie
+6021,2025-04,0,0.0,Australie
+6021,2025-05,131219,4810.0,Australie
+6021,2025-06,0,0.0,Australie
+6021,2025-07,0,0.0,Australie
+6021,2025-08,0,0.0,Australie
+6021,2025-09,0,0.0,Australie
+6021,2025-10,0,0.0,Australie
+6021,2025-11,0,0.0,Australie
+6021,2025-12,0,0.0,Australie
+6021,2026-03,6096,20.0,Australie
+6021,2026-04,0,0.0,Australie
+6021,2026-05,0,0.0,Australie
+6021,2026-06,0,0.0,Australie
+6021,2026-07,0,0.0,Australie
+6021,2026-08,35697,185.0,Australie
+6021,2026-09,0,0.0,Australie
+6141,2014-01,12408,300.0,Nouvelle-Zélande
+6141,2014-02,0,0.0,Nouvelle-Zélande
+6141,2014-03,0,0.0,Nouvelle-Zélande
+6141,2014-04,0,0.0,Nouvelle-Zélande
+6141,2014-05,0,0.0,Nouvelle-Zélande
+6141,2014-06,0,0.0,Nouvelle-Zélande
+6141,2014-07,0,0.0,Nouvelle-Zélande
+6141,2014-08,0,0.0,Nouvelle-Zélande
+6141,2014-09,0,0.0,Nouvelle-Zélande
+6141,2014-10,0,0.0,Nouvelle-Zélande
+6141,2014-11,0,0.0,Nouvelle-Zélande
+6141,2014-12,0,0.0,Nouvelle-Zélande
+6141,2016-01,96000,3538.0,Nouvelle-Zélande
+6141,2016-02,0,0.0,Nouvelle-Zélande
+6141,2016-03,0,0.0,Nouvelle-Zélande
+6141,2016-04,0,0.0,Nouvelle-Zélande
+6141,2016-05,0,0.0,Nouvelle-Zélande
+6141,2016-06,0,0.0,Nouvelle-Zélande
+6141,2016-07,0,0.0,Nouvelle-Zélande
+6141,2016-08,0,0.0,Nouvelle-Zélande
+6141,2016-09,0,0.0,Nouvelle-Zélande
+6141,2016-10,0,0.0,Nouvelle-Zélande
+6141,2016-11,0,0.0,Nouvelle-Zélande
+6141,2016-12,0,0.0,Nouvelle-Zélande
+6141,2023-04,14474,50.0,Nouvelle-Zélande
+6141,2023-05,0,0.0,Nouvelle-Zélande
+6141,2023-06,0,0.0,Nouvelle-Zélande
+6141,2023-07,0,0.0,Nouvelle-Zélande
+6141,2023-08,0,0.0,Nouvelle-Zélande
+6141,2023-09,0,0.0,Nouvelle-Zélande
+6141,2023-10,0,0.0,Nouvelle-Zélande
+6141,2023-11,0,0.0,Nouvelle-Zélande
+6141,2023-12,0,0.0,Nouvelle-Zélande
+6XXX,2013-01,170424,4440.0,Australia And Oceania
+6XXX,2013-02,172363,4440.0,Australia And Oceania
+6XXX,2013-03,172363,4440.0,Australia And Oceania
+6XXX,2013-04,172363,4467.0,Australia And Oceania
+6XXX,2013-05,171196,4440.0,Australia And Oceania
+6XXX,2013-06,171196,4440.0,Australia And Oceania
+6XXX,2013-07,226438,5920.0,Australia And Oceania
+6XXX,2013-08,75955,2220.0,Australia And Oceania
+6XXX,2013-09,113932,3330.0,Australia And Oceania
+6XXX,2013-10,154210,4440.0,Australia And Oceania
+6XXX,2013-11,159423,4607.0,Australia And Oceania
+6XXX,2013-12,0,0.0,Australia And Oceania
+6XXX,2014-01,166618,4740.0,Australia And Oceania
+6XXX,2014-02,146603,4440.0,Australia And Oceania
+6XXX,2014-03,131745,3700.0,Australia And Oceania
+6XXX,2014-04,131745,3700.0,Australia And Oceania
+6XXX,2014-05,163905,4440.0,Australia And Oceania
+6XXX,2014-06,136587,3700.0,Australia And Oceania
+6XXX,2014-07,81952,2220.0,Australia And Oceania
+6XXX,2014-08,168086,4440.0,Australia And Oceania
+6XXX,2014-09,0,0.0,Australia And Oceania
+6XXX,2014-10,112057,2960.0,Australia And Oceania
+6XXX,2014-11,0,0.0,Australia And Oceania
+6XXX,2014-12,108323,2960.0,Australia And Oceania
+6XXX,2015-01,108323,2960.0,Australia And Oceania
+6XXX,2015-02,41256,157.0,Australia And Oceania
+6XXX,2015-03,100683,2960.0,Australia And Oceania
+6XXX,2015-04,253363,7650.0,Australia And Oceania
+6XXX,2015-05,94444,2960.0,Australia And Oceania
+6XXX,2015-06,124102,3700.0,Australia And Oceania
+6XXX,2015-07,99178,2960.0,Australia And Oceania
+6XXX,2015-08,130240,2979.0,Australia And Oceania
+6XXX,2015-09,124770,3731.0,Australia And Oceania
+6XXX,2015-10,91350,2960.0,Australia And Oceania
+6XXX,2015-11,91741,2960.0,Australia And Oceania
+6XXX,2015-12,91741,2987.0,Australia And Oceania
+6XXX,2016-01,210676,7238.0,Australia And Oceania
+6XXX,2016-02,163327,5180.0,Australia And Oceania
+6XXX,2016-03,93330,2960.0,Australia And Oceania
+6XXX,2016-04,153854,4440.0,Australia And Oceania
+6XXX,2016-05,365617,10360.0,Australia And Oceania
+6XXX,2016-06,123259,3700.0,Australia And Oceania
+6XXX,2016-07,121025,3515.0,Australia And Oceania
+6XXX,2016-08,127395,3700.0,Australia And Oceania
+6XXX,2016-09,170200,3700.0,Australia And Oceania
+6XXX,2016-10,0,0.0,Australia And Oceania
+6XXX,2016-11,260882,7400.0,Australia And Oceania
+6XXX,2016-12,156530,4477.0,Australia And Oceania
+6XXX,2017-01,123293,3724.0,Australia And Oceania
+6XXX,2017-02,147686,4440.0,Australia And Oceania
+6XXX,2017-03,123072,3700.0,Australia And Oceania
+6XXX,2017-04,156734,4440.0,Australia And Oceania
+6XXX,2017-05,129369,3700.0,Australia And Oceania
+6XXX,2017-06,155243,4440.0,Australia And Oceania
+6XXX,2017-07,129369,3700.0,Australia And Oceania
+6XXX,2017-08,156284,4440.0,Australia And Oceania
+6XXX,2017-09,130237,3700.0,Australia And Oceania
+6XXX,2017-10,164822,4440.0,Australia And Oceania
+6XXX,2017-11,0,0.0,Australia And Oceania
+6XXX,2017-12,0,0.0,Australia And Oceania
+6XXX,2018-01,133182,3700.0,Australia And Oceania
+6XXX,2018-02,147686,4440.0,Australia And Oceania
+6XXX,2018-03,133164,3700.0,Australia And Oceania
+6XXX,2018-04,292961,8140.0,Australia And Oceania
+6XXX,2018-05,156407,4440.0,Australia And Oceania
+6XXX,2018-06,130339,4144.0,Australia And Oceania
+6XXX,2018-07,156407,4440.0,Australia And Oceania
+6XXX,2018-08,133320,3719.0,Australia And Oceania
+6XXX,2018-09,0,0.0,Australia And Oceania
+6XXX,2018-10,340597,8140.0,Australia And Oceania
+6XXX,2018-11,0,0.0,Australia And Oceania
+6XXX,2018-12,157144,4440.0,Australia And Oceania
+6XXX,2019-01,157144,4440.0,Australia And Oceania
+6XXX,2019-02,4270,1000.0,Australia And Oceania
+6XXX,2019-03,126910,3700.0,Australia And Oceania
+6XXX,2019-04,5901,90.0,Australia And Oceania
+6XXX,2019-05,333592,8159.0,Australia And Oceania
+6XXX,2019-06,0,0.0,Australia And Oceania
+6XXX,2019-07,283868,8146.0,Australia And Oceania
+6XXX,2019-08,151487,4440.0,Australia And Oceania
+6XXX,2019-09,0,0.0,Australia And Oceania
+6XXX,2019-10,126239,3700.0,Australia And Oceania
+6XXX,2019-11,222000,4440.0,Australia And Oceania
+6XXX,2019-12,272813,8167.0,Australia And Oceania
+6XXX,2020-01,124006,3700.0,Australia And Oceania
+6XXX,2020-02,129167,3700.0,Australia And Oceania
+6XXX,2020-03,122692,3700.0,Australia And Oceania
+6XXX,2020-04,0,0.0,Australia And Oceania
+6XXX,2020-05,203363,6660.0,Australia And Oceania
+6XXX,2020-06,0,0.0,Australia And Oceania
+6XXX,2020-07,179469,4995.0,Australia And Oceania
+6XXX,2020-08,234210,3743.0,Australia And Oceania
+6XXX,2020-09,594012,16340.0,Australia And Oceania
+6XXX,2020-10,256073,6697.0,Australia And Oceania
+6XXX,2020-11,0,0.0,Australia And Oceania
+6XXX,2020-12,280622,7400.0,Australia And Oceania
+6XXX,2021-02,195175,3700.0,Australia And Oceania
+6XXX,2021-03,179335,4440.0,Australia And Oceania
+6XXX,2021-04,149446,3700.0,Australia And Oceania
+6XXX,2021-05,149446,3700.0,Australia And Oceania
+6XXX,2021-06,178093,4440.0,Australia And Oceania
+6XXX,2021-07,148411,3700.0,Australia And Oceania
+6XXX,2021-08,0,0.0,Australia And Oceania
+6XXX,2021-09,0,0.0,Australia And Oceania
+6XXX,2021-10,0,0.0,Australia And Oceania
+6XXX,2021-11,145835,3700.0,Australia And Oceania
+6XXX,2021-12,141912,3700.0,Australia And Oceania
+6XXX,2022-01,141912,3700.0,Australia And Oceania
+6XXX,2022-02,141912,3745.0,Australia And Oceania
+6XXX,2022-03,140428,3700.0,Australia And Oceania
+6XXX,2022-04,0,0.0,Australia And Oceania
+6XXX,2022-05,135770,3700.0,Australia And Oceania
+6XXX,2022-06,0,0.0,Australia And Oceania
+6XXX,2022-07,0,0.0,Australia And Oceania
+6XXX,2022-08,416744,11100.0,Australia And Oceania
+6XXX,2022-09,454916,11423.0,Australia And Oceania
+6XXX,2022-10,128108,3700.0,Australia And Oceania
+6XXX,2022-11,0,0.0,Australia And Oceania
+6XXX,2022-12,132674,3701.0,Australia And Oceania
+6XXX,2023-01,122674,3741.0,Australia And Oceania
+6XXX,2023-02,16000,590.0,Australia And Oceania
+6XXX,2023-03,0,0.0,Australia And Oceania
+6XXX,2023-04,14474,50.0,Australia And Oceania
+6XXX,2023-05,203192,5932.0,Australia And Oceania
+6XXX,2023-06,112587,4966.0,Australia And Oceania
+6XXX,2023-07,0,0.0,Australia And Oceania
+6XXX,2023-08,204822,5925.0,Australia And Oceania
+6XXX,2023-09,0,0.0,Australia And Oceania
+6XXX,2023-10,0,0.0,Australia And Oceania
+6XXX,2023-11,0,0.0,Australia And Oceania
+6XXX,2023-12,0,0.0,Australia And Oceania
+6XXX,2024-01,204367,5955.0,Australia And Oceania
+6XXX,2024-02,0,0.0,Australia And Oceania
+6XXX,2024-03,102215,2984.0,Australia And Oceania
+6XXX,2024-04,0,0.0,Australia And Oceania
+6XXX,2024-05,144304,4440.0,Australia And Oceania
+6XXX,2024-06,69094,2220.0,Australia And Oceania
+6XXX,2024-07,69094,2220.0,Australia And Oceania
+6XXX,2024-08,70926,2220.0,Australia And Oceania
+6XXX,2024-09,70926,2220.0,Australia And Oceania
+6XXX,2024-10,0,0.0,Australia And Oceania
+6XXX,2024-11,141852,4440.0,Australia And Oceania
+6XXX,2024-12,77532,2604.0,Australia And Oceania
+6XXX,2025-02,67556,3220.0,Australia And Oceania
+6XXX,2025-03,121280,4440.0,Australia And Oceania
+6XXX,2025-04,0,0.0,Australia And Oceania
+6XXX,2025-05,131219,4810.0,Australia And Oceania
+6XXX,2025-06,0,0.0,Australia And Oceania
+6XXX,2025-07,0,0.0,Australia And Oceania
+6XXX,2025-08,0,0.0,Australia And Oceania
+6XXX,2025-09,0,0.0,Australia And Oceania
+6XXX,2025-10,0,0.0,Australia And Oceania
+6XXX,2025-11,0,0.0,Australia And Oceania
+6XXX,2025-12,0,0.0,Australia And Oceania
+6XXX,2026-03,6096,20.0,Australia And Oceania
+6XXX,2026-04,0,0.0,Australia And Oceania
+6XXX,2026-05,0,0.0,Australia And Oceania
+6XXX,2026-06,0,0.0,Australia And Oceania
+6XXX,2026-07,0,0.0,Australia And Oceania
+6XXX,2026-08,35697,185.0,Australia And Oceania
+6XXX,2026-09,0,0.0,Australia And Oceania
+7140,2013-03,6163,25.0,Maroc
+7140,2013-04,0,0.0,Maroc
+7140,2013-05,0,0.0,Maroc
+7140,2013-06,0,0.0,Maroc
+7140,2013-07,0,0.0,Maroc
+7140,2013-08,0,0.0,Maroc
+7140,2013-09,0,0.0,Maroc
+7140,2013-10,0,0.0,Maroc
+7140,2013-11,0,0.0,Maroc
+7140,2013-12,0,0.0,Maroc
+7140,2015-05,2583,25.0,Maroc
+7140,2015-06,0,0.0,Maroc
+7140,2015-07,0,0.0,Maroc
+7140,2015-08,2911,25.0,Maroc
+7140,2015-09,0,0.0,Maroc
+7140,2015-10,0,0.0,Maroc
+7140,2015-11,0,0.0,Maroc
+7140,2015-12,2675,25.0,Maroc
+7140,2016-05,5628,25.0,Maroc
+7140,2016-06,0,0.0,Maroc
+7140,2016-07,0,0.0,Maroc
+7140,2016-08,0,0.0,Maroc
+7140,2016-09,0,0.0,Maroc
+7140,2016-10,0,0.0,Maroc
+7140,2016-11,0,0.0,Maroc
+7140,2016-12,0,0.0,Maroc
+7140,2017-03,4780,50.0,Maroc
+7140,2017-04,0,0.0,Maroc
+7140,2017-05,0,0.0,Maroc
+7140,2017-06,0,0.0,Maroc
+7140,2017-07,0,0.0,Maroc
+7140,2017-08,0,0.0,Maroc
+7140,2017-09,0,0.0,Maroc
+7140,2017-10,0,0.0,Maroc
+7140,2017-11,0,0.0,Maroc
+7140,2017-12,0,0.0,Maroc
+7140,2018-01,2805,25.0,Maroc
+7140,2018-02,5152,25.0,Maroc
+7140,2018-03,0,0.0,Maroc
+7140,2018-04,12566,50.0,Maroc
+7140,2018-05,0,0.0,Maroc
+7140,2018-06,11913,50.0,Maroc
+7140,2018-07,11931,50.0,Maroc
+7140,2018-08,0,0.0,Maroc
+7140,2018-09,0,0.0,Maroc
+7140,2018-10,0,0.0,Maroc
+7140,2018-11,0,0.0,Maroc
+7140,2018-12,0,0.0,Maroc
+7140,2019-04,14158,75.0,Maroc
+7140,2019-05,0,0.0,Maroc
+7140,2019-06,0,0.0,Maroc
+7140,2019-07,0,0.0,Maroc
+7140,2019-08,0,0.0,Maroc
+7140,2019-09,0,0.0,Maroc
+7140,2019-10,0,0.0,Maroc
+7140,2019-11,0,0.0,Maroc
+7140,2019-12,0,0.0,Maroc
+7140,2020-05,10400,383.0,Maroc
+7140,2020-06,0,0.0,Maroc
+7140,2020-07,3170,10.0,Maroc
+7140,2020-08,0,0.0,Maroc
+7140,2020-09,0,0.0,Maroc
+7140,2020-10,0,0.0,Maroc
+7140,2020-11,3414,10.0,Maroc
+7140,2020-12,0,0.0,Maroc
+7140,2022-12,2234,3.0,Maroc
+7140,2026-03,5425,100.0,Maroc
+7140,2026-04,19085,703.0,Maroc
+7140,2026-05,0,0.0,Maroc
+7140,2026-06,32433,870.0,Maroc
+7140,2026-07,16812,55.0,Maroc
+7140,2026-08,0,0.0,Maroc
+7140,2026-09,18933,698.0,Maroc
+7210,2019-03,7431,72.0,Algeria
+7210,2019-04,0,0.0,Algeria
+7210,2019-05,0,0.0,Algeria
+7210,2019-06,0,0.0,Algeria
+7210,2019-07,0,0.0,Algeria
+7210,2019-08,0,0.0,Algeria
+7210,2019-09,0,0.0,Algeria
+7210,2019-10,0,0.0,Algeria
+7210,2019-11,0,0.0,Algeria
+7210,2019-12,0,0.0,Algeria
+7290,2013-02,8750,8.0,Égypte
+7290,2013-03,48000,1769.0,Égypte
+7290,2013-04,3600,4.0,Égypte
+7290,2013-05,7063,3.0,Égypte
+7290,2013-06,12713,5.0,Égypte
+7290,2013-07,0,0.0,Égypte
+7290,2013-08,0,0.0,Égypte
+7290,2013-09,0,0.0,Égypte
+7290,2013-10,21250,620.0,Égypte
+7290,2013-11,0,0.0,Égypte
+7290,2013-12,0,0.0,Égypte
+7290,2014-02,40875,1346.0,Égypte
+7290,2014-03,2775,4.0,Égypte
+7290,2014-04,0,0.0,Égypte
+7290,2014-05,0,0.0,Égypte
+7290,2014-06,4625,33.0,Égypte
+7290,2014-07,0,0.0,Égypte
+7290,2014-08,39000,1437.0,Égypte
+7290,2014-09,60500,2229.0,Égypte
+7290,2014-10,0,0.0,Égypte
+7290,2014-11,7648,60.0,Égypte
+7290,2014-12,0,0.0,Égypte
+7290,2015-03,10800,100.0,Égypte
+7290,2015-04,0,0.0,Égypte
+7290,2015-05,0,0.0,Égypte
+7290,2015-06,0,0.0,Égypte
+7290,2015-07,39000,1437.0,Égypte
+7290,2015-08,0,0.0,Égypte
+7290,2015-09,0,0.0,Égypte
+7290,2015-10,0,0.0,Égypte
+7290,2015-11,0,0.0,Égypte
+7290,2015-12,7250,5.0,Égypte
+7290,2016-01,10650,392.0,Égypte
+7290,2016-02,14200,523.0,Égypte
+7290,2016-03,0,0.0,Égypte
+7290,2016-04,0,0.0,Égypte
+7290,2016-05,0,0.0,Égypte
+7290,2016-06,0,0.0,Égypte
+7290,2016-07,0,0.0,Égypte
+7290,2016-08,15000,553.0,Égypte
+7290,2016-09,14740,84.0,Égypte
+7290,2016-10,0,0.0,Égypte
+7290,2016-11,14900,14.0,Égypte
+7290,2016-12,30000,1106.0,Égypte
+7290,2017-01,23100,446.0,Égypte
+7290,2017-02,0,0.0,Égypte
+7290,2017-03,0,0.0,Égypte
+7290,2017-04,0,0.0,Égypte
+7290,2017-05,7400,3.0,Égypte
+7290,2017-06,0,0.0,Égypte
+7290,2017-07,33700,1107.0,Égypte
+7290,2017-08,14000,516.0,Égypte
+7290,2017-09,0,0.0,Égypte
+7290,2017-10,0,0.0,Égypte
+7290,2017-11,10500,22.0,Égypte
+7290,2017-12,0,0.0,Égypte
+7290,2018-01,10575,390.0,Égypte
+7290,2018-02,18879,5.0,Égypte
+7290,2018-03,6300,2.0,Égypte
+7290,2018-04,0,0.0,Égypte
+7290,2018-05,0,0.0,Égypte
+7290,2018-06,0,0.0,Égypte
+7290,2018-07,28000,1032.0,Égypte
+7290,2018-08,6300,2.0,Égypte
+7290,2018-09,0,0.0,Égypte
+7290,2018-10,9450,3.0,Égypte
+7290,2018-11,14175,8.0,Égypte
+7290,2018-12,13050,481.0,Égypte
+7290,2019-01,7875,3.0,Égypte
+7290,2019-02,0,0.0,Égypte
+7290,2019-03,3150,1.0,Égypte
+7290,2019-04,0,0.0,Égypte
+7290,2019-05,6300,2.0,Égypte
+7290,2019-06,0,0.0,Égypte
+7290,2019-07,9450,4.0,Égypte
+7290,2019-08,12600,5.0,Égypte
+7290,2019-09,19514,97.0,Égypte
+7290,2019-10,12850,5.0,Égypte
+7290,2019-11,24431,20.0,Égypte
+7290,2019-12,0,0.0,Égypte
+7290,2020-02,20024,112.0,Égypte
+7290,2020-03,13625,403.0,Égypte
+7290,2020-04,9538,4.0,Égypte
+7290,2020-05,13625,3.0,Égypte
+7290,2020-06,0,0.0,Égypte
+7290,2020-07,2050,34.0,Égypte
+7290,2020-08,13625,502.0,Égypte
+7290,2020-09,2725,1.0,Égypte
+7290,2020-10,13625,5.0,Égypte
+7290,2020-11,6813,3.0,Égypte
+7290,2020-12,7875,3.0,Égypte
+7290,2021-01,5250,2.0,Égypte
+7290,2021-02,21788,27.0,Égypte
+7290,2021-03,5250,2.0,Égypte
+7290,2021-04,15750,580.0,Égypte
+7290,2021-05,48150,1200.0,Égypte
+7290,2021-06,10500,387.0,Égypte
+7290,2021-07,9900,7.0,Égypte
+7290,2021-08,10500,387.0,Égypte
+7290,2021-09,10500,387.0,Égypte
+7290,2021-10,0,0.0,Égypte
+7290,2021-11,0,0.0,Égypte
+7290,2021-12,18250,481.0,Égypte
+7290,2022-02,11973,6.0,Égypte
+7290,2022-03,7761,3.0,Égypte
+7290,2022-04,7655,3.0,Égypte
+7290,2022-05,0,0.0,Égypte
+7290,2022-06,15390,6.0,Égypte
+7290,2022-07,5130,1.0,Égypte
+7290,2022-08,0,0.0,Égypte
+7290,2022-09,12855,5.0,Égypte
+7290,2022-10,9140,5.0,Égypte
+7290,2022-11,0,0.0,Égypte
+7290,2022-12,10560,389.0,Égypte
+7290,2023-02,7805,3.0,Égypte
+7290,2023-03,3908,2.0,Égypte
+7290,2023-04,13145,7.0,Égypte
+7290,2023-05,5195,2.0,Égypte
+7290,2023-06,7850,3.0,Égypte
+7290,2023-07,15820,392.0,Égypte
+7290,2023-08,5250,2.0,Égypte
+7290,2023-09,0,0.0,Égypte
+7290,2023-10,5250,2.0,Égypte
+7290,2023-11,9162,4.0,Égypte
+7290,2023-12,2575,1.0,Égypte
+7290,2024-01,9243,3.0,Égypte
+7290,2024-02,23645,393.0,Égypte
+7290,2024-03,5240,2.0,Égypte
+7290,2024-04,5230,2.0,Égypte
+7290,2024-05,5240,2.0,Égypte
+7290,2024-06,0,0.0,Égypte
+7290,2024-07,10700,4.0,Égypte
+7290,2024-08,0,0.0,Égypte
+7290,2024-09,2575,1.0,Égypte
+7290,2024-10,0,0.0,Égypte
+7290,2024-11,5350,2.0,Égypte
+7290,2024-12,16225,6.0,Égypte
+7290,2025-01,5800,2.0,Égypte
+7290,2025-02,8640,3.0,Égypte
+7290,2025-03,0,0.0,Égypte
+7290,2025-04,2850,1.0,Égypte
+7290,2025-05,13150,7.0,Égypte
+7290,2025-06,2950,2.0,Égypte
+7290,2025-07,0,0.0,Égypte
+7290,2025-08,5900,1.0,Égypte
+7290,2025-09,11680,4.0,Égypte
+7290,2025-10,0,0.0,Égypte
+7290,2025-11,0,0.0,Égypte
+7290,2025-12,2950,2.0,Égypte
+7290,2026-02,18900,696.0,Égypte
+7290,2026-03,6300,2.0,Égypte
+7290,2026-04,0,0.0,Égypte
+7290,2026-05,6300,2.0,Égypte
+7290,2026-06,0,0.0,Égypte
+7290,2026-07,0,0.0,Égypte
+7290,2026-08,0,0.0,Égypte
+7290,2026-09,6200,3.0,Égypte
+7749,2018-08,4968,4968.0,Éthiopie
+7749,2018-09,0,0.0,Éthiopie
+7749,2018-10,0,0.0,Éthiopie
+7749,2018-11,0,0.0,Éthiopie
+7749,2018-12,0,0.0,Éthiopie
+7790,2015-12,373885,1326.0,Kenya
+7880,2022-01,31300,1153.0,Madagascar
+7880,2022-02,0,0.0,Madagascar
+7880,2022-03,0,0.0,Madagascar
+7880,2022-04,0,0.0,Madagascar
+7880,2022-05,0,0.0,Madagascar
+7880,2022-06,0,0.0,Madagascar
+7880,2022-07,0,0.0,Madagascar
+7880,2022-08,0,0.0,Madagascar
+7880,2022-09,0,0.0,Madagascar
+7880,2022-10,0,0.0,Madagascar
+7880,2022-11,0,0.0,Madagascar
+7880,2022-12,0,0.0,Madagascar
+7880,2025-04,14400,531.0,Madagascar
+7880,2025-05,0,0.0,Madagascar
+7880,2025-06,0,0.0,Madagascar
+7880,2025-07,0,0.0,Madagascar
+7880,2025-08,0,0.0,Madagascar
+7880,2025-09,0,0.0,Madagascar
+7880,2025-10,42000,1332.0,Madagascar
+7880,2025-11,0,0.0,Madagascar
+7880,2025-12,0,0.0,Madagascar
+7890,2022-06,3106,12.0,Comores
+7890,2022-07,0,0.0,Comores
+7890,2022-08,0,0.0,Comores
+7890,2022-09,0,0.0,Comores
+7890,2022-10,0,0.0,Comores
+7890,2022-11,0,0.0,Comores
+7890,2022-12,0,0.0,Comores
+7910,2020-07,31360,1349.0,Afrique du Sud
+7910,2020-08,0,0.0,Afrique du Sud
+7910,2020-09,0,0.0,Afrique du Sud
+7910,2020-10,0,0.0,Afrique du Sud
+7910,2020-11,0,0.0,Afrique du Sud
+7910,2020-12,0,0.0,Afrique du Sud
+7XXX,2013-02,8750,8.0,Africa
+7XXX,2013-03,54163,1794.0,Africa
+7XXX,2013-04,3600,4.0,Africa
+7XXX,2013-05,7063,3.0,Africa
+7XXX,2013-06,12713,5.0,Africa
+7XXX,2013-07,0,0.0,Africa
+7XXX,2013-08,0,0.0,Africa
+7XXX,2013-09,0,0.0,Africa
+7XXX,2013-10,21250,620.0,Africa
+7XXX,2013-11,0,0.0,Africa
+7XXX,2013-12,0,0.0,Africa
+7XXX,2014-02,40875,1346.0,Africa
+7XXX,2014-03,2775,4.0,Africa
+7XXX,2014-04,0,0.0,Africa
+7XXX,2014-05,0,0.0,Africa
+7XXX,2014-06,4625,33.0,Africa
+7XXX,2014-07,0,0.0,Africa
+7XXX,2014-08,39000,1437.0,Africa
+7XXX,2014-09,60500,2229.0,Africa
+7XXX,2014-10,0,0.0,Africa
+7XXX,2014-11,7648,60.0,Africa
+7XXX,2014-12,0,0.0,Africa
+7XXX,2015-03,10800,100.0,Africa
+7XXX,2015-04,0,0.0,Africa
+7XXX,2015-05,2583,25.0,Africa
+7XXX,2015-06,0,0.0,Africa
+7XXX,2015-07,39000,1437.0,Africa
+7XXX,2015-08,2911,25.0,Africa
+7XXX,2015-09,0,0.0,Africa
+7XXX,2015-10,0,0.0,Africa
+7XXX,2015-11,0,0.0,Africa
+7XXX,2015-12,383810,1356.0,Africa
+7XXX,2016-01,10650,392.0,Africa
+7XXX,2016-02,14200,523.0,Africa
+7XXX,2016-03,0,0.0,Africa
+7XXX,2016-04,0,0.0,Africa
+7XXX,2016-05,5628,25.0,Africa
+7XXX,2016-06,0,0.0,Africa
+7XXX,2016-07,0,0.0,Africa
+7XXX,2016-08,15000,553.0,Africa
+7XXX,2016-09,14740,84.0,Africa
+7XXX,2016-10,0,0.0,Africa
+7XXX,2016-11,14900,14.0,Africa
+7XXX,2016-12,30000,1106.0,Africa
+7XXX,2017-01,23100,446.0,Africa
+7XXX,2017-02,0,0.0,Africa
+7XXX,2017-03,4780,50.0,Africa
+7XXX,2017-04,0,0.0,Africa
+7XXX,2017-05,7400,3.0,Africa
+7XXX,2017-06,0,0.0,Africa
+7XXX,2017-07,33700,1107.0,Africa
+7XXX,2017-08,14000,516.0,Africa
+7XXX,2017-09,0,0.0,Africa
+7XXX,2017-10,0,0.0,Africa
+7XXX,2017-11,10500,22.0,Africa
+7XXX,2017-12,0,0.0,Africa
+7XXX,2018-01,13380,415.0,Africa
+7XXX,2018-02,24031,30.0,Africa
+7XXX,2018-03,6300,2.0,Africa
+7XXX,2018-04,12566,50.0,Africa
+7XXX,2018-05,0,0.0,Africa
+7XXX,2018-06,11913,50.0,Africa
+7XXX,2018-07,39931,1082.0,Africa
+7XXX,2018-08,11268,4970.0,Africa
+7XXX,2018-09,0,0.0,Africa
+7XXX,2018-10,9450,3.0,Africa
+7XXX,2018-11,14175,8.0,Africa
+7XXX,2018-12,13050,481.0,Africa
+7XXX,2019-01,7875,3.0,Africa
+7XXX,2019-02,0,0.0,Africa
+7XXX,2019-03,10581,73.0,Africa
+7XXX,2019-04,14158,75.0,Africa
+7XXX,2019-05,6300,2.0,Africa
+7XXX,2019-06,0,0.0,Africa
+7XXX,2019-07,9450,4.0,Africa
+7XXX,2019-08,12600,5.0,Africa
+7XXX,2019-09,19514,97.0,Africa
+7XXX,2019-10,12850,5.0,Africa
+7XXX,2019-11,24431,20.0,Africa
+7XXX,2019-12,0,0.0,Africa
+7XXX,2020-02,20024,112.0,Africa
+7XXX,2020-03,13625,403.0,Africa
+7XXX,2020-04,9538,4.0,Africa
+7XXX,2020-05,24025,386.0,Africa
+7XXX,2020-06,0,0.0,Africa
+7XXX,2020-07,36580,1393.0,Africa
+7XXX,2020-08,13625,502.0,Africa
+7XXX,2020-09,2725,1.0,Africa
+7XXX,2020-10,13625,5.0,Africa
+7XXX,2020-11,10227,13.0,Africa
+7XXX,2020-12,7875,3.0,Africa
+7XXX,2021-01,5250,2.0,Africa
+7XXX,2021-02,21788,27.0,Africa
+7XXX,2021-03,5250,2.0,Africa
+7XXX,2021-04,15750,580.0,Africa
+7XXX,2021-05,48150,1200.0,Africa
+7XXX,2021-06,10500,387.0,Africa
+7XXX,2021-07,9900,7.0,Africa
+7XXX,2021-08,10500,387.0,Africa
+7XXX,2021-09,10500,387.0,Africa
+7XXX,2021-10,0,0.0,Africa
+7XXX,2021-11,0,0.0,Africa
+7XXX,2021-12,18250,481.0,Africa
+7XXX,2022-01,31300,1153.0,Africa
+7XXX,2022-02,11973,6.0,Africa
+7XXX,2022-03,7761,3.0,Africa
+7XXX,2022-04,7655,3.0,Africa
+7XXX,2022-05,0,0.0,Africa
+7XXX,2022-06,18496,18.0,Africa
+7XXX,2022-07,5130,1.0,Africa
+7XXX,2022-08,0,0.0,Africa
+7XXX,2022-09,12855,5.0,Africa
+7XXX,2022-10,9140,5.0,Africa
+7XXX,2022-11,0,0.0,Africa
+7XXX,2022-12,12794,392.0,Africa
+7XXX,2023-02,7805,3.0,Africa
+7XXX,2023-03,3908,2.0,Africa
+7XXX,2023-04,13145,7.0,Africa
+7XXX,2023-05,5195,2.0,Africa
+7XXX,2023-06,7850,3.0,Africa
+7XXX,2023-07,15820,392.0,Africa
+7XXX,2023-08,5250,2.0,Africa
+7XXX,2023-09,0,0.0,Africa
+7XXX,2023-10,5250,2.0,Africa
+7XXX,2023-11,9162,4.0,Africa
+7XXX,2023-12,2575,1.0,Africa
+7XXX,2024-01,9243,3.0,Africa
+7XXX,2024-02,23645,393.0,Africa
+7XXX,2024-03,5240,2.0,Africa
+7XXX,2024-04,5230,2.0,Africa
+7XXX,2024-05,5240,2.0,Africa
+7XXX,2024-06,0,0.0,Africa
+7XXX,2024-07,10700,4.0,Africa
+7XXX,2024-08,0,0.0,Africa
+7XXX,2024-09,2575,1.0,Africa
+7XXX,2024-10,0,0.0,Africa
+7XXX,2024-11,5350,2.0,Africa
+7XXX,2024-12,16225,6.0,Africa
+7XXX,2025-01,5800,2.0,Africa
+7XXX,2025-02,8640,3.0,Africa
+7XXX,2025-03,0,0.0,Africa
+7XXX,2025-04,17250,532.0,Africa
+7XXX,2025-05,13150,7.0,Africa
+7XXX,2025-06,2950,2.0,Africa
+7XXX,2025-07,0,0.0,Africa
+7XXX,2025-08,5900,1.0,Africa
+7XXX,2025-09,11680,4.0,Africa
+7XXX,2025-10,42000,1332.0,Africa
+7XXX,2025-11,0,0.0,Africa
+7XXX,2025-12,2950,2.0,Africa
+7XXX,2026-02,18900,696.0,Africa
+7XXX,2026-03,11725,102.0,Africa
+7XXX,2026-04,19085,703.0,Africa
+7XXX,2026-05,6300,2.0,Africa
+7XXX,2026-06,32433,870.0,Africa
+7XXX,2026-07,16812,55.0,Africa
+7XXX,2026-08,0,0.0,Africa
+7XXX,2026-09,25133,701.0,Africa
