@@ -218,5 +218,5 @@ for _c in COMPARISONS:
     _c["series"] += _EXTRA.get(_c["id"], [])
 COMPARISONS += [
     {"id": "patchouli", "name": "Patchouli", "series": ["us-patchouli", "export-huiles-indonesie"]},
-    {"id": "ylang", "name": "Ylang-ylang", "series": ["girofle-ylang", "us-ylang", "export-huiles-comores"]},
+    {"id": "ylang", "name": "Ylang-ylang", "series": ["us-ylang", "export-huiles-comores"]},
 ]
