@@ -39,7 +39,7 @@
 
     <section id="originsBox" hidden>
       <h2>Principaux pays d'origine</h2>
-      <p class="muted">Part de la valeur importée par l'UE sur les 24 derniers mois. Cochez un pays dans la légende du graphique pour afficher sa courbe.</p>
+      <p class="muted">Part de la valeur importée <span id="originsZone">par l'UE</span> sur les 24 derniers mois. Cochez un pays dans la légende du graphique pour afficher sa courbe.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Pays</th><th class="num">Part</th><th class="num">Dernier prix</th><th class="num">Mois</th></tr></thead>
         <tbody id="origins"></tbody>
@@ -57,7 +57,7 @@
     <p class="muted" id="source"></p>
   </main>
 
-  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
@@ -65,7 +65,14 @@
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
     const RANGES_DAILY = [["3 mois", 90], ["1 an", 365], ["3 ans", 1095], ["Tout", 0]];
     let d, daily, periods, cur = getCurrency(), rangeIdx = 1;
-    let priceChart, qtyChart, hasQty = true;
+    let priceChart, qtyChart, hasQty = true, annual = false;
+    const ZONE = id.startsWith("us-") ? "us" : id.startsWith("export-") ? "export" : "eu";
+    const TXT = {
+      eu: { total: "Toutes origines (hors UE)", vol: "Volume importé", volSub: "UE, hors UE", qty: "Volumes importés par l'UE depuis le reste du monde" },
+      us: { total: "Toutes origines", vol: "Volume importé", volSub: "États-Unis", qty: "Volumes importés par les États-Unis" },
+      export: { total: "Toutes destinations", vol: "Volume exporté", volSub: "vers le monde entier", qty: "Volumes exportés par le pays producteur" },
+    }[ZONE];
+    const RANGES_ANNUAL = [["5 ans", 5], ["10 ans", 10], ["Tout", 0]];
     const SERIES_VARS = ["--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
 
     function lastOf(arr) { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null) return [arr[i], i]; return [null, -1]; }
@@ -74,21 +81,21 @@
     function renderTiles() {
       const main = daily ? d : d.total;
       const [p, i] = lastOf(priceArr(main));
-      const back = daily ? 1 : 12;
+      const back = daily || annual ? 1 : 12;
       const prev = priceArr(main)[i - back];
       const ch = p !== null && prev ? p / prev - 1 : null;
       const tiles = [
         ["Dernier prix", fmtPrice(p, cur), fmtPeriod(periods[i] || "")],
-        [daily ? (hasQty ? "Par rapport à l'enchère précédente" : "Par rapport au relevé précédent") : "Sur 12 mois", `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - 12] || "")}`],
+        [daily ? (hasQty ? "Par rapport à l'enchère précédente" : "Par rapport au relevé précédent") : (annual ? "Sur 1 an" : "Sur 12 mois"), `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - back] || "")}`],
       ];
-      if (hasQty) tiles.push([daily ? "Quantité vendue ce jour" : "Volume importé ce mois", fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : "UE, hors UE"]);
+      if (hasQty) tiles.push([daily ? "Quantité vendue ce jour" : `${TXT.vol} ${annual ? "cette année" : "ce mois"}`, fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : TXT.volSub]);
       if (daily && num(d.inr_kg[i]) !== null) tiles.push(["En roupies", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(d.inr_kg[i]) + " ₹/kg", "prix d'origine"]);
       document.getElementById("tiles").innerHTML = tiles.map(([l, v, s]) =>
         `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
     }
 
     function windowStart() {
-      const n = (daily ? RANGES_DAILY : RANGES)[rangeIdx][1];
+      const n = (daily ? RANGES_DAILY : annual ? RANGES_ANNUAL : RANGES)[rangeIdx][1];
       if (!n) return 0;
       if (!daily) return Math.max(0, periods.length - n);
       const cutoff = new Date(periods[periods.length - 1]); cutoff.setDate(cutoff.getDate() - n);
@@ -103,7 +110,7 @@
       const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
       const unit = cur === "eur" ? "€/kg" : "$/kg";
       const series = [{
-        name: daily ? (hasQty ? "Moyenne des enchères" : "Prix du jour") : "Toutes origines (hors UE)",
+        name: daily ? (hasQty ? "Moyenne des enchères" : "Prix du jour") : TXT.total,
         type: "line", data: priceArr(daily ? d : d.total).slice(start), showSymbol: false, connectNulls: false,
         lineStyle: { width: 2, color: cssVar("--series-1") }, itemStyle: { color: cssVar("--series-1") },
       }];
@@ -142,7 +149,7 @@
         series: [{ name: daily ? "Quantité vendue" : "Volume importé", type: "bar", data: (daily ? d : d.total).qty_kg.slice(start),
           itemStyle: { color: cssVar("--series-1"), borderRadius: [2, 2, 0, 0] }, barMaxWidth: 12 }],
       }, true);
-      document.getElementById("qtyTitle").textContent = daily ? "Quantités vendues aux enchères" : "Volumes importés par l'UE depuis le reste du monde";
+      document.getElementById("qtyTitle").textContent = daily ? "Quantités vendues aux enchères" : TXT.qty;
     }
 
     function renderTables() {
@@ -164,12 +171,14 @@
     loadJSON(`data/${id}.json`).then(data => {
       d = data; daily = !!d.days; periods = daily ? d.days : d.months;
       hasQty = Array.isArray((daily ? d : d.total).qty_kg);
+      annual = d.frequency === "annuelle";
+      if (ZONE === "us") document.getElementById("originsZone").textContent = "par les États-Unis";
       if (!hasQty) document.getElementById("qty").closest(".card").hidden = true;
       document.title = `${d.name} : prix`; // document.title n'interprète pas le HTML
       document.getElementById("title").textContent = d.name;
       document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
       if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
-      document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : "Prix = valeur importée ÷ poids importé. Conversion en dollars au taux moyen BCE du mois."}`;
+      document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : (ZONE === "export" ? "Prix = valeur exportée ÷ poids exporté. Conversion en euros au taux moyen BCE de la période." : `Prix = valeur importée ÷ poids importé. Conversion en ${ZONE === "us" ? "euros" : "dollars"} au taux moyen BCE du mois.`)}`;
       if (typeof echarts !== "undefined") {
         priceChart = echarts.init(document.getElementById("price"));
         qtyChart = echarts.init(document.getElementById("qty"));
@@ -179,7 +188,7 @@
       }
       currencyToggle(document.getElementById("cur"), c => { cur = c; renderAll(); });
       const rangeEl = document.getElementById("range");
-      const ranges = daily ? RANGES_DAILY : RANGES;
+      const ranges = daily ? RANGES_DAILY : annual ? RANGES_ANNUAL : RANGES;
       rangeEl.innerHTML = ranges.map(([l], k) => `<button type="button" data-k="${k}" aria-pressed="${k === rangeIdx}">${l}</button>`).join("");
       rangeEl.addEventListener("click", e => {
         const b = e.target.closest("button"); if (!b) return;

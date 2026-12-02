@@ -131,3 +131,34 @@ def save_fx(currency: str, freq: str, s: pd.Series) -> None:
     with _eng().begin() as conn:
         db.upsert(conn, db.fx_rates, [{"currency": currency, "frequency": freq, "period": str(p), "rate": float(v)}
                                       for p, v in s.items()])
+
+
+# --- exportations des pays producteurs (Comtrade) : on complète l'historique ---
+
+def load_comtrade(series_id: str) -> pd.DataFrame:
+    cols = ["period", "value_usd", "qty_kg"]
+    if not using_db():
+        path = RAW / "comtrade" / f"{series_id}.csv"
+        return pd.read_csv(path, dtype={"period": str}) if path.exists() else pd.DataFrame(columns=cols)
+    o = db.observations
+    with _eng().begin() as conn:
+        res = conn.execute(select(o.c.period, o.c.value, o.c.qty_kg)
+                           .where(o.c.series_id == series_id, o.c.partner == "").order_by(o.c.period)).all()
+    return pd.DataFrame(res, columns=cols)
+
+
+def save_comtrade(series_id: str, new: pd.DataFrame) -> pd.DataFrame:
+    """Ajoute les périodes téléchargées (les plus récentes remplacent les anciennes) et renvoie tout l'historique."""
+    if not using_db():
+        path = RAW / "comtrade" / f"{series_id}.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out = pd.concat([load_comtrade(series_id), new], ignore_index=True)
+        out = out.drop_duplicates(subset="period", keep="last").sort_values("period")
+        out.to_csv(path, index=False)
+        return out
+    rows = [{"series_id": series_id, "period": r.period, "partner": "", "detail": "", "partner_label": "Monde",
+             "value": _num(r.value_usd), "qty_kg": _num(r.qty_kg), "price_kg": None,
+             "price_min_kg": None, "price_max_kg": None} for r in new.itertuples(index=False)]
+    with _eng().begin() as conn:
+        db.upsert(conn, db.observations, rows)
+    return load_comtrade(series_id)

@@ -14,13 +14,14 @@ from pathlib import Path
 import pandas as pd
 
 import census
+import comtrade
 import ecb
 import eurostat
 import spices_board
 import spices_market
 import store
 from migrate_csv import SOURCES, series_rows
-from materials import COMPARISONS, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
+from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -156,6 +157,41 @@ def build_india_market(m: dict, inr_per_eur: pd.Series, usd_per_eur: pd.Series) 
         "inr_kg": _clean(daily.tolist()),
         "eur_kg": _clean(list(eur_kg)),
         "usd_kg": _clean(list(eur_kg * usd.values)),
+    }
+
+
+SOURCE_COMTRADE = {
+    "name": "UN Comtrade (calculs du site)",
+    "url": "https://comtradeplus.un.org/",
+    "kind": "Prix moyen à l'export",
+}
+COMTRADE_FIRST_YEAR = 2010
+
+
+def build_comtrade(m: dict, usd_per_eur_m: pd.Series) -> dict | None:
+    """Prix moyen à l'export d'un pays producteur ; seules les deux dernières années sont retéléchargées."""
+    old = store.load_comtrade(m["id"])
+    this_year = dt.date.today().year
+    first = COMTRADE_FIRST_YEAR if old.empty else max(COMTRADE_FIRST_YEAR, this_year - (3 if m["freq"] == "A" else 1))
+    df = store.save_comtrade(m["id"], comtrade.fetch(m["reporter"], m["codes"], m["freq"], first))
+    df = df[(pd.to_numeric(df["qty_kg"], errors="coerce") >= MIN_QTY_KG)]
+    if df.empty:
+        return None
+    periods = df["period"].astype(str).tolist()
+    usd = (df["value_usd"].astype(float) / df["qty_kg"].astype(float)).values
+    if m["freq"] == "A":  # taux moyen de l'année
+        yearly = usd_per_eur_m.groupby(usd_per_eur_m.index.str[:4]).mean()
+        rate = yearly.reindex(periods).values
+    else:
+        rate = usd_per_eur_m.reindex(periods).values
+    note = (m["note"] + " " + COMTRADE_NOTE) if m.get("note") else COMTRADE_NOTE
+    return {
+        "id": m["id"], "name": m["name"], "category": COMTRADE_CATEGORY, "codes": m["codes"], "note": note,
+        "level": 5, "source": SOURCE_COMTRADE, "frequency": "annuelle" if m["freq"] == "A" else "mensuelle",
+        "months": periods,
+        "total": {"eur_kg": _clean(list(usd / rate)), "usd_kg": _clean(list(usd)),
+                  "qty_kg": _clean(df["qty_kg"].astype(float).tolist())},
+        "origins": [],
     }
 
 
@@ -309,6 +345,27 @@ def main() -> None:
             "change_1": _change(c["eur_kg"], 1), "change_12": None,
             "spark": c["eur_kg"][-60:],
         })
+
+    if not args.only or args.only.startswith("export-"):
+        for m in COMTRADE:
+            if args.only and m["id"] != args.only:
+                continue
+            print("Comtrade :", m["id"])
+            try:
+                data = build_comtrade(m, usd_m)
+                if data:
+                    _write(f"{m['id']}.json", data)
+            except Exception as exc:  # quota ou panne : on garde la dernière version publiée
+                print("  échec, on garde les données précédentes :", exc)
+                prev = OUT / f"{m['id']}.json"
+                data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
+            if data:
+                row = _index_row(data)
+                row["level"] = 5
+                if data["frequency"] == "annuelle":
+                    row.update(frequency="annuelle", change_1=_change(data["total"]["eur_kg"], 1), change_12=None,
+                               spark=data["total"]["eur_kg"][-12:])
+                index.append(row)
 
     if not args.only:
         for m in INDIA_MARKETS:

@@ -20,6 +20,7 @@ const LEVELS = {
   2: { label: "Enchère officielle", cls: "l2" },
   3: { label: "Prix moyen à l'import", cls: "l3" },
   4: { label: "Prix rapporté", cls: "l4" },
+  5: { label: "Prix moyen à l'export", cls: "l5" },
 };
 
 const MONTHS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];

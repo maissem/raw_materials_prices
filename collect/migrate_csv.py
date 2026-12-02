@@ -14,7 +14,7 @@ import pandas as pd
 import db
 import store
 import ecb
-from materials import COMPARISONS, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS
+from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -60,6 +60,10 @@ def series_rows() -> list[dict]:
         rows.append({"id": m["id"], "name": m["name"], "category": "Prix de gros en Inde", "source_id": "spices-board",
                      "kind": "market", "reporter": "IN", "codes": None, "frequency": "D", "currency": "INR",
                      "level": 4, "note": _note(m["id"]), "active": True})
+    for m in COMTRADE:
+        rows.append({"id": m["id"], "name": m["name"], "category": COMTRADE_CATEGORY, "source_id": "comtrade",
+                     "kind": "export", "reporter": str(m["reporter"]), "codes": ",".join(m["codes"]),
+                     "frequency": m["freq"], "currency": "USD", "level": 5, "note": m.get("note"), "active": True})
     return rows
 
 
@@ -119,6 +123,14 @@ def main() -> None:
             p = RAW / "spices_board" / f"market_{m['id']}.csv"
             if p.exists():
                 n += db.upsert(conn, db.observations, market_obs(m["id"], p))
+        for m in COMTRADE:
+            p = RAW / "comtrade" / f"{m['id']}.csv"
+            if p.exists():
+                df = pd.read_csv(p, dtype={"period": str})
+                n += db.upsert(conn, db.observations, [
+                    {"series_id": m["id"], "period": r.period, "partner": "", "detail": "", "partner_label": "Monde",
+                     "value": _num(r.value_usd), "qty_kg": _num(r.qty_kg), "price_kg": None,
+                     "price_min_kg": None, "price_max_kg": None} for r in df.itertuples(index=False)])
         db.upsert(conn, db.comparisons, [{"id": c["id"], "name": c["name"]} for c in COMPARISONS])
         db.upsert(conn, db.comparison_series, [
             {"comparison_id": c["id"], "series_id": s, "position": k}

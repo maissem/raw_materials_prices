@@ -173,3 +173,50 @@ INDIA_MARKETS = [
     {"id": "muscade-cochin", "name": "Noix de muscade sans coque : marché de Cochin (Inde)", "spice": "Nutmeg", "grades": ["Without Shell"]},
     {"id": "macis-cochin", "name": "Macis rouge : marché de Cochin (Inde)", "spice": "Mace", "grades": ["Red"]},
 ]
+
+# Exportations des pays producteurs (UN Comtrade), prix moyen FOB à l'export.
+# freq : M (mensuel) quand le pays publie des données mensuelles, sinon A (annuel).
+COMTRADE_CATEGORY = "Exportations des pays producteurs"
+COMTRADE = [
+    {"id": "export-vanille-madagascar", "name": "Vanille exportée par Madagascar", "reporter": 450, "codes": ["0905"], "freq": "A"},
+    {"id": "export-girofle-madagascar", "name": "Clou de girofle exporté par Madagascar", "reporter": 450, "codes": ["0907"], "freq": "A"},
+    {"id": "export-girofle-indonesie", "name": "Clou de girofle exporté par l'Indonésie", "reporter": 360, "codes": ["0907"], "freq": "M"},
+    {"id": "export-muscade-indonesie", "name": "Noix de muscade exportée par l'Indonésie", "reporter": 360, "codes": ["090811", "090810"], "freq": "M"},
+    {"id": "export-macis-indonesie", "name": "Macis exporté par l'Indonésie", "reporter": 360, "codes": ["090821", "090820"], "freq": "M"},
+    {"id": "export-cardamome-guatemala", "name": "Cardamome exportée par le Guatemala", "reporter": 320, "codes": ["090831", "090830"], "freq": "M"},
+    {"id": "export-cardamome-inde", "name": "Cardamome exportée par l'Inde", "reporter": 699, "codes": ["090831", "090830"], "freq": "M"},
+    {"id": "export-huiles-indonesie", "name": "Huiles essentielles exportées par l'Indonésie (surtout patchouli)", "reporter": 360, "codes": ["330129"], "freq": "M",
+     "note": "Code 330129 « autres huiles essentielles » : pour l'Indonésie, il s'agit surtout de patchouli, mais aussi de clou de girofle (feuilles), citronnelle, vétiver ou cananga."},
+    {"id": "export-huiles-bulgarie", "name": "Huiles essentielles exportées par la Bulgarie (rose, lavande)", "reporter": 100, "codes": ["330129"], "freq": "M",
+     "note": "Code 330129 « autres huiles essentielles » : pour la Bulgarie, surtout de l'huile de rose (très chère) et de l'huile de lavande (bien moins chère). Le prix moyen dépend donc beaucoup de la part de chacune selon les mois."},
+    {"id": "export-huiles-comores", "name": "Huiles essentielles exportées par les Comores (surtout ylang-ylang)", "reporter": 174, "codes": ["330129"], "freq": "A",
+     "note": "Code 330129 « autres huiles essentielles » : pour les Comores, essentiellement de l'ylang-ylang."},
+    {"id": "export-orange-bresil", "name": "Huile essentielle d'orange exportée par le Brésil", "reporter": 76, "codes": ["330112"], "freq": "M"},
+    {"id": "export-citron-argentine", "name": "Huile essentielle de citron exportée par l'Argentine", "reporter": 32, "codes": ["330113"], "freq": "A"},
+    {"id": "export-menthe-poivree-inde", "name": "Huile de menthe poivrée exportée par l'Inde", "reporter": 699, "codes": ["330124"], "freq": "M"},
+    {"id": "export-menthes-inde", "name": "Autres huiles de menthe exportées par l'Inde (menthe des champs)", "reporter": 699, "codes": ["330125"], "freq": "M"},
+    {"id": "export-vanilline-chine", "name": "Vanilline exportée par la Chine", "reporter": 156, "codes": ["291241"], "freq": "A"},
+]
+COMTRADE_NOTE = ("Prix moyen à l'export déclaré par le pays producteur (valeur FOB ÷ poids net), toutes qualités et "
+                 "destinations confondues, calculé à partir des données UN Comtrade. C'est le prix au départ du pays, "
+                 "avant transport et droits d'entrée.")
+
+_EXTRA = {
+    "vanille": ["export-vanille-madagascar"],
+    "cardamome": ["export-cardamome-guatemala", "export-cardamome-inde"],
+    "girofle": ["export-girofle-indonesie", "export-girofle-madagascar"],
+    "muscade": ["export-muscade-indonesie"],
+    "macis": ["export-macis-indonesie"],
+    "vanilline": ["export-vanilline-chine"],
+    "orange": ["export-orange-bresil"],
+    "citron": ["export-citron-argentine"],
+    "menthe-poivree": ["export-menthe-poivree-inde"],
+    "menthe-champs": ["export-menthes-inde"],
+    "rose": ["export-huiles-bulgarie"],
+}
+for _c in COMPARISONS:
+    _c["series"] += _EXTRA.get(_c["id"], [])
+COMPARISONS += [
+    {"id": "patchouli", "name": "Patchouli", "series": ["us-patchouli", "export-huiles-indonesie"]},
+    {"id": "ylang", "name": "Ylang-ylang", "series": ["girofle-ylang", "us-ylang", "export-huiles-comores"]},
+]
