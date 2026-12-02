@@ -36,6 +36,7 @@
       <thead><tr><th>Source</th><th class="hide-sm">Type de prix</th><th class="num">Dernier prix</th><th class="hide-sm">Période</th><th class="num">Moyenne 12 mois</th><th class="num">Écart</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
+    <p><button type="button" class="btn" id="csv">Télécharger les données (CSV)</button></p>
     <p class="muted">« Écart » compare la moyenne des 12 derniers mois communs à toutes les sources avec celle de la première ligne. Les prix quotidiens sont ramenés à une moyenne mensuelle, pondérée par les quantités vendues pour les enchères.</p>
   </main>
 
@@ -148,6 +149,13 @@
         rangeIdx = +b.dataset.k;
         rangeEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
         renderChart();
+      });
+      document.getElementById("csv").addEventListener("click", () => {
+        const eur = sources.map(s => { const c = cur; cur = "eur"; const v = aligned(s); cur = c; return v; });
+        const usd = sources.map(s => { const c = cur; cur = "usd"; const v = aligned(s); cur = c; return v; });
+        const header = ["mois", ...sources.flatMap(s => [`${s.label} (€/kg)`, `${s.label} ($/kg)`])];
+        const rows = months.map((m, i) => [m, ...sources.flatMap((_, k) => [eur[k][i], usd[k][i]])]);
+        downloadCSV(`comparaison-${id}.csv`, header, rows);
       });
       renderAll();
     }).catch(e => {

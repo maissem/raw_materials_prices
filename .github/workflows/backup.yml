@@ -1,0 +1,35 @@
+name: Sauvegarde de la base
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # chaque lundi à 3 h UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Export de toutes les tables
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "Secret DATABASE_URL manquant"; exit 1; }
+          python collect/backup.py "prix-$(date -u +%F).zip"
+      - name: Dépôt dans la release « sauvegardes » (12 dernières gardées)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view sauvegardes >/dev/null 2>&1 || gh release create sauvegardes --title "Sauvegardes de la base" \
+            --notes "Export hebdomadaire de la base de prix (un CSV par table). Ces fichiers sont publics comme le dépôt ; les données UN Comtrade n'y figurent pas."
+          gh release upload sauvegardes prix-*.zip --clobber
+          gh release view sauvegardes --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[12:][] | .name' |
+            while read -r name; do gh release delete-asset sauvegardes "$name" --yes; done

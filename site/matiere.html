@@ -54,6 +54,7 @@
       </table></div>
     </details>
 
+    <p><button type="button" class="btn" id="csv">Télécharger les données (CSV)</button></p>
     <p class="muted" id="source"></p>
   </main>
 
@@ -204,6 +205,21 @@
         rangeIdx = +b.dataset.k;
         rangeEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
         renderCharts();
+      });
+      document.getElementById("csv").addEventListener("click", () => {
+        const main = daily ? d : d.total;
+        const header = ["periode", "prix_eur_kg", "prix_usd_kg"];
+        if (hasQty) header.push("quantite_kg");
+        if (daily && d.inr_kg) header.push("prix_inr_kg");
+        if (!daily) d.origins.forEach(o => header.push(`${o.label}_eur_kg`, `${o.label}_usd_kg`));
+        const rows = periods.map((p, i) => {
+          const r = [p, num(main.eur_kg[i]), num(main.usd_kg[i])];
+          if (hasQty) r.push(num(main.qty_kg[i]));
+          if (daily && d.inr_kg) r.push(num(d.inr_kg[i]));
+          if (!daily) d.origins.forEach(o => r.push(num(o.eur_kg[i]), num(o.usd_kg[i])));
+          return r;
+        });
+        downloadCSV(`${id}.csv`, header, rows);
       });
       renderAll();
       addEventListener("resize", () => { if (priceChart) { priceChart.resize(); qtyChart.resize(); } });
