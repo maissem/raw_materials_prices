@@ -48,3 +48,16 @@ avec un dépôt privé, Cloudflare Pages (gratuit) est une alternative.
 
 - Conditions de réutilisation du Spices Board India (aucune publiée sur leur site).
 - Pour ajouter UN Comtrade : confirmer avec comtrade@un.org que les prix calculés peuvent être affichés.
+
+## Base de données
+
+Les données brutes vont dans une base PostgreSQL (Supabase) dès que le secret GitHub `DATABASE_URL`
+existe ; sans lui, la collecte continue d'écrire les fichiers CSV de `data/`.
+
+- Schéma : `collect/db.py` (tables dans le schéma `prix`, non exposé par l'API publique de Supabase) :
+  `sources`, `series`, `observations` (une ligne par série, période, pays partenaire et détail),
+  `fx_rates`, `comparisons`, `comparison_series`.
+- Migration initiale des CSV : onglet *Actions* → *Mise à jour des prix* → *Run workflow*, case « migrer » cochée.
+  En local : `DATABASE_URL=postgresql://… python collect/migrate_csv.py` (sans `DATABASE_URL` : fichier `data/prix.sqlite`).
+  Le script peut être relancé sans créer de doublons.
+- Le site reste statique : la collecte écrit dans la base, puis génère les fichiers JSON de `site/data/`.

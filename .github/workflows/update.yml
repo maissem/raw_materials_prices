@@ -3,7 +3,12 @@ name: Mise à jour des prix
 on:
   schedule:
     - cron: "0 14 * * *" # tous les jours à 14 h UTC (15 h à Paris), après les enchères indiennes du jour
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      migrer:
+        description: "Importer une fois dans la base les CSV historiques (migration initiale)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -26,10 +31,18 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Migration initiale vers la base
+        if: github.event_name == 'workflow_dispatch' && inputs.migrer
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "Secret DATABASE_URL manquant"; exit 1; }
+          python collect/migrate_csv.py
       - name: Collecte des données
         if: github.event_name != 'push'
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: python collect/run.py
       - name: Enregistrer les nouvelles données
         if: github.event_name != 'push'

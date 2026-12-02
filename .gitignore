@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 data/spices_board/.backfill_page
+data/*.sqlite

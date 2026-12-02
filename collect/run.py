@@ -18,6 +18,8 @@ import ecb
 import eurostat
 import spices_board
 import spices_market
+import store
+from migrate_csv import SOURCES, series_rows
 from materials import COMPARISONS, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,9 +57,7 @@ def _unit_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) ->
 
 def build_material(m: dict, usd_per_eur: pd.Series) -> dict:
     df = eurostat.fetch_material(m["codes"])
-    path = RAW / "eurostat" / f"{m['id']}.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    df.sort_values(["partner", "month"]).to_csv(path, index=False)
+    store.save_customs(m["id"], "eurostat", df, "value_eur")
 
     total = df[df["partner"] == eurostat.EXTRA_EU]
     total = total[total["qty_kg"] > 0]
@@ -99,13 +99,7 @@ def build_material(m: dict, usd_per_eur: pd.Series) -> dict:
 
 
 def build_cardamom_auctions(pages: int, inr_per_eur: pd.Series, usd_per_eur: pd.Series) -> dict:
-    path = RAW / "spices_board" / "small_cardamom_auctions.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    new = spices_board.fetch_pages(1, pages)
-    if path.exists():
-        new = pd.concat([pd.read_csv(path), new], ignore_index=True)
-    auctions = new.drop_duplicates(subset=["date", "auctioneer"], keep="last").sort_values(["date", "auctioneer"])
-    auctions.to_csv(path, index=False)
+    auctions = store.save_and_load_auctions(spices_board.fetch_pages(1, pages))
 
     daily = spices_board.daily_average(auctions)
     days = daily["date"].tolist()
@@ -135,13 +129,7 @@ def build_cardamom_auctions(pages: int, inr_per_eur: pd.Series, usd_per_eur: pd.
 
 
 def build_india_market(m: dict, inr_per_eur: pd.Series, usd_per_eur: pd.Series) -> dict | None:
-    path = RAW / "spices_board" / f"market_{m['id']}.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    rows = spices_market.fetch(m["spice"])
-    if path.exists():
-        rows = pd.concat([pd.read_csv(path), rows], ignore_index=True)
-    rows = rows.drop_duplicates(subset=["date", "market", "grade", "source"], keep="last").sort_values(["date", "grade"])
-    rows.to_csv(path, index=False)
+    rows = store.save_and_load_market(m["id"], spices_market.fetch(m["spice"]))
     if m["grades"]:
         rows = rows[rows["grade"].isin(m["grades"])]
     daily = rows.groupby("date")["avg_inr_kg"].median()
@@ -196,9 +184,7 @@ def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
     df = census.fetch_material(m["codes"])
     if df.empty:
         return {}
-    path = RAW / "census" / f"{m['id']}.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    df.sort_values(["partner", "month"]).to_csv(path, index=False)
+    store.save_customs(m["id"], "census", df, "value_usd")
 
     total = df[(df["partner"] == census.TOTAL) & (df["qty_kg"] > 0)]
     if total.empty:  # pas de ligne « total » : on additionne les pays
@@ -250,6 +236,11 @@ def main() -> None:
     usd_m = ecb.rates("USD", "M")
     usd_d = ecb.rates("USD", "D", "2015-01-01")
     inr_d = ecb.rates("INR", "D", "2015-01-01")
+    store.save_fx("USD", "M", usd_m)
+    store.save_fx("USD", "D", usd_d)
+    store.save_fx("INR", "D", inr_d)
+    store.sync_catalog(SOURCES, series_rows(), COMPARISONS)
+    print("Stockage :", "base de données" if store.using_db() else "fichiers CSV")
 
     index = []
     for m in MATERIALS:
