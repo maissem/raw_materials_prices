@@ -45,17 +45,30 @@ def _write(name: str, payload: dict) -> None:
     (OUT / name).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def _outliers(price: pd.Series, qty: pd.Series) -> pd.Series:
+    """Mois aberrants : prix plus de 3 fois au-dessus ou en dessous de la médiane des mois voisins,
+    ET volume inférieur au cinquième du volume habituel (un petit envoi atypique fausse la moyenne)."""
+    ref_p = price.rolling(13, center=True, min_periods=5).median()
+    ref_q = qty.where(qty > 0).rolling(13, center=True, min_periods=5).median()
+    ratio = price / ref_p
+    return ((ratio > 3) | (ratio < 1 / 3)) & (qty < ref_q / 5)
+
+
 def _unit_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) -> dict:
     s = df.set_index("month").reindex(months)
     eur = (s["value_eur"] / s["qty_kg"]).where(s["qty_kg"] >= MIN_QTY_KG)
+    bad = _outliers(eur, s["qty_kg"])
+    eur = eur.where(~bad)
     usd = eur * usd_per_eur.reindex(months)
     return {
         "eur_kg": _clean(eur.tolist()),
         "usd_kg": _clean(usd.tolist()),
         "qty_kg": _clean(s["qty_kg"].tolist()),
+        "excluded": [m for m, b in zip(months, bad.tolist()) if b],
     }
 
 
+FAILURES: list[str] = []  # sources en échec pendant cette collecte (signalées par une alerte)
 RAW_FRAMES: dict[str, pd.DataFrame] = {}  # données brutes de la collecte en cours, réutilisées pour les prix par origine
 
 
@@ -277,8 +290,11 @@ SOURCE_CENSUS = {
 def _us_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) -> dict:
     s = df.set_index("month").reindex(months)
     usd = (s["value_usd"] / s["qty_kg"]).where(s["qty_kg"] >= MIN_QTY_KG)
+    bad = _outliers(usd, s["qty_kg"])
+    usd = usd.where(~bad)
     eur = usd / usd_per_eur.reindex(months)
-    return {"eur_kg": _clean(eur.tolist()), "usd_kg": _clean(usd.tolist()), "qty_kg": _clean(s["qty_kg"].tolist())}
+    return {"eur_kg": _clean(eur.tolist()), "usd_kg": _clean(usd.tolist()), "qty_kg": _clean(s["qty_kg"].tolist()),
+            "excluded": [m for m, b in zip(months, bad.tolist()) if b]}
 
 
 def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
@@ -327,6 +343,39 @@ def _index_row(data: dict) -> dict:
         "change_12": _change(t["eur_kg"], 12),
         "spark": t["eur_kg"][-36:],
     }
+
+
+def _late(row: dict, today: dt.date) -> bool:
+    """La dernière donnée est-elle plus ancienne que le délai habituel de la source ?"""
+    p = str(row.get("last_period") or "")
+    try:
+        if len(p) == 10:
+            return (today - dt.date.fromisoformat(p)).days > 10
+        if len(p) == 7:
+            lag = (today.year - int(p[:4])) * 12 + today.month - int(p[5:7])
+            return lag > (8 if "Comtrade" in row.get("source", "") else 5)
+        if len(p) == 4:
+            return today.year - int(p) > 2
+    except ValueError:
+        return False
+    return False
+
+
+def _write_alerts(index: list[dict]) -> None:
+    today = dt.date.today()
+    late = [r for r in index if r.get("late") and not r.get("hidden")]
+    lines = []
+    if FAILURES:
+        lines += ["## Sources en échec pendant la collecte", ""] + [f"- {f}" for f in FAILURES] + [""]
+    if late:
+        lines += ["## Séries en retard sur le délai habituel de leur source", ""] + \
+                 [f"- {r['id']} : dernière donnée {r['last_period']} ({r['source']})" for r in late] + [""]
+    path = ROOT / "alertes.md"
+    if lines:
+        path.write_text(f"Collecte du {today.isoformat()}\n\n" + "\n".join(lines), encoding="utf-8")
+        print("\n".join(lines))
+    elif path.exists():
+        path.unlink()
 
 
 def main() -> None:
@@ -380,6 +429,7 @@ def main() -> None:
                 data = build_us_material(m, usd_m)
             except Exception as exc:  # une huile en échec ne bloque pas les autres
                 print("  échec :", exc)
+                FAILURES.append(f"{m['id']} : {exc}")
                 continue
             if data:
                 _write(f"{m['id']}.json", data)
@@ -401,6 +451,7 @@ def main() -> None:
             _write("cardamome-encheres.json", c)
         except Exception as exc:  # site lent ou indisponible : on garde la dernière version publiée
             print("  échec, on garde les données précédentes :", exc)
+            FAILURES.append(f"cardamome-encheres : {exc}")
             previous = OUT / "cardamome-encheres.json"
             c = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else None
     if not args.only and c:
@@ -423,6 +474,7 @@ def main() -> None:
                     _write(f"{m['id']}.json", data)
             except Exception as exc:  # quota ou panne : on garde la dernière version publiée
                 print("  échec, on garde les données précédentes :", exc)
+                FAILURES.append(f"{m['id']} : {exc}")
                 prev = OUT / f"{m['id']}.json"
                 data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
             if data:
@@ -444,6 +496,7 @@ def main() -> None:
                     _write(f"{data['id']}.json", data)
             except Exception as exc:
                 print("  échec, on garde les données précédentes :", exc)
+                FAILURES.append(f"miroir-{o['id']} : {exc}")
                 prev = OUT / f"miroir-{o['id']}.json"
                 data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
             if data:
@@ -467,6 +520,7 @@ def main() -> None:
                     _write(f"{m['id']}.json", data)
             except Exception as exc:
                 print("  échec, on garde les données précédentes :", exc)
+                FAILURES.append(f"{m['id']} : {exc}")
                 prev = OUT / f"{m['id']}.json"
                 data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
             if data:
@@ -484,6 +538,11 @@ def main() -> None:
         for c in COMPARISONS
     ]
     comparisons = [c for c in comparisons if len(c["series"]) >= 2]
+
+    today = dt.date.today()
+    for r in index:
+        r["late"] = _late(r, today)
+    _write_alerts(index)
 
     _write("index.json", {
         "comparisons": comparisons,

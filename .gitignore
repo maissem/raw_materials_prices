@@ -4,3 +4,4 @@ __pycache__/
 data/spices_board/.backfill_page
 data/*.sqlite
 data/comtrade/
+alertes.md

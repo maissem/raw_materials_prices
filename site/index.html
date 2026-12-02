@@ -62,7 +62,7 @@
             <td><a href="${page}">${esc(m.name)}</a></td>
             <td class="hide-sm">${badge(m.level)}</td>
             <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
-            <td class="hide-sm muted">${fmtPeriod(m.last_period)}</td>
+            <td class="hide-sm muted">${fmtPeriod(m.last_period)}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
             <td class="num ${pctClass(m.change_1)}">${fmtPct(m.change_1)}</td>
             <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
             <td class="hide-sm">${sparkline(spark)}</td></tr>`;

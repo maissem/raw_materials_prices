@@ -54,6 +54,7 @@
       </table></div>
     </details>
 
+    <p class="muted" id="excludedNote"></p>
     <p><button type="button" class="btn" id="csv">Télécharger les données (CSV)</button></p>
     <p class="muted" id="source"></p>
   </main>
@@ -160,8 +161,11 @@
     function renderTables() {
       const main = daily ? d : d.total;
       const rows = periods.map((p, i) => [p, priceArr(main)[i], hasQty ? main.qty_kg[i] : null]).reverse();
+      const excluded = new Set(Array.isArray(main.excluded) ? main.excluded : []);
       document.getElementById("dataTable").innerHTML = rows.map(([p, v, q]) =>
-        `<tr><td>${fmtPeriod(p)}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num">${fmtKg(q)}</td></tr>`).join("");
+        `<tr><td>${fmtPeriod(p)}</td><td class="num">${excluded.has(p) ? '<span class="muted" title="Petit volume à un prix très éloigné des mois voisins : mois exclu du graphique et des moyennes.">écarté</span>' : fmtPrice(v, cur)}</td><td class="num">${fmtKg(q)}</td></tr>`).join("");
+      document.getElementById("excludedNote").textContent = excluded.size
+        ? `${excluded.size} mois écarté${excluded.size > 1 ? "s" : ""} : volume très faible et prix plus de 3 fois éloigné des mois voisins.` : "";
       if (!daily && d.origins.length) {
         document.getElementById("originsBox").hidden = false;
         document.getElementById("origins").innerHTML = d.origins.map(o => {
@@ -186,7 +190,11 @@
       if (!hasQty) document.getElementById("qty").closest(".card").hidden = true;
       document.title = `${d.name} : prix`; // document.title n'interprète pas le HTML
       document.getElementById("title").textContent = d.name;
-      document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
+      document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) && d.codes.length ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
+      const LAG = daily ? "chaque jour de marché" : d.frequency === "annuelle" ? "une fois par an, avec un an de décalage environ"
+        : (d.source && /Comtrade/.test(d.source.name)) ? "chaque mois, 3 à 6 mois après" : "chaque mois, environ 2 mois après";
+      document.getElementById("badges").insertAdjacentHTML("beforeend",
+        `<br><span class="muted">Dernière donnée : ${fmtPeriod(periods[periods.length - 1] || "")} · cette source publie ${LAG}.</span>`);
       if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
       document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : (ZONE === "export" ? "Prix = valeur exportée ÷ poids exporté. Conversion en euros au taux moyen BCE de la période." : `Prix = valeur importée ÷ poids importé. Conversion en ${ZONE === "eu" || id.startsWith("ue-") ? "dollars" : "euros"} au taux moyen BCE du mois.`)}`;
       if (typeof echarts !== "undefined") {

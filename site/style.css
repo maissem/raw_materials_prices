@@ -137,3 +137,4 @@ footer { margin: 48px 0 32px; color: var(--text-2); font-size: 14px; border-top:
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .btn { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
+.late { font-size: 12px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; }
