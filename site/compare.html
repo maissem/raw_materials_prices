@@ -51,7 +51,10 @@
     function sourceLabel(d) {
       if (d.days && !d.qty_kg) return "Marché de Cochin, Inde (Spices Board)";
       if (d.days) return "Enchères en Inde (Spices Board)";
+      if (d.id.startsWith("us-") && d.category === "Prix par pays d'origine") return "Importations des États-Unis depuis ce pays (US Census)";
       if (d.id.startsWith("us-")) return "Importations des États-Unis (US Census)";
+      if (d.id.startsWith("miroir-")) return "Importations de tous les pays acheteurs (Comtrade)";
+      if (d.id.startsWith("ue-")) return "Importations de l'UE depuis ce pays (Eurostat)";
       if (d.id.startsWith("export-")) return d.name + (d.frequency === "annuelle" ? " (Comtrade, annuel)" : " (Comtrade)");
       return "Importations de l'UE (Eurostat)";
     }

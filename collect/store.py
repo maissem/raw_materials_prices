@@ -162,3 +162,34 @@ def save_comtrade(series_id: str, new: pd.DataFrame) -> pd.DataFrame:
     with _eng().begin() as conn:
         db.upsert(conn, db.observations, rows)
     return load_comtrade(series_id)
+
+
+# --- importations miroir (Comtrade) : une ligne par pays acheteur et par mois ---
+
+def load_mirror(series_id: str) -> pd.DataFrame:
+    cols = ["reporter", "reporter_name", "period", "value_usd", "qty_kg"]
+    if not using_db():
+        path = RAW / "comtrade" / f"{series_id}.csv"
+        return pd.read_csv(path, dtype={"period": str, "reporter": str}, keep_default_na=False, na_values=[""]) \
+            if path.exists() else pd.DataFrame(columns=cols)
+    o = db.observations
+    with _eng().begin() as conn:
+        res = conn.execute(select(o.c.partner, o.c.partner_label, o.c.period, o.c.value, o.c.qty_kg)
+                           .where(o.c.series_id == series_id).order_by(o.c.period)).all()
+    return pd.DataFrame(res, columns=cols)
+
+
+def save_mirror(series_id: str, new: pd.DataFrame) -> pd.DataFrame:
+    if not using_db():
+        path = RAW / "comtrade" / f"{series_id}.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out = pd.concat([load_mirror(series_id), new], ignore_index=True)
+        out = out.drop_duplicates(subset=["reporter", "period"], keep="last").sort_values(["period", "reporter"])
+        out.to_csv(path, index=False)
+        return out
+    rows = [{"series_id": series_id, "period": r.period, "partner": r.reporter, "detail": "",
+             "partner_label": r.reporter_name, "value": _num(r.value_usd), "qty_kg": _num(r.qty_kg),
+             "price_kg": None, "price_min_kg": None, "price_max_kg": None} for r in new.itertuples(index=False)]
+    with _eng().begin() as conn:
+        db.upsert(conn, db.observations, rows)
+    return load_mirror(series_id)

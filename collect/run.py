@@ -21,7 +21,7 @@ import spices_board
 import spices_market
 import store
 from migrate_csv import SOURCES, series_rows
-from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
+from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -56,9 +56,13 @@ def _unit_prices(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series) ->
     }
 
 
+RAW_FRAMES: dict[str, pd.DataFrame] = {}  # données brutes de la collecte en cours, réutilisées pour les prix par origine
+
+
 def build_material(m: dict, usd_per_eur: pd.Series) -> dict:
     df = eurostat.fetch_material(m["codes"])
     store.save_customs(m["id"], "eurostat", df, "value_eur")
+    RAW_FRAMES[m["id"]] = df
 
     total = df[df["partner"] == eurostat.EXTRA_EU]
     total = total[total["qty_kg"] > 0]
@@ -195,6 +199,67 @@ def build_comtrade(m: dict, usd_per_eur_m: pd.Series) -> dict | None:
     }
 
 
+MIRROR_NOTE = ("Prix moyen des importations déclarées chaque mois par l'ensemble des pays acheteurs depuis ce pays d'origine "
+               "(valeur ÷ poids, données UN Comtrade). Utile quand le pays d'origine ne publie que des chiffres annuels. "
+               "Les valeurs à l'import incluent en général le transport et l'assurance (CAF).")
+
+
+def build_mirror(o: dict, usd_per_eur_m: pd.Series) -> dict | None:
+    sid = f"miroir-{o['id']}"
+    old = store.load_mirror(sid)
+    first = COMTRADE_FIRST_YEAR if old.empty else dt.date.today().year - 1
+    df = store.save_mirror(sid, comtrade.fetch_mirror(o["partner"], o["codes"], first))
+    if df.empty:
+        return None
+    df = df.assign(value_usd=pd.to_numeric(df["value_usd"], errors="coerce"), qty_kg=pd.to_numeric(df["qty_kg"], errors="coerce"))
+    df = df[df["qty_kg"] > 0]
+    total = df.groupby("period", as_index=False)[["value_usd", "qty_kg"]].sum().rename(columns={"period": "month"})
+    total = total[total["qty_kg"] > 0]
+    months = [mo for mo in sorted(total["month"]) if mo in usd_per_eur_m.index]
+    if not months:
+        return None
+    start = months[-24] if len(months) >= 24 else months[0]
+    recent = df[df["period"] >= start]
+    by_value = recent.groupby("reporter")["value_usd"].sum().sort_values(ascending=False)
+    names = df.drop_duplicates("reporter").set_index("reporter")["reporter_name"]
+    tot = by_value.sum()
+    buyers = [{
+        "code": code, "label": eurostat.PARTNER_LABELS.get(code, names.get(code, code)),
+        "share": round(v / tot, 4) if tot else None,
+        **_us_prices(df[df["reporter"] == code].rename(columns={"period": "month"}), months, usd_per_eur_m),
+    } for code, v in by_value.head(TOP_ORIGINS).items()]
+    return {
+        "id": sid, "name": o["name"] + " : tous pays acheteurs", "category": ORIGIN_CATEGORY, "codes": o["codes"],
+        "note": MIRROR_NOTE, "level": 3, "source": SOURCE_COMTRADE, "frequency": "mensuelle",
+        "months": months, "total": _us_prices(total, months, usd_per_eur_m), "origins": buyers, "buyers": True,
+    }
+
+
+def build_origin_slice(o: dict, zone: str, usd_per_eur_m: pd.Series) -> dict | None:
+    """La même origine vue dans les importations de l'UE (zone « eu ») ou des États-Unis (« us »)."""
+    if not o.get(zone):
+        return None
+    material, partner = o[zone]
+    df = RAW_FRAMES.get(material)
+    if df is None:
+        return None
+    part = df[(df["partner"] == partner) & (df["qty_kg"] > 0)]
+    if part.empty:
+        return None
+    months = [mo for mo in sorted(part["month"].unique()) if mo in usd_per_eur_m.index]
+    if zone == "eu":
+        prices, source, sid = _unit_prices(part, months, usd_per_eur_m), SOURCE_EUROSTAT, f"ue-{o['id']}"
+        name, who = f"{o['name']} : importations de l'UE", "l'Union européenne"
+    else:
+        prices, source, sid = _us_prices(part, months, usd_per_eur_m), SOURCE_CENSUS, f"us-{o['id']}"
+        name, who = f"{o['name']} : importations des États-Unis", "les États-Unis"
+    return {
+        "id": sid, "name": name, "category": ORIGIN_CATEGORY, "codes": [], "level": 3, "source": source,
+        "note": f"Prix moyen des importations de {who} en provenance de ce seul pays (valeur ÷ poids).",
+        "frequency": "mensuelle", "months": months, "total": prices, "origins": [],
+    }
+
+
 def _change(values: list, back: int):
     vals = [v for v in values if v is not None]
     if len(vals) <= back or not vals[-1 - back]:
@@ -221,6 +286,7 @@ def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
     if df.empty:
         return {}
     store.save_customs(m["id"], "census", df, "value_usd")
+    RAW_FRAMES[m["id"]] = df
 
     total = df[(df["partner"] == census.TOTAL) & (df["qty_kg"] > 0)]
     if total.empty:  # pas de ligne « total » : on additionne les pays
@@ -366,6 +432,31 @@ def main() -> None:
                     row.update(frequency="annuelle", change_1=_change(data["total"]["eur_kg"], 1), change_12=None,
                                spark=data["total"]["eur_kg"][-12:])
                 index.append(row)
+
+    if not args.only or args.only.startswith("miroir-"):
+        for o in ORIGINS:
+            if args.only and f"miroir-{o['id']}" != args.only:
+                continue
+            print("Comtrade, importations miroir :", o["id"])
+            try:
+                data = build_mirror(o, usd_m)
+                if data:
+                    _write(f"{data['id']}.json", data)
+            except Exception as exc:
+                print("  échec, on garde les données précédentes :", exc)
+                prev = OUT / f"miroir-{o['id']}.json"
+                data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
+            if data:
+                index.append(_index_row(data))
+            for zone in ("eu", "us"):
+                sl = build_origin_slice(o, zone, usd_m)
+                sid = f"{'ue' if zone == 'eu' else 'us'}-{o['id']}"
+                if sl:
+                    _write(f"{sid}.json", sl)
+                elif (OUT / f"{sid}.json").exists():  # source non collectée cette fois
+                    sl = json.loads((OUT / f"{sid}.json").read_text(encoding="utf-8"))
+                if sl:
+                    index.append({**_index_row(sl), "hidden": True})
 
     if not args.only:
         for m in INDIA_MARKETS:

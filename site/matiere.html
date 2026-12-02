@@ -38,7 +38,7 @@
     </div>
 
     <section id="originsBox" hidden>
-      <h2>Principaux pays d'origine</h2>
+      <h2 id="originsTitle">Principaux pays d'origine</h2>
       <p class="muted">Part de la valeur importée <span id="originsZone">par l'UE</span> sur les 24 derniers mois. Cochez un pays dans la légende du graphique pour afficher sa courbe.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Pays</th><th class="num">Part</th><th class="num">Dernier prix</th><th class="num">Mois</th></tr></thead>
@@ -66,12 +66,16 @@
     const RANGES_DAILY = [["3 mois", 90], ["1 an", 365], ["3 ans", 1095], ["Tout", 0]];
     let d, daily, periods, cur = getCurrency(), rangeIdx = 1;
     let priceChart, qtyChart, hasQty = true, annual = false;
-    const ZONE = id.startsWith("us-") ? "us" : id.startsWith("export-") ? "export" : "eu";
-    const TXT = {
+    const ZONE = id.startsWith("us-") ? "us" : id.startsWith("export-") ? "export" : id.startsWith("miroir-") ? "mirror" : "eu";
+    let TXT;
+    const TEXTS = {
       eu: { total: "Toutes origines (hors UE)", vol: "Volume importé", volSub: "UE, hors UE", qty: "Volumes importés par l'UE depuis le reste du monde" },
       us: { total: "Toutes origines", vol: "Volume importé", volSub: "États-Unis", qty: "Volumes importés par les États-Unis" },
       export: { total: "Toutes destinations", vol: "Volume exporté", volSub: "vers le monde entier", qty: "Volumes exportés par le pays producteur" },
-    }[ZONE];
+      mirror: { total: "Tous pays acheteurs", vol: "Volume importé", volSub: "par tous les pays acheteurs", qty: "Volumes importés depuis ce pays par l'ensemble des pays acheteurs" },
+      slice: { total: "Depuis ce pays", vol: "Volume importé", volSub: "depuis ce pays", qty: "Volumes importés depuis ce pays" },
+    };
+    TXT = TEXTS[ZONE];
     const RANGES_ANNUAL = [["5 ans", 5], ["10 ans", 10], ["Tout", 0]];
     const SERIES_VARS = ["--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
 
@@ -172,13 +176,18 @@
       d = data; daily = !!d.days; periods = daily ? d.days : d.months;
       hasQty = Array.isArray((daily ? d : d.total).qty_kg);
       annual = d.frequency === "annuelle";
+      if (d.buyers) {
+        TXT = TEXTS.mirror;
+        document.getElementById("originsTitle").textContent = "Principaux pays acheteurs";
+        document.getElementById("originsZone").textContent = "depuis ce pays, par pays acheteur,";
+      } else if (d.category === "Prix par pays d'origine") TXT = TEXTS.slice;
       if (ZONE === "us") document.getElementById("originsZone").textContent = "par les États-Unis";
       if (!hasQty) document.getElementById("qty").closest(".card").hidden = true;
       document.title = `${d.name} : prix`; // document.title n'interprète pas le HTML
       document.getElementById("title").textContent = d.name;
       document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;
       if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
-      document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : (ZONE === "export" ? "Prix = valeur exportée ÷ poids exporté. Conversion en euros au taux moyen BCE de la période." : `Prix = valeur importée ÷ poids importé. Conversion en ${ZONE === "us" ? "euros" : "dollars"} au taux moyen BCE du mois.`)}`;
+      document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : (ZONE === "export" ? "Prix = valeur exportée ÷ poids exporté. Conversion en euros au taux moyen BCE de la période." : `Prix = valeur importée ÷ poids importé. Conversion en ${ZONE === "eu" || id.startsWith("ue-") ? "dollars" : "euros"} au taux moyen BCE du mois.`)}`;
       if (typeof echarts !== "undefined") {
         priceChart = echarts.init(document.getElementById("price"));
         qtyChart = echarts.init(document.getElementById("qty"));

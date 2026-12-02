@@ -50,7 +50,7 @@
     let data;
     function render(cur) {
       const groups = {};
-      for (const m of data.materials) (groups[m.category] ||= []).push(m);
+      for (const m of data.materials) if (!m.hidden) (groups[m.category] ||= []).push(m);
       let html = "";
       for (const [cat, items] of Object.entries(groups)) {
         html += `<tr class="cat"><td colspan="7">${esc(cat)}</td></tr>`;

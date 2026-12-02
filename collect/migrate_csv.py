@@ -14,7 +14,7 @@ import pandas as pd
 import db
 import store
 import ecb
-from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS
+from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -64,6 +64,10 @@ def series_rows() -> list[dict]:
         rows.append({"id": m["id"], "name": m["name"], "category": COMTRADE_CATEGORY, "source_id": "comtrade",
                      "kind": "export", "reporter": str(m["reporter"]), "codes": ",".join(m["codes"]),
                      "frequency": m["freq"], "currency": "USD", "level": 5, "note": m.get("note"), "active": True})
+    for o in ORIGINS:
+        rows.append({"id": f"miroir-{o['id']}", "name": o["name"] + " : tous pays acheteurs", "category": ORIGIN_CATEGORY,
+                     "source_id": "comtrade", "kind": "import", "reporter": "WORLD", "codes": ",".join(o["codes"]),
+                     "frequency": "M", "currency": "USD", "level": 3, "note": None, "active": True})
     return rows
 
 

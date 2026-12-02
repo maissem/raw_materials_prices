@@ -220,3 +220,29 @@ COMPARISONS += [
     {"id": "patchouli", "name": "Patchouli", "series": ["us-patchouli", "export-huiles-indonesie"]},
     {"id": "ylang", "name": "Ylang-ylang", "series": ["us-ylang", "export-huiles-comores"]},
 ]
+
+# Prix par pays d'origine. Pour chaque origine :
+# - miroir : importations déclarées chaque mois par tous les pays acheteurs (Comtrade) ;
+# - eu / us : la même origine dans les importations de l'UE (code pays Eurostat) et des États-Unis (code Census) ;
+# - export : les exportations déclarées par le pays lui-même, quand elles existent.
+ORIGIN_CATEGORY = "Prix par pays d'origine"
+ORIGINS = [
+    {"id": "vanille-madagascar", "name": "Vanille de Madagascar", "partner": 450, "codes": ["0905"],
+     "eu": ("vanille", "MG"), "us": ("us-vanille", "7880"), "export": "export-vanille-madagascar"},
+    {"id": "girofle-madagascar", "name": "Clou de girofle de Madagascar", "partner": 450, "codes": ["0907"],
+     "eu": ("girofle", "MG"), "us": ("us-clou-girofle", "7880"), "export": "export-girofle-madagascar"},
+    {"id": "ylang-comores", "name": "Huiles essentielles des Comores (ylang-ylang)", "partner": 174, "codes": ["330129"],
+     "eu": ("girofle-ylang", "KM"), "us": ("us-ylang", "7890"), "export": "export-huiles-comores"},
+    {"id": "patchouli-indonesie", "name": "Huiles essentielles d'Indonésie (surtout patchouli)", "partner": 360, "codes": ["330129"],
+     "eu": None, "us": ("us-patchouli", "5600"), "export": "export-huiles-indonesie"},
+    {"id": "vetiver-haiti", "name": "Huiles essentielles d'Haïti (vétiver)", "partner": 332, "codes": ["330129"],
+     "eu": None, "us": ("us-vetiver", "2450"), "export": None},
+    {"id": "citron-argentine", "name": "Huile essentielle de citron d'Argentine", "partner": 32, "codes": ["330113"],
+     "eu": ("citron", "AR"), "us": ("us-citron", "3570"), "export": "export-citron-argentine"},
+    {"id": "vanilline-chine", "name": "Vanilline de Chine", "partner": 156, "codes": ["291241"],
+     "eu": ("vanilline", "CN"), "us": ("us-vanilline", "5700"), "export": "export-vanilline-chine"},
+]
+for _o in ORIGINS:
+    COMPARISONS.append({"id": _o["id"], "name": _o["name"], "series": [
+        s for s in [f"miroir-{_o['id']}", f"ue-{_o['id']}" if _o["eu"] else None,
+                    f"us-{_o['id']}" if _o["us"] else None, _o["export"]] if s]})

@@ -68,3 +68,45 @@ def fetch(reporter: int, codes: list[str], freq: str, first_year: int) -> pd.Dat
     df = df.groupby("period", as_index=False)[["value_usd", "qty_kg"]].sum(min_count=1)
     df["period"] = df["period"].map(lambda p: f"{p[:4]}-{p[4:]}" if len(p) == 6 else p)
     return df
+
+
+REFERENCE = "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json"
+
+
+def reporters() -> dict[int, dict]:
+    """Code Comtrade → {iso2, name, group} pour chaque pays déclarant."""
+    r = requests.get(REFERENCE, timeout=120)
+    r.raise_for_status()
+    return {x["reporterCode"]: {"iso2": x.get("reporterCodeIsoAlpha2") or str(x["reporterCode"]),
+                                "name": x["reporterDesc"], "group": bool(x.get("isGroup"))}
+            for x in r.json()["results"]}
+
+
+def fetch_mirror(partner: int, codes: list[str], first_year: int) -> pd.DataFrame:
+    """Importations mensuelles déclarées par tous les pays acheteurs depuis un pays d'origine.
+
+    Sert pour les pays qui ne publient que des chiffres annuels (Madagascar, Comores…) :
+    leurs clients, eux, publient chaque mois.
+    """
+    ref = reporters()
+    rows = []
+    preview = not _keys()
+    for chunk in _periods("M", first_year):
+        for periods in ([[p] for p in chunk] if preview else [chunk]):
+            data = _call("M", {
+                "period": ",".join(periods), "cmdCode": ",".join(codes), "flowCode": "M",
+                "partnerCode": partner, "partner2Code": 0, "customsCode": "C00", "motCode": 0,
+            })
+            for d in data:
+                rep = ref.get(d["reporterCode"], {"iso2": str(d["reporterCode"]), "name": str(d["reporterCode"]), "group": False})
+                if rep["group"]:
+                    continue  # regroupements (UE…) : déjà comptés via leurs membres
+                kg = d.get("netWgt") or (d.get("qty") if d.get("qtyUnitCode") == 8 else None)
+                rows.append({"reporter": rep["iso2"], "reporter_name": rep["name"], "period": str(d["period"]),
+                             "value_usd": d.get("primaryValue"), "qty_kg": kg})
+    df = pd.DataFrame(rows, columns=["reporter", "reporter_name", "period", "value_usd", "qty_kg"])
+    if df.empty:
+        return df
+    df = df.groupby(["reporter", "reporter_name", "period"], as_index=False)[["value_usd", "qty_kg"]].sum(min_count=1)
+    df["period"] = df["period"].map(lambda p: f"{p[:4]}-{p[4:]}")
+    return df
