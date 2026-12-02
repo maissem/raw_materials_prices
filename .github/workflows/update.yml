@@ -18,7 +18,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # une collection (planifiée ou manuelle) ne doit pas être annulée par un simple push de code
+  group: pages-${{ github.event_name == 'push' && 'push' || 'collecte' }}
   cancel-in-progress: false
 
 jobs:
