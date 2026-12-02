@@ -9,6 +9,8 @@ en euros et en dollars, avec leur historique.
 |---|---|---|
 | Eurostat Comext (DS-045409) | Prix moyen à l'import de l'UE (valeur ÷ poids), total et par pays d'origine, depuis 2002 | Mensuelle |
 | Spices Board India | Enchères de petite cardamome (prix moyen du jour pondéré par les quantités), depuis juillet 2019 | Quotidienne |
+| Spices Board India | Prix de gros du marché de Cochin : clou de girofle, noix de muscade sans coque, macis (`collect/spices_market.py`), depuis octobre 2024 | Quotidienne |
+| US Census Bureau | Importations des États-Unis par code HTS à 10 chiffres (huiles essentielles détaillées, épices, vanilline), clé `CENSUS_API_KEY` | Mensuelle |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
