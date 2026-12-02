@@ -17,7 +17,7 @@ import census
 import ecb
 import eurostat
 import spices_board
-from materials import MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
+from materials import COMPARISONS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -183,7 +183,7 @@ def build_us_material(m: dict, usd_per_eur: pd.Series) -> dict:
         **_us_prices(df[df["partner"] == code], months, usd_per_eur),
     } for code, v in by_value.head(TOP_ORIGINS).items()]
     return {
-        "id": m["id"], "name": m["name"], "category": US_CATEGORY, "codes": m["codes"],
+        "id": m["id"], "name": m["name"], "category": m.get("category", US_CATEGORY), "codes": m["codes"],
         "note": (m["note"] + " " + US_NOTE) if m.get("note") else US_NOTE, "level": 3, "source": SOURCE_CENSUS, "frequency": "mensuelle",
         "months": months, "total": _us_prices(total, months, usd_per_eur), "origins": origins,
     }
@@ -281,7 +281,15 @@ def main() -> None:
             "spark": c["eur_kg"][-60:],
         })
 
+    available = {m["id"] for m in index}
+    comparisons = [
+        {"id": c["id"], "name": c["name"], "series": [x for x in c["series"] if x in available]}
+        for c in COMPARISONS
+    ]
+    comparisons = [c for c in comparisons if len(c["series"]) >= 2]
+
     _write("index.json", {
+        "comparisons": comparisons,
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "eur_usd": round(float(usd_d.iloc[-1]), 4),
         "eur_usd_date": usd_d.index[-1],

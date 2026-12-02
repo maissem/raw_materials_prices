@@ -35,9 +35,15 @@
       </table>
     </div>
     <p class="muted">« 1 période » compare au jour d'enchère précédent (cardamome) ou au mois précédent (douanes). La tendance montre les 36 derniers mois, ou les 60 derniers jours d'enchères.</p>
+
+    <section id="cmpBox" hidden>
+      <h2>Comparer les sources</h2>
+      <p class="muted">Le même produit selon plusieurs sources (importations de l'UE, des États-Unis, enchères en Inde), sur un seul graphique.</p>
+      <p class="chips" id="cmp"></p>
+    </section>
   </main>
 
-  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), US Census Bureau, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
@@ -68,6 +74,11 @@
       data = d;
       document.getElementById("fx").textContent =
         `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)}) · mis à jour le ${new Date(d.generated_at).toLocaleDateString("fr-FR")}`;
+      const cmp = (d.comparisons || []).filter(c => safeId(c.id));
+      if (cmp.length) {
+        document.getElementById("cmpBox").hidden = false;
+        document.getElementById("cmp").innerHTML = cmp.map(c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name)}</a>`).join("");
+      }
       currencyToggle(document.getElementById("cur"), render);
       render(getCurrency());
     }).catch(e => {

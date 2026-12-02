@@ -126,7 +126,34 @@ US_MATERIALS = [
     {"id": "us-muscade", "name": "Huile essentielle de muscade", "codes": ["3301295125"]},
     {"id": "us-citronnelle", "name": "Huile essentielle de citronnelle", "codes": ["3301295111"]},
     {"id": "us-menthe-champs", "name": "Huile de menthe des champs (Mentha arvensis)", "codes": ["3301250010"]},
+    # Équivalents américains de matières suivies en Europe, pour comparer les sources
+    {"id": "us-orange", "name": "Huile essentielle d'orange", "codes": ["3301120000"]},
+    {"id": "us-citron", "name": "Huile essentielle de citron", "codes": ["3301130000"]},
+    {"id": "us-menthe-poivree", "name": "Huile essentielle de menthe poivrée", "codes": ["3301240000"]},
+    {"id": "us-resinoides", "name": "Résinoïdes", "codes": ["3301300000"]},
+    {"id": "us-vanille", "name": "Vanille (gousses)", "codes": ["0905100000"], "category": "Épices et gousses (importations des États-Unis)",
+     "note": "Gousses entières, non broyées."},
+    {"id": "us-cardamome", "name": "Cardamome (graines)", "codes": ["0908310000"], "category": "Épices et gousses (importations des États-Unis)"},
+    {"id": "us-clou-girofle", "name": "Clou de girofle", "codes": ["0907100000"], "category": "Épices et gousses (importations des États-Unis)"},
+    {"id": "us-noix-muscade", "name": "Noix de muscade", "codes": ["0908110000"], "category": "Épices et gousses (importations des États-Unis)"},
+    {"id": "us-vanilline", "name": "Vanilline (synthèse)", "codes": ["2912410000"], "category": "Molécules de synthèse (importations des États-Unis)"},
 ]
+
+# Même matière suivie par plusieurs sources : une page de comparaison par entrée.
+COMPARISONS = [
+    {"id": "vanille", "name": "Vanille (gousses)", "series": ["vanille", "us-vanille"]},
+    {"id": "cardamome", "name": "Cardamome", "series": ["cardamome", "us-cardamome", "cardamome-encheres"]},
+    {"id": "girofle", "name": "Clou de girofle", "series": ["girofle", "us-clou-girofle"]},
+    {"id": "muscade", "name": "Noix de muscade", "series": ["muscade", "us-noix-muscade"]},
+    {"id": "vanilline", "name": "Vanilline", "series": ["vanilline", "us-vanilline"]},
+    {"id": "orange", "name": "Huile essentielle d'orange", "series": ["orange", "us-orange"]},
+    {"id": "citron", "name": "Huile essentielle de citron", "series": ["citron", "us-citron"]},
+    {"id": "menthe-poivree", "name": "Huile de menthe poivrée", "series": ["menthe-poivree", "us-menthe-poivree"]},
+    {"id": "menthe-champs", "name": "Menthe des champs (et autres menthes)", "series": ["menthes", "us-menthe-champs"]},
+    {"id": "rose", "name": "Huile de rose", "series": ["rose", "us-rose"]},
+    {"id": "resinoides", "name": "Résinoïdes", "series": ["resinoides", "us-resinoides"]},
+]
+
 US_CATEGORY = "Huiles essentielles (importations des États-Unis)"
 US_NOTE = ("Prix moyen des importations des États-Unis (valeur en douane ÷ poids), toutes origines et qualités confondues. "
            "Les douanes américaines distinguent cette huile, contrairement aux douanes européennes.")

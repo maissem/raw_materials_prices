@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparer les sources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/echarts-5.5.1.min.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <p class="muted"><a href="./">← Toutes les matières</a></p>
+    <h1 id="title">…</h1>
+    <p class="lead">Le même produit vu par plusieurs sources indépendantes. Quand elles évoluent ensemble, le signal est fiable ;
+      un écart durable vient souvent d'une différence de qualité, d'origine ou de stade de commercialisation (enchère au producteur, prix à l'import).</p>
+
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <div class="seg" id="range" role="group" aria-label="Période"></div>
+    </div>
+
+    <div class="card">
+      <div id="priceTitle" class="muted"></div>
+      <div class="chart" id="price" role="img" aria-label="Prix selon chaque source"></div>
+    </div>
+
+    <h2>Dernières valeurs par source</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Source</th><th class="hide-sm">Type de prix</th><th class="num">Dernier prix</th><th class="hide-sm">Période</th><th class="num">Moyenne 12 mois</th><th class="num">Écart</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="muted">« Écart » compare la moyenne des 12 derniers mois communs à toutes les sources avec celle de la première ligne. Les enchères quotidiennes sont ramenées à une moyenne mensuelle pondérée par les quantités vendues.</p>
+  </main>
+
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
+    const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
+    const SERIES_VARS = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6"];
+    let cur = getCurrency(), rangeIdx = 2, months = [], sources = [], chart = null;
+
+    function sourceLabel(d) {
+      if (d.days) return "Enchères en Inde (Spices Board)";
+      if (d.id.startsWith("us-")) return "Importations des États-Unis (US Census)";
+      return "Importations de l'UE (Eurostat)";
+    }
+
+    // Ramène une série quotidienne à des mois : moyenne pondérée par les quantités.
+    function monthly(d) {
+      if (!d.days) return { months: d.months, eur: d.total.eur_kg, usd: d.total.usd_kg };
+      const acc = {};
+      d.days.forEach((day, i) => {
+        const m = day.slice(0, 7), q = num(d.qty_kg[i]) || 0, e = num(d.eur_kg[i]), u = num(d.usd_kg[i]);
+        if (e === null || u === null || q <= 0) return;
+        const a = acc[m] ||= { q: 0, e: 0, u: 0 };
+        a.q += q; a.e += e * q; a.u += u * q;
+      });
+      const ms = Object.keys(acc).sort();
+      return { months: ms, eur: ms.map(m => acc[m].e / acc[m].q), usd: ms.map(m => acc[m].u / acc[m].q) };
+    }
+
+    function aligned(s) { // valeurs de la source sur l'axe commun des mois
+      const pos = new Map(s.m.months.map((m, i) => [m, i]));
+      const arr = cur === "eur" ? s.m.eur : s.m.usd;
+      return months.map(m => pos.has(m) ? num(arr[pos.get(m)]) : null);
+    }
+    const mean = a => { const v = a.filter(x => x !== null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+
+    function renderChart() {
+      if (!chart) return;
+      const n = RANGES[rangeIdx][1], start = n ? Math.max(0, months.length - n) : 0;
+      const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
+      chart.setOption({
+        animation: false,
+        grid: { left: 64, right: 16, top: 48, bottom: 32 },
+        legend: { top: 0, type: "scroll", textStyle: { color: text }, icon: "roundRect", inactiveColor: cssVar("--border"), pageTextStyle: { color: text2 } },
+        tooltip: { trigger: "axis", backgroundColor: surface, borderColor: grid, textStyle: { color: text },
+          axisPointer: { type: "line", lineStyle: { color: text2 } },
+          valueFormatter: v => v === null || v === undefined ? "–" : fmtPrice(v, cur) },
+        xAxis: { type: "category", data: months.slice(start), boundaryGap: false,
+          axisLabel: { color: text2, formatter: v => fmtPeriod(v) }, axisLine: { lineStyle: { color: grid } }, axisTick: { show: false } },
+        yAxis: { type: "value", scale: true, axisLabel: { color: text2, formatter: v => new Intl.NumberFormat("fr-FR").format(v) }, splitLine: { lineStyle: { color: grid } } },
+        series: sources.map((s, k) => ({ name: s.label, type: "line", data: aligned(s).slice(start), showSymbol: false,
+          lineStyle: { width: 2, color: cssVar(SERIES_VARS[k]) }, itemStyle: { color: cssVar(SERIES_VARS[k]) } })),
+      }, true);
+      document.getElementById("priceTitle").textContent = `Prix en ${cur === "eur" ? "€/kg" : "$/kg"}, moyenne mensuelle`;
+    }
+
+    function renderTable() {
+      const vals = sources.map(aligned);
+      // 12 derniers mois où toutes les sources ont une valeur
+      const common = months.map((_, i) => i).filter(i => vals.every(v => v[i] !== null)).slice(-12);
+      const avgs = vals.map(v => mean(common.map(i => v[i])));
+      document.getElementById("rows").innerHTML = sources.map((s, k) => {
+        let li = -1; vals[k].forEach((v, i) => { if (v !== null) li = i; });
+        const gap = k && avgs[0] && avgs[k] !== null ? avgs[k] / avgs[0] - 1 : null;
+        return `<tr><td><a href="matiere.html?id=${s.id}">${esc(s.label)}</a><div class="muted">${esc(s.name)}</div></td>
+          <td class="hide-sm">${badge(s.level)}</td>
+          <td class="num">${fmtPrice(li >= 0 ? vals[k][li] : null, cur)}</td>
+          <td class="hide-sm muted">${li >= 0 ? fmtPeriod(months[li]) : "–"}</td>
+          <td class="num">${fmtPrice(avgs[k], cur)}</td>
+          <td class="num">${k ? fmtPct(gap) : "référence"}</td></tr>`;
+      }).join("");
+    }
+
+    function renderAll() { renderChart(); renderTable(); }
+
+    loadJSON("data/index.json").then(async idx => {
+      const c = (idx.comparisons || []).find(x => x.id === id);
+      if (!c) throw new Error("Comparaison introuvable");
+      document.title = `${c.name} : comparer les sources`;
+      document.getElementById("title").textContent = `${c.name} : comparer les sources`;
+      const ids = c.series.map(safeId).filter(Boolean);
+      const data = await Promise.all(ids.map(x => loadJSON(`data/${x}.json`)));
+      sources = data.map((d, k) => ({ id: ids[k], name: d.name, level: d.level, label: sourceLabel({ ...d, id: ids[k] }), m: monthly(d) }));
+      months = [...new Set(sources.flatMap(s => s.m.months))].filter(m => /^\d{4}-\d{2}$/.test(m)).sort();
+      if (window.echarts) {
+        chart = echarts.init(document.getElementById("price"));
+        addEventListener("resize", () => chart.resize());
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderChart);
+      } else {
+        document.getElementById("price").innerHTML = `<p class="muted">Graphique indisponible.</p>`;
+      }
+      currencyToggle(document.getElementById("cur"), x => { cur = x; renderAll(); });
+      const rangeEl = document.getElementById("range");
+      rangeEl.innerHTML = RANGES.map(([l], k) => `<button type="button" data-k="${k}" aria-pressed="${k === rangeIdx}">${l}</button>`).join("");
+      rangeEl.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        rangeIdx = +b.dataset.k;
+        rangeEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        renderChart();
+      });
+      renderAll();
+    }).catch(e => {
+      document.getElementById("title").textContent = "Comparaison introuvable";
+      document.getElementById("rows").innerHTML = `<tr><td colspan="6">${esc(e.message)}</td></tr>`;
+    });
+  </script>
+</body>
+</html>
