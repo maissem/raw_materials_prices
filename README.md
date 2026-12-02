@@ -38,7 +38,7 @@ python -m http.server -d site 8000          # puis ouvrir http://localhost:8000
 
 ## Publication
 
-Le workflow GitHub Actions collecte les données chaque jour à 5 h 30 UTC, enregistre les fichiers dans le dépôt
+Le workflow GitHub Actions collecte les données chaque jour à 14 h UTC (après les enchères indiennes du jour), enregistre les fichiers dans le dépôt
 puis publie le dossier `site/` sur GitHub Pages. GitHub Pages gratuit demande un dépôt public ;
 avec un dépôt privé, Cloudflare Pages (gratuit) est une alternative.
 

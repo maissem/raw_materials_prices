@@ -2,7 +2,7 @@ name: Mise à jour des prix
 
 on:
   schedule:
-    - cron: "30 5 * * *" # tous les jours à 5 h 30 UTC
+    - cron: "0 14 * * *" # tous les jours à 14 h UTC (15 h à Paris), après les enchères indiennes du jour
   workflow_dispatch: {}
   push:
     branches: [main]
