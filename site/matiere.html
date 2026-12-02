@@ -57,7 +57,7 @@
     <p class="muted" id="source"></p>
   </main>
 
-  <footer><div class="wrap">Sources : Eurostat (Comext), Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
@@ -65,7 +65,7 @@
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
     const RANGES_DAILY = [["3 mois", 90], ["1 an", 365], ["3 ans", 1095], ["Tout", 0]];
     let d, daily, periods, cur = getCurrency(), rangeIdx = 1;
-    let priceChart, qtyChart;
+    let priceChart, qtyChart, hasQty = true;
     const SERIES_VARS = ["--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
 
     function lastOf(arr) { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null) return [arr[i], i]; return [null, -1]; }
@@ -79,9 +79,9 @@
       const ch = p !== null && prev ? p / prev - 1 : null;
       const tiles = [
         ["Dernier prix", fmtPrice(p, cur), fmtPeriod(periods[i] || "")],
-        [daily ? "Par rapport à l'enchère précédente" : "Sur 12 mois", `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - 12] || "")}`],
-        [daily ? "Quantité vendue ce jour" : "Volume importé ce mois", fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : "UE, hors UE"],
+        [daily ? (hasQty ? "Par rapport à l'enchère précédente" : "Par rapport au relevé précédent") : "Sur 12 mois", `<span class="${pctClass(ch)}">${fmtPct(ch)}</span>`, daily ? "" : `vs ${fmtPeriod(periods[i - 12] || "")}`],
       ];
+      if (hasQty) tiles.push([daily ? "Quantité vendue ce jour" : "Volume importé ce mois", fmtKg(main.qty_kg[i]), daily ? "toutes enchères" : "UE, hors UE"]);
       if (daily && num(d.inr_kg[i]) !== null) tiles.push(["En roupies", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(d.inr_kg[i]) + " ₹/kg", "prix d'origine"]);
       document.getElementById("tiles").innerHTML = tiles.map(([l, v, s]) =>
         `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
@@ -103,7 +103,7 @@
       const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
       const unit = cur === "eur" ? "€/kg" : "$/kg";
       const series = [{
-        name: daily ? "Moyenne des enchères" : "Toutes origines (hors UE)",
+        name: daily ? (hasQty ? "Moyenne des enchères" : "Prix du jour") : "Toutes origines (hors UE)",
         type: "line", data: priceArr(daily ? d : d.total).slice(start), showSymbol: false, connectNulls: false,
         lineStyle: { width: 2, color: cssVar("--series-1") }, itemStyle: { color: cssVar("--series-1") },
       }];
@@ -132,6 +132,7 @@
         series,
       }, true);
       document.getElementById("priceTitle").textContent = `Prix en ${unit}`;
+      if (!hasQty) return;
       qtyChart.setOption({
         animation: false,
         grid: { left: 64, right: 16, top: 8, bottom: 32 },
@@ -146,7 +147,7 @@
 
     function renderTables() {
       const main = daily ? d : d.total;
-      const rows = periods.map((p, i) => [p, priceArr(main)[i], main.qty_kg[i]]).reverse();
+      const rows = periods.map((p, i) => [p, priceArr(main)[i], hasQty ? main.qty_kg[i] : null]).reverse();
       document.getElementById("dataTable").innerHTML = rows.map(([p, v, q]) =>
         `<tr><td>${fmtPeriod(p)}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num">${fmtKg(q)}</td></tr>`).join("");
       if (!daily && d.origins.length) {
@@ -162,6 +163,8 @@
 
     loadJSON(`data/${id}.json`).then(data => {
       d = data; daily = !!d.days; periods = daily ? d.days : d.months;
+      hasQty = Array.isArray((daily ? d : d.total).qty_kg);
+      if (!hasQty) document.getElementById("qty").closest(".card").hidden = true;
       document.title = `${d.name} : prix`; // document.title n'interprète pas le HTML
       document.getElementById("title").textContent = d.name;
       document.getElementById("badges").innerHTML = `${badge(d.level)} <span class="muted">· fréquence ${esc(d.frequency)}${Array.isArray(d.codes) ? " · code douanier " + d.codes.map(esc).join(", ") : ""}</span>`;

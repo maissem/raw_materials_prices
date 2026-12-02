@@ -97,6 +97,12 @@ MATERIALS = [
         "category": "Épices et gousses",
         "codes": ["090811", "090810"],
     },
+    {
+        "id": "macis",
+        "name": "Macis (fleur de muscade)",
+        "category": "Épices et gousses",
+        "codes": ["090821", "090820"],
+    },
 ]
 
 # Huiles suivies grâce aux douanes américaines (codes HTS d'importation à 10 chiffres).
@@ -136,6 +142,7 @@ US_MATERIALS = [
     {"id": "us-cardamome", "name": "Cardamome (graines)", "codes": ["0908310000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-clou-girofle", "name": "Clou de girofle", "codes": ["0907100000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-noix-muscade", "name": "Noix de muscade", "codes": ["0908110000"], "category": "Épices et gousses (importations des États-Unis)"},
+    {"id": "us-macis", "name": "Macis (fleur de muscade)", "codes": ["0908210000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-vanilline", "name": "Vanilline (synthèse)", "codes": ["2912410000"], "category": "Molécules de synthèse (importations des États-Unis)"},
 ]
 
@@ -143,8 +150,9 @@ US_MATERIALS = [
 COMPARISONS = [
     {"id": "vanille", "name": "Vanille (gousses)", "series": ["vanille", "us-vanille"]},
     {"id": "cardamome", "name": "Cardamome", "series": ["cardamome", "us-cardamome", "cardamome-encheres"]},
-    {"id": "girofle", "name": "Clou de girofle", "series": ["girofle", "us-clou-girofle"]},
-    {"id": "muscade", "name": "Noix de muscade", "series": ["muscade", "us-noix-muscade"]},
+    {"id": "girofle", "name": "Clou de girofle", "series": ["girofle", "us-clou-girofle", "girofle-cochin"]},
+    {"id": "muscade", "name": "Noix de muscade", "series": ["muscade", "us-noix-muscade", "muscade-cochin"]},
+    {"id": "macis", "name": "Macis", "series": ["macis", "us-macis", "macis-cochin"]},
     {"id": "vanilline", "name": "Vanilline", "series": ["vanilline", "us-vanilline"]},
     {"id": "orange", "name": "Huile essentielle d'orange", "series": ["orange", "us-orange"]},
     {"id": "citron", "name": "Huile essentielle de citron", "series": ["citron", "us-citron"]},
@@ -157,3 +165,11 @@ COMPARISONS = [
 US_CATEGORY = "Huiles essentielles (importations des États-Unis)"
 US_NOTE = ("Prix moyen des importations des États-Unis (valeur en douane ÷ poids), toutes origines et qualités confondues. "
            "Les douanes américaines distinguent cette huile, contrairement aux douanes européennes.")
+
+# Prix de gros quotidiens relevés par le Spices Board sur le marché de Cochin (Inde).
+# grades : qualités retenues (None = toutes) ; plusieurs relevés le même jour sont ramenés à leur médiane.
+INDIA_MARKETS = [
+    {"id": "girofle-cochin", "name": "Clou de girofle : marché de Cochin (Inde)", "spice": "Clove", "grades": None},
+    {"id": "muscade-cochin", "name": "Noix de muscade sans coque : marché de Cochin (Inde)", "spice": "Nutmeg", "grades": ["Without Shell"]},
+    {"id": "macis-cochin", "name": "Macis rouge : marché de Cochin (Inde)", "spice": "Mace", "grades": ["Red"]},
+]

@@ -17,7 +17,8 @@ import census
 import ecb
 import eurostat
 import spices_board
-from materials import COMPARISONS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
+import spices_market
+from materials import COMPARISONS, INDIA_MARKETS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -130,6 +131,43 @@ def build_cardamom_auctions(pages: int, inr_per_eur: pd.Series, usd_per_eur: pd.
         "eur_kg": _clean(list(eur_kg)),
         "usd_kg": _clean(list(eur_kg * usd.values)),
         "qty_kg": _clean(daily["qty_sold_kg"].tolist()),
+    }
+
+
+def build_india_market(m: dict, inr_per_eur: pd.Series, usd_per_eur: pd.Series) -> dict | None:
+    path = RAW / "spices_board" / f"market_{m['id']}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = spices_market.fetch(m["spice"])
+    if path.exists():
+        rows = pd.concat([pd.read_csv(path), rows], ignore_index=True)
+    rows = rows.drop_duplicates(subset=["date", "market", "grade", "source"], keep="last").sort_values(["date", "grade"])
+    rows.to_csv(path, index=False)
+    if m["grades"]:
+        rows = rows[rows["grade"].isin(m["grades"])]
+    daily = rows.groupby("date")["avg_inr_kg"].median()
+    # erreurs de saisie (un zéro en trop ou en moins) : écart de plus de 35 % avec la médiane des jours voisins
+    ref = daily.rolling(9, center=True, min_periods=3).median()
+    daily = daily[(daily / ref - 1).abs() <= 0.35]
+    if daily.empty:
+        return None
+    days = daily.index.tolist()
+    idx = pd.Index(sorted(set(days) | set(inr_per_eur.index)))
+    inr = inr_per_eur.reindex(idx).ffill().reindex(days)
+    usd = usd_per_eur.reindex(idx).ffill().reindex(days)
+    eur_kg = daily.values / inr.values
+    return {
+        "id": m["id"], "name": m["name"], "category": "Épices et gousses",
+        "note": "Prix de gros relevé chaque jour de marché à Cochin (Kerala) et publié par le Spices Board, "
+                "le plus souvent d'après la presse locale. C'est un prix du marché intérieur indien, "
+                "qui peut s'écarter nettement des prix à l'import en Europe ou aux États-Unis "
+                "(qualités, frais d'export, droits de douane indiens sur les épices importées).",
+        "level": 4,
+        "source": {"name": "Spices Board India", "url": spices_market.URL, "kind": "Prix rapporté"},
+        "frequency": "quotidienne",
+        "days": days,
+        "inr_kg": _clean(daily.tolist()),
+        "eur_kg": _clean(list(eur_kg)),
+        "usd_kg": _clean(list(eur_kg * usd.values)),
     }
 
 
@@ -280,6 +318,26 @@ def main() -> None:
             "change_1": _change(c["eur_kg"], 1), "change_12": None,
             "spark": c["eur_kg"][-60:],
         })
+
+    if not args.only:
+        for m in INDIA_MARKETS:
+            print("Spices Board :", m["id"])
+            try:
+                data = build_india_market(m, inr_d, usd_d)
+                if data:
+                    _write(f"{m['id']}.json", data)
+            except Exception as exc:
+                print("  échec, on garde les données précédentes :", exc)
+                prev = OUT / f"{m['id']}.json"
+                data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
+            if data:
+                index.append({
+                    "id": data["id"], "name": data["name"], "category": "Prix de gros en Inde", "level": 4,
+                    "frequency": "quotidienne", "source": data["source"]["name"],
+                    "last_period": data["days"][-1], "eur_kg": data["eur_kg"][-1], "usd_kg": data["usd_kg"][-1],
+                    "change_1": _change(data["eur_kg"], 1), "change_12": None,
+                    "spark": data["eur_kg"][-60:],
+                })
 
     available = {m["id"] for m in index}
     comparisons = [

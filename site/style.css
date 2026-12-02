@@ -18,6 +18,7 @@
   --grid: #ece8e1;
   --badge-2: #e7f1fb;
   --badge-3: #f9eeda;
+  --badge-4: #efe9f7;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -40,6 +41,7 @@
     --grid: #2c2824;
     --badge-2: #1d3346;
     --badge-3: #3d3220;
+    --badge-4: #322a40;
   }
 }
 :root[data-theme="dark"] {
@@ -62,6 +64,7 @@
   --grid: #2c2824;
   --badge-2: #1d3346;
   --badge-3: #3d3220;
+  --badge-4: #322a40;
 }
 
 * { box-sizing: border-box; }
@@ -104,6 +107,7 @@ td a:hover { color: var(--accent); text-decoration: underline; }
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; color: var(--text); }
 .badge.l2 { background: var(--badge-2); }
 .badge.l3 { background: var(--badge-3); }
+.badge.l4 { background: var(--badge-4); }
 svg.spark { display: block; }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
