@@ -227,7 +227,11 @@ def build_mirror(o: dict, usd_per_eur_m: pd.Series) -> dict | None:
     df = df.assign(value_usd=pd.to_numeric(df["value_usd"], errors="coerce"), qty_kg=pd.to_numeric(df["qty_kg"], errors="coerce"))
     df = df[df["qty_kg"] > 0]
     total = df.groupby("period", as_index=False)[["value_usd", "qty_kg"]].sum().rename(columns={"period": "month"})
-    total = total[total["qty_kg"] > 0]
+    total = total[total["qty_kg"] > 0].sort_values("month")
+    # Derniers mois incomplets : tous les pays acheteurs n'ont pas encore déclaré. On les retire tant que
+    # le volume total reste sous 30 % du volume médian des 12 mois précédents.
+    while len(total) > 12 and total["qty_kg"].iloc[-1] < 0.3 * total["qty_kg"].iloc[-13:-1].median():
+        total = total.iloc[:-1]
     months = [mo for mo in sorted(total["month"]) if mo in usd_per_eur_m.index]
     if not months:
         return None
