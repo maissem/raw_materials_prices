@@ -109,3 +109,28 @@ function downloadCSV(filename, header, rows) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+// Confiance dans un prix (calculée par collect/quality.py).
+const GRADE_CLS = { "élevée": "c1", "moyenne": "c2", "faible": "c3", "très faible": "c4" };
+function confBadge(q, withScore = false) {
+  if (!q || !GRADE_CLS[q.grade]) return "";
+  const s = num(q.score);
+  return `<span class="conf ${GRADE_CLS[q.grade]}" title="Confiance dans ce prix${s !== null ? ` : ${s}/100` : ""}">Confiance ${esc(q.grade)}${withScore && s !== null ? ` · ${s}/100` : ""}</span>`;
+}
+function fmtRange(lo, hi, cur, rate) {
+  const k = cur === "usd" && num(rate) ? rate : 1;
+  return `${fmtPrice(lo * k, cur).replace("/kg", "")} à ${fmtPrice(hi * k, cur)}`;
+}
+function sourceList(sources) {
+  return (sources || []).map(s => s.url
+    ? `<a href="${esc(safeUrl(s.url))}" rel="noopener">${esc(s.name)}</a> <span class="muted">(${esc(s.reliability)})</span>`
+    : `${esc(s.name)} <span class="muted">(${esc(s.reliability)})</span>`).join(" ; ");
+}
+// Fiche d'un produit de référence : fourchettes datées, borne de plausibilité, rareté, producteurs, sources.
+function productCard(p, cur, rate) {
+  const rg = (p.ranges || []).map(r => `<li>Fourchette du marché ${esc(r.from)} → ${esc(r.to)} : <strong>${fmtRange(r.lo, r.hi, cur, rate)}</strong>${r.comment ? `. ${esc(r.comment)}` : ""}<br><span class="src">Sources : ${sourceList(r.sources)}</span></li>`).join("");
+  const b = Array.isArray(p.bounds) ? `<li>Borne de plausibilité : ${fmtRange(p.bounds[0], p.bounds[1], cur, rate)}. ${esc(p.bounds_why || "")}</li>` : "";
+  const ra = p.rarity ? `<li>Rareté ${esc(p.rarity.level || "")} : ${esc(p.rarity.text || "")}${p.rarity.sources ? ` <span class="src">(${sourceList(p.rarity.sources)})</span>` : ""}</li>` : "";
+  const pr = p.producers_text ? `<li>Producteurs : ${esc(p.producers_text)}${p.producers_sources ? ` <span class="src">(${sourceList(p.producers_sources)})</span>` : ""}</li>` : "";
+  return `<h3>${esc(p.name)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ""}<ul>${rg}${b}${ra}${pr}</ul>`;
+}
