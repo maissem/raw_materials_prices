@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements qui font bouger les prix</title>
+  <meta name="description" content="Décisions politiques, cyclones, El Niño, détroits bloqués, prix du pétrole : les événements datés et sourcés qui peuvent expliquer les variations de prix des matières de parfumerie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/echarts-5.5.1.min.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Événements qui font bouger les prix</h1>
+    <p class="lead">Décisions politiques dans les pays producteurs, cyclones, El Niño, détroits fermés, flambée du pétrole :
+      chaque événement est daté et renvoie à sa source. Pour chacun, le site mesure comment les prix ont évolué ensuite.
+      Une variation au même moment ne prouve pas que l'événement en est la cause.</p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <h2>Pétrole et El Niño</h2>
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <div class="seg" id="range" role="group" aria-label="Période"></div>
+    </div>
+    <div class="card">
+      <div class="muted" id="ctxTitle">Pétrole Brent (axe de gauche) et indice ONI d'El Niño / La Niña (barres, axe de droite, en °C)</div>
+      <div class="chart" id="ctx" role="img" aria-label="Prix du pétrole Brent et indice El Niño"></div>
+    </div>
+    <p class="muted" id="ctxSource"></p>
+
+    <h2>Tous les événements</h2>
+    <div class="filters" id="types" role="group" aria-label="Type d'événement"></div>
+    <div class="filters"><label class="muted">Matière :
+      <select id="mat"><option value="">toutes</option></select></label></div>
+    <ol class="ev-all" id="list"><li class="muted">Chargement…</li></ol>
+
+    <section id="ensoBox" hidden>
+      <h2>Épisodes El Niño et La Niña</h2>
+      <p class="muted">Calculés à partir de l'indice ONI de la NOAA, avec sa définition : au moins cinq moyennes sur 3 mois consécutives
+        à +0,5 °C ou plus (El Niño) ou à −0,5 °C ou moins (La Niña). Intensité selon le pic : faible (0,5 à 0,9), modéré (1,0 à 1,4), fort (1,5 à 1,9), très fort (2,0 et plus).</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Épisode</th><th>Début</th><th>Fin</th><th class="num">Pic (°C)</th><th>Intensité</th></tr></thead>
+        <tbody id="enso"></tbody>
+      </table></div>
+    </section>
+
+    <section class="prose">
+      <h2>Comment lire la mesure</h2>
+      <p>Pour chaque événement et chaque série de prix concernée, on compare la moyenne des 6 mois qui suivent l'événement
+        à celle des 3 mois qui le précèdent, dans la devise de la source (pour ne pas mélanger l'effet du taux de change).
+        Ce même calcul est refait pour chaque mois de l'historique de la série : on sait ainsi si la variation observée est ordinaire
+        ou inhabituelle pour ce produit (plus forte que 80 % des variations habituelles).</p>
+      <p>Quand une source annonce un effet (par exemple une hausse des prix après un cyclone), le site indique si les données le confirment :
+        <strong>effet net</strong> (même sens et variation inhabituelle), <strong>effet faible</strong> (même sens mais variation ordinaire)
+        ou <strong>sens contraire</strong>. Les prix à l'import reflètent des contrats signés plusieurs mois plus tôt : un effet peut apparaître tard ou être lissé.</p>
+      <h2>Vérifications automatiques</h2>
+      <ul>
+        <li>À chaque collecte : format de chaque événement, dates réelles et pas dans le futur, au moins une source avec lien sécurisé et date de publication,
+          mots-clés qui correspondent bien à des séries de prix. Un problème déclenche une alerte.</li>
+        <li>Chaque lundi : chaque lien source est testé ; un lien cassé déclenche une alerte.</li>
+        <li>Les textes sont rédigés par nous à partir des sources ; les chiffres cités ont été vérifiés sur la source à la date indiquée.</li>
+      </ul>
+      <p class="muted" id="checks"></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Sources : EIA (via FRED) pour le Brent, NOAA pour l'indice ONI, et la source citée pour chaque événement. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script src="events.js"></script>
+  <script>
+    const RANGES = [["5 ans", 60], ["10 ans", 120], ["Depuis 2002", 0]];
+    let cur = getCurrency(), rangeIdx = 1, type = "", mat = "", chart = null, D, C;
+
+    function filtered() {
+      return D.events.filter(e => (!type || e.type === type) && (!mat || (e.matieres || []).includes(mat)));
+    }
+
+    function renderChart() {
+      if (!chart || !C) return;
+      const months = C.brent ? C.brent.months.filter(m => m >= "2002-01") : (C.oni ? C.oni.months.filter(m => m >= "2002-01") : []);
+      const n = RANGES[rangeIdx][1], x = n ? months.slice(-n) : months;
+      if (C.oni) { const last = C.oni.months[C.oni.months.length - 1]; C.oni.months.forEach(m => { if (m > x[x.length - 1] && m <= last && !x.includes(m)) x.push(m); }); }
+      const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
+      const bpos = C.brent ? new Map(C.brent.months.map((m, k) => [m, k])) : new Map();
+      const barr = C.brent ? (cur === "eur" && C.brent.eur_bbl ? C.brent.eur_bbl : C.brent.usd_bbl) : [];
+      const unit = cur === "eur" && C.brent && C.brent.eur_bbl ? "€/baril" : "$/baril";
+      const opos = C.oni ? new Map(C.oni.months.map((m, k) => [m, k])) : new Map();
+      const evs = filtered().map(e => ({ e, i: EV.locate(x, e.date) })).filter(o => o.i >= 0).sort((a, b) => a.e.date < b.e.date ? -1 : 1);
+      const nums = new Map(evs.map((o, k) => [o.e.id, k + 1]));
+      chart.setOption({
+        animation: false,
+        grid: { left: 56, right: 48, top: 40, bottom: 32 },
+        legend: { top: 0, textStyle: { color: text }, icon: "roundRect" },
+        tooltip: { trigger: "axis", backgroundColor: surface, borderColor: grid, textStyle: { color: text } },
+        xAxis: { type: "category", data: x, axisLabel: { color: text2, formatter: v => fmtPeriod(v) }, axisLine: { lineStyle: { color: grid } }, axisTick: { show: false } },
+        yAxis: [
+          { type: "value", scale: true, name: unit, nameTextStyle: { color: text2 }, axisLabel: { color: text2 }, splitLine: { lineStyle: { color: grid } } },
+          { type: "value", min: -3, max: 3, name: "ONI °C", nameTextStyle: { color: text2 }, axisLabel: { color: text2 }, splitLine: { show: false } },
+        ],
+        series: [
+          { name: `Brent (${unit})`, type: "line", data: x.map(m => bpos.has(m) ? num(barr[bpos.get(m)]) : null), showSymbol: false,
+            lineStyle: { width: 2, color: cssVar("--series-1") }, itemStyle: { color: cssVar("--series-1") },
+            tooltip: { valueFormatter: v => v == null ? "–" : `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v)} ${unit}` },
+            markLine: { symbol: "none", animation: false, data: evs.map(({ e, i }) => ({ xAxis: x[i], eventId: e.id,
+              lineStyle: { color: EV.typeColor(e.type), type: "dashed", width: 1.2 },
+              label: { formatter: String(nums.get(e.id)), color: EV.typeColor(e.type), fontWeight: 600, fontSize: 11, distance: nums.get(e.id) % 2 ? 3 : 14 } })) } },
+          { name: "Indice ONI (°C)", type: "bar", yAxisIndex: 1, barMaxWidth: 6,
+            data: x.map(m => { const v = opos.has(m) ? num(C.oni.values[opos.get(m)]) : null;
+              return v === null ? null : { value: v, itemStyle: { color: EV.rgba(cssVar(v >= 0.5 ? "--series-2" : v <= -0.5 ? "--series-1" : "--text-2"), v >= 0.5 || v <= -0.5 ? 0.75 : 0.3) } }; }),
+            tooltip: { valueFormatter: v => v == null ? "–" : `${v > 0 ? "+" : ""}${new Intl.NumberFormat("fr-FR").format(v)} °C` } },
+        ],
+      }, true);
+      chart.off("click");
+      chart.on("click", p => {
+        if (p.componentType !== "markLine" || !p.data || !p.data.eventId) return;
+        const el = document.getElementById("ev-" + p.data.eventId);
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); }
+      });
+      renderList(nums);
+    }
+
+    function renderList(nums) {
+      const list = filtered();
+      document.getElementById("list").innerHTML = list.length ? list.map(e => EV.item(e, nums ? nums.get(e.id) : null, null)).join("")
+        : `<li class="muted">Aucun événement pour ce filtre.</li>`;
+    }
+
+    function renderTiles() {
+      const a = D.auto_evaluation || {}, tot = (a.confirme || 0) + (a.faible || 0) + (a.contraire || 0);
+      const tiles = [
+        ["Événements suivis", String(D.events.length), `sources vérifiées le ${EV.fmtDate(D.verifie_le)}`],
+        ["Effets annoncés confirmés", tot ? `${a.confirme || 0} / ${tot}` : "–", "variation nette dans le sens annoncé"],
+        ["Effets faibles ou contraires", tot ? `${(a.faible || 0) + (a.contraire || 0)} / ${tot}` : "–", `dont ${a.contraire || 0} en sens contraire`],
+      ];
+      if (C && C.episodes && C.episodes.length) {
+        const last = C.episodes[C.episodes.length - 1];
+        tiles.push([last.en_cours ? "Épisode en cours" : "Dernier épisode", EV.ensoName(last),
+          `depuis ${fmtPeriod(last.debut)}, pic ${last.pic > 0 ? "+" : ""}${new Intl.NumberFormat("fr-FR").format(last.pic)} °C`]);
+      }
+      document.getElementById("tiles").innerHTML = tiles.map(([l, v, s]) =>
+        `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="sub">${esc(s)}</div></div>`).join("");
+    }
+
+    EV.load().then(({ events, context }) => {
+      if (!events) throw new Error("catalogue des événements indisponible");
+      D = events; C = context;
+      renderTiles();
+      const types = Object.entries(D.types || {});
+      const tEl = document.getElementById("types");
+      tEl.innerHTML = `<button type="button" data-t="" aria-pressed="true">Tous</button>` +
+        types.map(([k, l]) => `<button type="button" data-t="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join("");
+      tEl.addEventListener("click", ev => {
+        const b = ev.target.closest("button"); if (!b) return;
+        type = b.dataset.t; tEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderChart(); if (!chart) renderList();
+      });
+      const mats = [...new Set(D.events.flatMap(e => e.matieres || []))].sort();
+      const sel = document.getElementById("mat");
+      sel.insertAdjacentHTML("beforeend", mats.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(""));
+      sel.addEventListener("change", () => { mat = sel.value; renderChart(); if (!chart) renderList(); });
+
+      if (C && C.episodes && C.episodes.length) {
+        document.getElementById("ensoBox").hidden = false;
+        document.getElementById("enso").innerHTML = C.episodes.filter(e => e.fin >= "2000-01").reverse().map(e =>
+          `<tr><td>${e.type === "el-nino" ? "El Niño" : "La Niña"}</td><td>${fmtPeriod(e.debut)}</td><td>${e.en_cours ? "en cours" : fmtPeriod(e.fin)}</td>
+           <td class="num">${e.pic > 0 ? "+" : ""}${new Intl.NumberFormat("fr-FR").format(e.pic)}</td><td>${esc(EV.ensoName(e).replace(/^(El Niño|La Niña) /, ""))}</td></tr>`).join("");
+      }
+      if (C && C.sources) {
+        document.getElementById("ctxSource").innerHTML = "Sources : " + Object.values(C.sources).map(s =>
+          `<a href="${esc(safeUrl(s.url))}" rel="noopener">${esc(s.nom)}</a>`).join(" · ") + ". Le Brent est converti en euros au taux moyen BCE du mois.";
+      }
+      const probs = D.problemes || [];
+      document.getElementById("checks").textContent = probs.length
+        ? `Dernière vérification : ${probs.length} point(s) à revoir dans le catalogue.` : "Dernière vérification du catalogue : aucun problème détecté.";
+
+      const hasCtx = C && (C.brent || C.oni);
+      if (hasCtx && window.echarts) {
+        chart = echarts.init(document.getElementById("ctx"));
+        addEventListener("resize", () => chart.resize());
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderChart);
+      } else {
+        document.getElementById("ctx").closest(".card").innerHTML = `<p class="muted">Les séries de contexte (pétrole, El Niño) seront disponibles après la prochaine collecte.</p>`;
+      }
+      currencyToggle(document.getElementById("cur"), c => { cur = c; renderChart(); });
+      document.querySelectorAll("#cur button").forEach(b => { b.textContent = b.dataset.c === "eur" ? "€ / baril" : "$ / baril"; });
+      const rangeEl = document.getElementById("range");
+      rangeEl.innerHTML = RANGES.map(([l], k) => `<button type="button" data-k="${k}" aria-pressed="${k === rangeIdx}">${l}</button>`).join("");
+      rangeEl.addEventListener("click", ev => {
+        const b = ev.target.closest("button"); if (!b) return;
+        rangeIdx = +b.dataset.k; rangeEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderChart();
+      });
+      if (chart) renderChart(); else renderList();
+    }).catch(e => {
+      document.getElementById("list").innerHTML = `<li class="muted">${esc(e.message)}</li>`;
+    });
+  </script>
+</body>
+</html>

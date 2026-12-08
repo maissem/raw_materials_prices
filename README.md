@@ -13,6 +13,8 @@ en euros et en dollars, avec leur historique.
 | US Census Bureau | Importations des États-Unis par code HTS à 10 chiffres (huiles essentielles détaillées, épices, vanilline), clé `CENSUS_API_KEY` | Mensuelle |
 | UN Comtrade | Exportations des pays producteurs (Madagascar, Indonésie, Bulgarie, Guatemala, Inde, Brésil…), prix moyen FOB, codes SH6 ; clés `FIRST_COMTRADE_API_KEY` puis `SECONDARY_COMTRADE_API_KEY` | Mensuelle ou annuelle |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
+| EIA (via FRED, série MCOILBRENTEU) | Prix spot du pétrole Brent, $/baril | Mensuelle |
+| NOAA Climate Prediction Center | Indice ONI d'El Niño / La Niña, épisodes calculés selon la définition NOAA | Mensuelle |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
 
@@ -24,6 +26,10 @@ collect/          scripts Python de collecte
   eurostat.py     importations UE (API Comext)
   spices_board.py enchères de cardamome
   ecb.py          taux de change BCE
+  context.py      Brent et indice ONI (El Niño / La Niña)
+  events.py       catalogue des événements datés et sourcés (à compléter à la main)
+  build_events.py relie les événements aux séries et mesure la variation des prix qui a suivi
+  check_events.py vérifie le catalogue (format, dates, mots-clés, liens) : python collect/check_events.py --liens
   run.py          lance tout et écrit site/data/*.json
 data/             données brutes conservées (CSV, versionnées)
 site/             site statique (HTML, CSS, JS, graphiques ECharts)
@@ -62,3 +68,11 @@ existe ; sans lui, la collecte continue d'écrire les fichiers CSV de `data/`.
   En local : `DATABASE_URL=postgresql://… python collect/migrate_csv.py` (sans `DATABASE_URL` : fichier `data/prix.sqlite`).
   Le script peut être relancé sans créer de doublons.
 - Le site reste statique : la collecte écrit dans la base, puis génère les fichiers JSON de `site/data/`.
+
+## Événements
+
+Le catalogue `collect/events.py` liste les événements (politique, climat, transport maritime, pétrole, droits de douane)
+avec leur date et au moins une source. À chaque collecte, `build_events.py` écrit `site/data/events.json`
+(événements, séries concernées, variation des prix 6 mois après comparée aux 3 mois avant) et `site/data/contexte.json`
+(Brent, indice ONI, épisodes El Niño / La Niña). Les graphiques affichent les événements en traits pointillés numérotés ;
+la page `evenements.html` les rassemble. Tests : `python -m unittest discover tests`.

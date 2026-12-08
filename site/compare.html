@@ -12,7 +12,7 @@
 <body>
   <header class="site"><div class="wrap">
     <a class="brand" href="./">Prix des matières de parfumerie</a>
-    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="methodologie.html">Méthode et sources</a></nav>
   </div></header>
 
   <main class="wrap">
@@ -26,10 +26,17 @@
       <div class="seg" id="range" role="group" aria-label="Période"></div>
     </div>
 
+    <div class="ev-controls" id="evControls" role="group" aria-label="Afficher sur le graphique"></div>
     <div class="card">
       <div id="priceTitle" class="muted"></div>
       <div class="chart" id="price" role="img" aria-label="Prix selon chaque source"></div>
     </div>
+
+    <section id="eventsBox" hidden>
+      <h2>Événements sur la période</h2>
+      <p class="muted">Les numéros correspondent aux traits pointillés du graphique.</p>
+      <div id="events"></div>
+    </section>
 
     <h2>Dernières valeurs par source</h2>
     <div class="table-wrap"><table>
@@ -43,6 +50,7 @@
   <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
+  <script src="events.js"></script>
   <script>
     const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
@@ -104,6 +112,11 @@
           lineStyle: { width: 2, color: cssVar(SERIES_VARS[k]) }, itemStyle: { color: cssVar(SERIES_VARS[k]) } })),
       }, true);
       document.getElementById("priceTitle").textContent = `Prix en ${cur === "eur" ? "€/kg" : "$/kg"}, moyenne mensuelle`;
+      if (EV.data) {
+        const ids = sources.map(s => s.id), x = months.slice(start);
+        document.getElementById("eventsBox").hidden = false;
+        EV.renderList(document.getElementById("events"), EV.decorate(chart, { periods: x, ids, cur }), ids);
+      }
     }
 
     function renderTable() {
@@ -158,6 +171,8 @@
         downloadCSV(`comparaison-${id}.csv`, header, rows);
       });
       renderAll();
+      EV.controls(document.getElementById("evControls"), renderChart);
+      EV.load().then(renderChart);
     }).catch(e => {
       document.getElementById("title").textContent = "Comparaison introuvable";
       document.getElementById("rows").innerHTML = `<tr><td colspan="6">${esc(e.message)}</td></tr>`;

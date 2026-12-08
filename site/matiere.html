@@ -12,7 +12,7 @@
 <body>
   <header class="site"><div class="wrap">
     <a class="brand" href="./">Prix des matières de parfumerie</a>
-    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="methodologie.html">Méthode et sources</a></nav>
   </div></header>
 
   <main class="wrap">
@@ -28,6 +28,7 @@
       <div class="seg" id="range" role="group" aria-label="Période"></div>
     </div>
 
+    <div class="ev-controls" id="evControls" role="group" aria-label="Afficher sur le graphique"></div>
     <div class="card">
       <div id="priceTitle" class="muted"></div>
       <div class="chart" id="price" role="img" aria-label="Évolution du prix"></div>
@@ -36,6 +37,12 @@
       <div id="qtyTitle" class="muted"></div>
       <div class="chart small" id="qty" role="img" aria-label="Volumes"></div>
     </div>
+
+    <section id="eventsBox" hidden>
+      <h2>Événements sur la période</h2>
+      <p class="muted">Les numéros correspondent aux traits pointillés du graphique. Cliquez sur un trait pour retrouver l'événement.</p>
+      <div id="events"></div>
+    </section>
 
     <section id="originsBox" hidden>
       <h2 id="originsTitle">Principaux pays d'origine</h2>
@@ -62,6 +69,7 @@
   <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
+  <script src="events.js"></script>
   <script>
     const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
@@ -145,6 +153,10 @@
         series,
       }, true);
       document.getElementById("priceTitle").textContent = `Prix en ${unit}`;
+      if (EV.data) {
+        document.getElementById("eventsBox").hidden = false;
+        EV.renderList(document.getElementById("events"), EV.decorate(priceChart, { periods: x, ids: [id], cur }), [id]);
+      }
       if (!hasQty) return;
       qtyChart.setOption({
         animation: false,
@@ -230,6 +242,8 @@
         downloadCSV(`${id}.csv`, header, rows);
       });
       renderAll();
+      EV.controls(document.getElementById("evControls"), renderCharts);
+      EV.load().then(renderCharts);
       addEventListener("resize", () => { if (priceChart) { priceChart.resize(); qtyChart.resize(); } });
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderCharts);
     }).catch(e => {

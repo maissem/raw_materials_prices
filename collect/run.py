@@ -13,7 +13,10 @@ from pathlib import Path
 
 import pandas as pd
 
+import build_events
 import census
+import check_events
+import context
 import comtrade
 import ecb
 import eurostat
@@ -21,6 +24,7 @@ import spices_board
 import spices_market
 import store
 from migrate_csv import SOURCES, series_rows
+from events import EVENTS
 from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -365,12 +369,45 @@ def _late(row: dict, today: dt.date) -> bool:
     return False
 
 
+EVENT_PROBLEMS: list[str] = []  # catalogue d'événements : format, dates, liens
+
+
+def _context_series(name: str, fetch, previous_key: str) -> pd.Series | None:
+    """Télécharge une série de contexte ; en cas d'échec, reprend la dernière version publiée."""
+    try:
+        s = fetch()
+        store.save_context(name, s)
+        return s
+    except Exception as exc:
+        print(f"  {name} : échec, on garde les données précédentes :", exc)
+        FAILURES.append(f"{name} : {exc}")
+        prev = OUT / "contexte.json"
+        if prev.exists():
+            d = json.loads(prev.read_text(encoding="utf-8")).get(previous_key)
+            if d:
+                return pd.Series(d["usd_bbl"] if "usd_bbl" in d else d["values"], index=d["months"], dtype="float64")
+        return None
+
+
+def build_context_and_events(index: list[dict], usd_m: pd.Series) -> None:
+    print("Contexte : Brent (EIA via FRED) et indice ONI (NOAA)")
+    brent = _context_series("brent", context.fetch_brent, "brent")
+    oni = _context_series("enso-oni", context.fetch_oni, "oni")
+    EVENT_PROBLEMS.extend(build_events.build(OUT, index, brent, oni, usd_m))
+    store.sync_events(EVENTS)
+    if dt.date.today().weekday() == 0:  # liens des sources vérifiés une fois par semaine (lundi)
+        EVENT_PROBLEMS.extend(check_events.check_links(EVENTS))
+    print(f"Événements : {len(EVENTS)}, problèmes : {len(EVENT_PROBLEMS)}")
+
+
 def _write_alerts(index: list[dict]) -> None:
     today = dt.date.today()
     late = [r for r in index if r.get("late") and not r.get("hidden")]
     lines = []
     if FAILURES:
         lines += ["## Sources en échec pendant la collecte", ""] + [f"- {f}" for f in FAILURES] + [""]
+    if EVENT_PROBLEMS:
+        lines += ["## Catalogue d'événements à revoir (collect/events.py)", ""] + [f"- {p}" for p in EVENT_PROBLEMS] + [""]
     if late:
         lines += ["## Séries en retard sur le délai habituel de leur source", ""] + \
                  [f"- {r['id']} : dernière donnée {r['last_period']} ({r['source']})" for r in late] + [""]
@@ -546,6 +583,8 @@ def main() -> None:
     today = dt.date.today()
     for r in index:
         r["late"] = _late(r, today)
+    if not args.only:
+        build_context_and_events(index, usd_m)
     _write_alerts(index)
 
     _write("index.json", {
