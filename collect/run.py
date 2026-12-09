@@ -14,14 +14,17 @@ from pathlib import Path
 import pandas as pd
 
 import census
+import comexstat
 import comtrade
 import ecb
 import eurostat
+import hmrc
 import spices_board
 import spices_market
 import store
+import verify
 from migrate_csv import SOURCES, series_rows
-from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
+from materials import BRAZIL, BRAZIL_CATEGORY, BRAZIL_NOTE, PORT_CATEGORY, PORTS, COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -116,6 +119,91 @@ def build_material(m: dict, usd_per_eur: pd.Series) -> dict:
     }
 
 
+SOURCE_HMRC = {
+    "name": "HM Revenue & Customs, Overseas Trade Statistics",
+    "url": "https://www.uktradeinfo.com/trade-data/",
+    "kind": "Prix moyen à l'import",
+}
+SOURCE_COMEXSTAT = {
+    "name": "Comex Stat (MDIC, Brésil)",
+    "url": "https://comexstat.mdic.gov.br/",
+    "kind": "Prix moyen à l'export",
+}
+
+
+def _by_partner(df: pd.DataFrame, months: list[str], usd_per_eur: pd.Series, value_col: str, labels, exclude=(),
+                iso_only: bool = False) -> list[dict]:
+    """Principaux partenaires sur les 24 derniers mois, avec leur prix mensuel."""
+    prices = _unit_prices if value_col == "value_eur" else _us_prices
+    keep = (df["partner"].str.len() == 2) if iso_only else (df["partner"] != "-")
+    recent = df[(df["month"] >= months[-24 if len(months) >= 24 else 0]) & keep & (~df["partner"].isin(exclude))]
+    by_value = recent.groupby("partner")[value_col].sum().sort_values(ascending=False)
+    tot = by_value.sum()
+    return [{"code": code, "label": labels(code), "share": round(v / tot, 4) if tot else None,
+             **prices(df[df["partner"] == code], months, usd_per_eur)}
+            for code, v in by_value.head(TOP_ORIGINS).items()]
+
+
+def build_port(m: dict, port: dict, usd_per_eur: pd.Series, gbp_per_eur: pd.Series) -> dict:
+    """Une matière vue par les douanes d'un pays-port (Pays-Bas, Espagne : Eurostat ; Royaume-Uni : HMRC)."""
+    sid = f"{port['id']}-{m['id']}"
+    if port["source"] == "eurostat":
+        df = eurostat.fetch_material(m["codes"], reporter=port["reporter"])
+        store.save_customs(sid, "eurostat", df, "value_eur")
+        total_code, source, exclude = eurostat.EXTRA_EU, SOURCE_EUROSTAT, eurostat.EU27
+        labels = lambda c: eurostat.PARTNER_LABELS.get(c, c)
+    else:
+        df = hmrc.fetch_material(m["codes"])
+        if df.empty:
+            return {}
+        store.save_customs(sid, "hmrc", df, "value_gbp")
+        # livres → euros au taux moyen du mois (BCE)
+        df = df.assign(value_eur=df["value_gbp"] / df["month"].map(gbp_per_eur))
+        total_code, source, exclude = hmrc.TOTAL, SOURCE_HMRC, ()
+        names = df.drop_duplicates("partner").set_index("partner")["label"]
+        labels = lambda c: eurostat.PARTNER_LABELS.get(c, names.get(c, c))
+    RAW_FRAMES[sid] = df
+    total = df[(df["partner"] == total_code) & (df["qty_kg"] > 0)]
+    months = [mo for mo in sorted(total["month"].unique()) if mo in usd_per_eur.index and mo in gbp_per_eur.index]
+    if not months:
+        return {}
+    return {
+        "id": sid, "name": f"{m['name']} : importations {port['of']}",
+        "category": PORT_CATEGORY, "codes": m["codes"], "note": port["note"], "level": 3, "source": source,
+        "source_label": f"Importations : {port['name']}" + (" (HMRC)" if port["source"] == "hmrc" else " (Eurostat)"),
+        "frequency": "mensuelle", "months": months, "total": _unit_prices(total, months, usd_per_eur),
+        "origins": _by_partner(df, months, usd_per_eur, "value_eur", labels, exclude, iso_only=port["source"] == "eurostat"),
+    }
+
+
+def build_brazil(m: dict, usd_per_eur: pd.Series) -> dict:
+    """Exportations (ou importations) du Brésil d'après Comex Stat, en dollars FOB."""
+    df = comexstat.fetch(m["flow"], m["codes"])
+    if df.empty:
+        return {}
+    store.save_customs(m["id"], "comexstat", df, "value_usd")
+    RAW_FRAMES[m["id"]] = df
+    note = (m["note"] + " " + BRAZIL_NOTE) if m.get("note") else BRAZIL_NOTE
+    base = {"id": m["id"], "name": m["name"], "category": BRAZIL_CATEGORY, "codes": m["codes"], "note": note,
+            "level": 5, "source": SOURCE_COMEXSTAT, "source_label": "Exportations du Brésil (Comex Stat, douanes brésiliennes)"}
+    if m["freq"] == "A":
+        y = df.assign(year=df["month"].str[:4])
+        y = y[y["partner"] == comexstat.TOTAL].groupby("year", as_index=False)[["value_usd", "qty_kg"]].sum()
+        y = y[(y["qty_kg"] >= MIN_QTY_KG) & (y["year"] < str(dt.date.today().year))]
+        rate = usd_per_eur.groupby(usd_per_eur.index.str[:4]).mean().reindex(y["year"]).values
+        usd = (y["value_usd"] / y["qty_kg"]).values
+        return {**base, "frequency": "annuelle", "months": y["year"].tolist(),
+                "total": {"eur_kg": _clean(list(usd / rate)), "usd_kg": _clean(list(usd)), "qty_kg": _clean(y["qty_kg"].tolist())},
+                "origins": []}
+    total = df[(df["partner"] == comexstat.TOTAL) & (df["qty_kg"] > 0)]
+    months = [mo for mo in sorted(total["month"].unique()) if mo in usd_per_eur.index]
+    if not months:
+        return {}
+    names = df.drop_duplicates("partner").set_index("partner")["label"]
+    return {**base, "frequency": "mensuelle", "months": months, "total": _us_prices(total, months, usd_per_eur),
+            "origins": _by_partner(df, months, usd_per_eur, "value_usd", lambda c: names.get(c, c)), "buyers": True}
+
+
 def build_cardamom_auctions(pages: int, inr_per_eur: pd.Series, usd_per_eur: pd.Series) -> dict:
     auctions = store.save_and_load_auctions(spices_board.fetch_pages(1, pages))
 
@@ -189,8 +277,12 @@ def build_comtrade(m: dict, usd_per_eur_m: pd.Series) -> dict | None:
     """Prix moyen à l'export d'un pays producteur ; seules les deux dernières années sont retéléchargées."""
     old = store.load_comtrade(m["id"])
     this_year = dt.date.today().year
+    plen = 4 if m["freq"] == "A" else 7  # AAAA ou AAAA-MM
+    if not old.empty:  # série passée d'annuelle à mensuelle (ou l'inverse) : on retélécharge tout l'historique
+        old = old[old["period"].astype(str).str.len() == plen]
     first = COMTRADE_FIRST_YEAR if old.empty else max(COMTRADE_FIRST_YEAR, this_year - (3 if m["freq"] == "A" else 1))
     df = store.save_comtrade(m["id"], comtrade.fetch(m["reporter"], m["codes"], m["freq"], first))
+    df = df[df["period"].astype(str).str.len() == plen]
     df = df[(pd.to_numeric(df["qty_kg"], errors="coerce") >= MIN_QTY_KG)]
     if df.empty:
         return None
@@ -389,6 +481,8 @@ def main() -> None:
     args = parser.parse_args()
 
     usd_m = ecb.rates("USD", "M")
+    gbp_m = ecb.rates("GBP", "M")
+    store.save_fx("GBP", "M", gbp_m)
     usd_d = ecb.rates("USD", "D", "2015-01-01")
     inr_d = ecb.rates("INR", "D", "2015-01-01")
     store.save_fx("USD", "M", usd_m)
@@ -417,6 +511,26 @@ def main() -> None:
             "change_12": _change(t["eur_kg"], 12),
             "spark": t["eur_kg"][-36:],
         })
+
+    # Pays-ports : Pays-Bas, Espagne (Eurostat) et Royaume-Uni (HMRC). Après Eurostat, dont on reprend les noms de pays.
+    for port in PORTS:
+        for m in MATERIALS:
+            sid = f"{port['id']}-{m['id']}"
+            if args.only and args.only not in (sid, f"{port['id']}-*"):
+                continue
+            print("Pays-port :", sid)
+            try:
+                data = build_port(m, port, usd_m, gbp_m)
+            except Exception as exc:  # une source en panne ne bloque pas les autres
+                print("  échec, on garde les données précédentes :", exc)
+                FAILURES.append(f"{sid} : {exc}")
+                prev = OUT / f"{sid}.json"
+                data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
+            else:
+                if data:
+                    _write(f"{sid}.json", data)
+            if data:
+                index.append({**_index_row(data), "hidden": True})  # visibles dans les comparaisons par pays-port
 
     if census._key() and (not args.only or args.only.startswith("us-")):
         try:
@@ -489,6 +603,27 @@ def main() -> None:
                                spark=data["total"]["eur_kg"][-12:])
                 index.append(row)
 
+    if not args.only or args.only.startswith("bresil-"):
+        for m in BRAZIL:
+            if args.only and m["id"] != args.only:
+                continue
+            print("Comex Stat :", m["id"])
+            try:
+                data = build_brazil(m, usd_m)
+                if data:
+                    _write(f"{m['id']}.json", data)
+            except Exception as exc:
+                print("  échec, on garde les données précédentes :", exc)
+                FAILURES.append(f"{m['id']} : {exc}")
+                prev = OUT / f"{m['id']}.json"
+                data = json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else None
+            if data:
+                row = {**_index_row(data), "level": 5}
+                if data["frequency"] == "annuelle":
+                    row.update(frequency="annuelle", change_1=_change(data["total"]["eur_kg"], 1), change_12=None,
+                               spark=data["total"]["eur_kg"][-12:])
+                index.append(row)
+
     if not args.only or args.only.startswith("miroir-"):
         for o in ORIGINS:
             if args.only and f"miroir-{o['id']}" != args.only:
@@ -546,6 +681,11 @@ def main() -> None:
     today = dt.date.today()
     for r in index:
         r["late"] = _late(r, today)
+    if not args.only:
+        try:
+            FAILURES.extend("contrôle de cohérence en échec : " + f for f in verify.failures(verify.run()))
+        except Exception as exc:
+            FAILURES.append(f"contrôles de cohérence : {exc}")
     _write_alerts(index)
 
     _write("index.json", {

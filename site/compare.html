@@ -37,19 +37,25 @@
       <tbody id="rows"></tbody>
     </table></div>
     <p><button type="button" class="btn" id="csv">Télécharger les données (CSV)</button></p>
+    <section id="checksBox" hidden>
+      <h2>Contrôles de cohérence</h2>
+      <ul id="checks"></ul>
+      <p class="muted"><a href="methodologie.html">Comment ces contrôles sont faits</a></p>
+    </section>
     <p class="muted">« Écart » compare la moyenne des 12 derniers mois communs à toutes les sources avec celle de la première ligne. Les prix quotidiens sont ramenés à une moyenne mensuelle, pondérée par les quantités vendues pour les enchères.</p>
   </main>
 
-  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
     const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];
-    const SERIES_VARS = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6"];
+    const SERIES_VARS = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
     let cur = getCurrency(), rangeIdx = 2, months = [], sources = [], chart = null;
 
     function sourceLabel(d) {
+      if (d.source_label) return d.source_label;
       if (d.days && !d.qty_kg) return "Marché de Cochin, Inde (Spices Board)";
       if (d.days) return "Enchères en Inde (Spices Board)";
       if (d.id.startsWith("us-") && d.category === "Prix par pays d'origine") return "Importations des États-Unis depuis ce pays (US Census)";
@@ -158,6 +164,13 @@
         downloadCSV(`comparaison-${id}.csv`, header, rows);
       });
       renderAll();
+      loadJSON("data/verifications.json").then(v => {
+        const mine = (v.checks || []).filter(x => x.series.every(s => ids.includes(s)));
+        if (!mine.length) return;
+        document.getElementById("checksBox").hidden = false;
+        document.getElementById("checks").innerHTML = mine.map(x => `<li>${x.status === "ok" ? "✓ Cohérent" : x.kind === "pays-port" ? "⚠ Marché différent" : "⚠ Écart anormal"} :
+          ${esc(x.label)} (rapport ${x.ratio.toLocaleString("fr-FR")}, attendu ${x.expected[0].toLocaleString("fr-FR")} à ${x.expected[1].toLocaleString("fr-FR")})</li>`).join("");
+      }).catch(() => {});
     }).catch(e => {
       document.getElementById("title").textContent = "Comparaison introuvable";
       document.getElementById("rows").innerHTML = `<tr><td colspan="6">${esc(e.message)}</td></tr>`;

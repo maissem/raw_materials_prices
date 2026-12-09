@@ -40,10 +40,13 @@
       <h2>Comparer les sources</h2>
       <p class="muted">Le même produit selon plusieurs sources (importations de l'UE et des États-Unis, marchés indiens), sur un seul graphique.</p>
       <p class="chips" id="cmp"></p>
+      <h3>Prix à l'import par pays-port</h3>
+      <p class="muted">Union européenne, Pays-Bas (Rotterdam), Espagne, Royaume-Uni et États-Unis sur un même graphique.</p>
+      <p class="chips" id="cmpPorts"></p>
     </section>
   </main>
 
-  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
@@ -77,7 +80,9 @@
       const cmp = (d.comparisons || []).filter(c => safeId(c.id));
       if (cmp.length) {
         document.getElementById("cmpBox").hidden = false;
-        document.getElementById("cmp").innerHTML = cmp.map(c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name)}</a>`).join("");
+        const chip = c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name.replace(" par pays-port", ""))}</a>`;
+        document.getElementById("cmp").innerHTML = cmp.filter(c => !c.id.endsWith("-ports")).map(chip).join("");
+        document.getElementById("cmpPorts").innerHTML = cmp.filter(c => c.id.endsWith("-ports")).map(chip).join("");
       }
       currencyToggle(document.getElementById("cur"), render);
       render(getCurrency());

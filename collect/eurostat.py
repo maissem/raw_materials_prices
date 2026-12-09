@@ -35,10 +35,10 @@ def _jsonstat_to_frame(d: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=[*ids, "value"])
 
 
-def fetch_code(code: str, retries: int = 3) -> pd.DataFrame:
-    """Valeur (EUR) et quantité (kg) importées par l'UE pour un code, tous pays d'origine, par mois."""
+def fetch_code(code: str, retries: int = 3, reporter: str = REPORTER) -> pd.DataFrame:
+    """Valeur (EUR) et quantité (kg) importées par l'UE (ou un pays membre) pour un code, tous pays d'origine, par mois."""
     params = [
-        ("reporter", REPORTER),
+        ("reporter", reporter),
         ("product", code),
         ("flow", "1"),  # 1 = importations
         ("indicators", "VALUE_IN_EUROS"),
@@ -67,7 +67,7 @@ def fetch_code(code: str, retries: int = 3) -> pd.DataFrame:
     return wide[["partner", "month", "value_eur", "qty_kg"]].fillna(0)
 
 
-def fetch_material(codes: list[str]) -> pd.DataFrame:
-    frames = [fetch_code(c) for c in codes]
+def fetch_material(codes: list[str], reporter: str = REPORTER) -> pd.DataFrame:
+    frames = [fetch_code(c, reporter=reporter) for c in codes]
     df = pd.concat(frames, ignore_index=True)
     return df.groupby(["partner", "month"], as_index=False)[["value_eur", "qty_kg"]].sum()
