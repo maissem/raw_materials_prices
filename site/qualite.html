@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiabilité des prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+  <main class="wrap prose">
+    <h1>Fiabilité des prix</h1>
+    <p class="lead">Chaque série est contrôlée à chaque mise à jour. Un prix impossible n'est jamais effacé en silence : il est retiré de la courbe, affiché à part et expliqué.</p>
+    <h2>Les contrôles</h2>
+    <ol>
+      <li><strong>Borne de plausibilité du produit.</strong> Chaque série est rattachée à un produit (beurre d'iris, huile de rose, gousses de vanille…) qui a une borne basse et une borne haute, déduites du rendement et du prix de la matière première.
+        Exemple : il faut au moins 25 kg de rhizome séché pour faire 1 kg du moins concentré des extraits d'iris ; une « huile d'iris » déclarée à 2 $/kg ne peut donc pas être de l'iris. Le point est écarté.</li>
+      <li><strong>Moyenne corrigée</strong> pour les codes douaniers qui mélangent des produits : la moyenne est recalculée sans les pays d'origine dont le prix est impossible ce mois-là. La moyenne brute reste visible en pointillés.</li>
+      <li><strong>Fourchette du marché.</strong> Un prix loin de la fourchette datée et sourcée (moins de la moitié ou plus d'une fois et demie) est signalé, mais conservé : une moyenne en douane mélange les qualités.</li>
+      <li><strong>Saut statistique.</strong> Un prix très éloigné de la médiane des périodes voisines (plus de 4 écarts absolus médians et plus de 60 %) est signalé ; s'il porte en plus sur un volume 5 fois plus faible que d'habitude, il est écarté.</li>
+      <li><strong>Rareté et concentration.</strong> Pour une matière rare ou produite surtout par un seul pays (vanille de Madagascar, patchouli d'Indonésie, iris), les flambées sont souvent réelles : les seuils statistiques sont élargis de 50 % par critère.</li>
+      <li><strong>Accord entre sources.</strong> Quand plusieurs sources couvrent le même produit, une série plus de 3 fois au-dessus ou en dessous des autres perd des points.</li>
+    </ol>
+    <p>Le score part de 90 pour une enchère officielle, 75 pour un prix de marché relevé, 70 pour un prix moyen à l'import et 65 pour un prix moyen à l'export, puis perd des points pour chaque problème (mélange de produits, dispersion entre origines, instabilité, petits volumes, points écartés, données en retard). Confiance élevée : 75 et plus ; moyenne : 55 à 74 ; faible : 35 à 54 ; très faible : moins de 35.</p>
+    <h2>Auto-évaluation</h2>
+    <p class="muted">Vérifications qui doivent toujours être vraies après le traitement. Un échec déclenche une alerte de collecte.</p>
+    <ul id="checks"><li class="muted">Chargement…</li></ul>
+    <h2>Toutes les séries, de la moins fiable à la plus fiable</h2>
+    <p id="summary" class="muted"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Série</th><th>Confiance</th><th class="num">Écartés</th><th class="num">Signalés</th><th class="hide-sm">Principale raison</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </main>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <script src="app.js"></script>
+  <script>
+    loadJSON("data/qualite.json").then(r => {
+      document.getElementById("checks").innerHTML = r.checks.map(c => `<li>${c.ok ? "✅" : "❌"} ${esc(c.name)} <span class="muted">(${esc(c.detail)})</span></li>`).join("");
+      document.getElementById("summary").textContent = Object.entries(r.summary).map(([g, n]) => `${n} série${n > 1 ? "s" : ""} en confiance ${g}`).join(" · ")
+        + ` · contrôle du ${new Date(r.generated_at).toLocaleDateString("fr-FR")}`;
+      document.getElementById("rows").innerHTML = r.series.filter(s => safeId(s.id)).map(s => {
+        const main = s.reasons.length ? s.reasons.reduce((a, b) => (b.impact < a.impact ? b : a)).text : "";
+        return `<tr><td><a href="matiere.html?id=${s.id}">${esc(s.name)}</a></td><td>${confBadge(s, true)}</td>
+          <td class="num">${num(s.masked) ?? ""}</td><td class="num">${num(s.flagged) ?? ""}</td><td class="hide-sm muted">${esc(main)}${s.correction ? " Moyenne corrigée." : ""}</td></tr>`;
+      }).join("");
+    }).catch(e => { document.getElementById("checks").innerHTML = `<li>Impossible de charger le rapport (${esc(e.message)}).</li>`; });
+  </script>
+</body>
+</html>

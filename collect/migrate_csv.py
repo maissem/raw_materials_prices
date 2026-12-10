@@ -34,6 +34,10 @@ SOURCES = [
     {"id": "comexstat", "name": "Comex Stat (MDIC, Brésil)", "url": "https://comexstat.mdic.gov.br/",
      "licence": "Données publiques du gouvernement brésilien, réutilisation avec mention de la source"},
     {"id": "ecb", "name": "Banque centrale européenne", "url": "https://data.ecb.europa.eu/", "licence": "Réutilisation libre avec mention"},
+    {"id": "eia", "name": "U.S. Energy Information Administration (via FRED)", "url": "https://fred.stlouisfed.org/series/MCOILBRENTEU",
+     "licence": "Domaine public (EIA)"},
+    {"id": "noaa", "name": "NOAA, Climate Prediction Center", "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+     "licence": "Domaine public"},
 ]
 TOTAL = {"EXT_EU27_2020": "", "-": ""}  # total des origines hors zone déclarante → partenaire ""
 
@@ -82,6 +86,13 @@ def series_rows() -> list[dict]:
         rows.append({"id": f"miroir-{o['id']}", "name": o["name"] + " : tous pays acheteurs", "category": ORIGIN_CATEGORY,
                      "source_id": "comtrade", "kind": "import", "reporter": "WORLD", "codes": ",".join(o["codes"]),
                      "frequency": "M", "currency": "USD", "level": 3, "note": None, "active": True})
+    rows.append({"id": "brent", "name": "Pétrole Brent (prix spot mensuel)", "category": "Contexte", "source_id": "eia",
+                 "kind": "context", "reporter": "WORLD", "codes": None, "frequency": "M", "currency": "USD",
+                 "level": 0, "note": "Dollars par baril", "active": True})
+    rows.append({"id": "enso-oni", "name": "Indice El Niño / La Niña (ONI)", "category": "Contexte", "source_id": "noaa",
+                 "kind": "context", "reporter": "WORLD", "codes": None, "frequency": "M", "currency": "",
+                 "level": 0, "note": "Anomalie de température en °C, moyenne sur 3 mois centrée sur le mois indiqué",
+                 "active": True})
     return rows
 
 

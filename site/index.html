@@ -12,7 +12,7 @@
 <body>
   <header class="site"><div class="wrap">
     <a class="brand" href="./">Prix des matières de parfumerie</a>
-    <nav><a href="./">Prix</a><a href="methodologie.html">Méthode et sources</a></nav>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
   </div></header>
 
   <main class="wrap">
@@ -28,12 +28,13 @@
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>Matière</th><th class="hide-sm">Type de prix</th><th class="num">Dernier prix</th>
+          <th>Matière</th><th class="hide-sm">Type de prix</th><th class="hide-sm">Fiabilité</th><th class="num">Dernier prix</th>
           <th class="hide-sm">Période</th><th class="num">1 période</th><th class="num">12 mois</th><th class="hide-sm">Tendance</th>
         </tr></thead>
-        <tbody id="rows"><tr><td colspan="7" class="muted">Chargement…</td></tr></tbody>
+        <tbody id="rows"><tr><td colspan="8" class="muted">Chargement…</td></tr></tbody>
       </table>
     </div>
+    <p class="muted">La colonne « Fiabilité » résume les contrôles de plausibilité de chaque série (prix impossibles écartés, mélange de produits sous un même code, écarts entre sources) : <a href="qualite.html">voir le rapport</a>. Les <a href="references.html">prix de référence</a> donnent les fourchettes du marché par forme de produit (par exemple rhizome, beurre et absolue d'iris).</p>
     <p class="muted">« 1 période » compare au jour d'enchère précédent (cardamome) ou au mois précédent (douanes). La tendance montre les 36 derniers mois, ou les 60 derniers jours d'enchères.</p>
 
     <section id="cmpBox" hidden>
@@ -56,7 +57,7 @@
       for (const m of data.materials) if (!m.hidden) (groups[m.category] ||= []).push(m);
       let html = "";
       for (const [cat, items] of Object.entries(groups)) {
-        html += `<tr class="cat"><td colspan="7">${esc(cat)}</td></tr>`;
+        html += `<tr class="cat"><td colspan="8">${esc(cat)}</td></tr>`;
         for (const m of items) {
           if (!safeId(m.id)) continue;
           const page = `matiere.html?id=${m.id}`;
@@ -64,8 +65,9 @@
           html += `<tr>
             <td><a href="${page}">${esc(m.name)}</a></td>
             <td class="hide-sm">${badge(m.level)}</td>
+            <td class="hide-sm">${confBadge(m.quality)}${m.quality && m.quality.corrected ? ' <span class="muted" title="Moyenne recalculée sans les déclarations à un prix impossible pour ce produit">corrigé</span>' : ""}</td>
             <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
-            <td class="hide-sm muted">${fmtPeriod(m.last_period)}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
+            <td class="hide-sm muted">${fmtPeriod(m.price_period || m.last_period)}${m.price_period && m.price_period !== m.last_period ? ` <span title="Pas de prix plausible depuis : périodes écartées ou volumes trop faibles. Dernière donnée de la source : ${esc(fmtPeriod(m.last_period))}.">ⓘ</span>` : ""}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
             <td class="num ${pctClass(m.change_1)}">${fmtPct(m.change_1)}</td>
             <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
             <td class="hide-sm">${sparkline(spark)}</td></tr>`;
@@ -87,7 +89,7 @@
       currencyToggle(document.getElementById("cur"), render);
       render(getCurrency());
     }).catch(e => {
-      document.getElementById("rows").innerHTML = `<tr><td colspan="7">Impossible de charger les données (${esc(e.message)}).</td></tr>`;
+      document.getElementById("rows").innerHTML = `<tr><td colspan="8">Impossible de charger les données (${esc(e.message)}).</td></tr>`;
     });
   </script>
 </body>
