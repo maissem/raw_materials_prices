@@ -230,6 +230,8 @@ _SIMPLE = {
     "cedre": ("Huile de bois de cèdre", [3, 400]), "citronnelle": ("Huile de citronnelle", [3, 80]),
     "girofle-huile": ("Huile de clou de girofle", [4, 120]), "muscade-huile": ("Huile de muscade", [10, 250]),
     "huiles-diverses": ("Huiles essentielles diverses", [3, 30000]),
+    "menthol": ("Menthol (naturel ou de synthèse)", [3, 150]), "lime-huile": ("Huile de lime (citron vert)", [5, 300]),
+    "eucalyptus-huile": ("Huile d'eucalyptus", [2, 100]), "bois-de-rose-huile": ("Huile de bois de rose", [30, 3000]),
 }
 for _k, (_n, _b) in _SIMPLE.items():
     PRODUCTS.setdefault(_k, {"name": _n, "family": _k, "form": "", "bounds": _b, "ranges": [],
@@ -287,6 +289,20 @@ SERIES = {
     "us-petitgrain": {"product": "petitgrain"}, "us-romarin": {"product": "romarin"}, "us-cedre": {"product": "cedre"},
     "us-citronnelle": {"product": "citronnelle"}, "us-girofle": {"product": "girofle-huile"}, "us-muscade": {"product": "muscade-huile"},
 }
+
+SERIES.update({
+    "menthol": {"product": "menthol"}, "us-menthol": {"product": "menthol"},
+    "export-menthol-inde": {"product": "menthol"}, "export-menthol-chine": {"product": "menthol"},
+    "export-vanille-indonesie": {"product": "vanille-gousses"},
+    "export-huiles-chine": {"product": "huiles-diverses", "mixed": True},
+    "bresil-orange": {"product": "orange-huile"}, "bresil-lime": {"product": "lime-huile"},
+    "bresil-eucalyptus": {"product": "eucalyptus-huile"}, "bresil-bois-de-rose": {"product": "bois-de-rose-huile"},
+})
+# Pays-ports (Pays-Bas, Espagne, Royaume-Uni) : même produit que la série de l'UE pour la même matière.
+for _p in ("nl", "es", "uk"):
+    for _m in ("vanille", "vanilline", "orange", "citron", "rose", "menthe-poivree", "menthes", "girofle-ylang",
+               "resinoides", "cardamome", "girofle", "muscade", "macis", "menthol"):
+        SERIES[f"{_p}-{_m}"] = {k: v for k, v in SERIES[_m].items() if k != "origins"}
 
 # Séries qui gagnent à être recalculées sans les origines dont le prix est impossible pour le produit.
 # (Le santal n'en fait pas partie : l'amyris bon marché est un vrai produit, il faut regarder les origines.)

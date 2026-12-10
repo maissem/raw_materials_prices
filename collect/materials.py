@@ -103,6 +103,14 @@ MATERIALS = [
         "category": "Épices et gousses",
         "codes": ["090821", "090820"],
     },
+    {
+        "id": "menthol",
+        "name": "Menthol",
+        "category": "Molécules de synthèse",
+        "codes": ["290611"],
+        "note": ("Menthol naturel (tiré de la menthe des champs) ou de synthèse, que les douanes ne distinguent pas. "
+                 "L'Inde et la Chine fournissent l'essentiel du menthol naturel : leurs prix à l'export sont sur la page de comparaison."),
+    },
 ]
 
 # Huiles suivies grâce aux douanes américaines (codes HTS d'importation à 10 chiffres).
@@ -147,6 +155,7 @@ US_MATERIALS = [
     {"id": "us-noix-muscade", "name": "Noix de muscade", "codes": ["0908110000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-macis", "name": "Macis (fleur de muscade)", "codes": ["0908210000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-vanilline", "name": "Vanilline (synthèse)", "codes": ["2912410000"], "category": "Molécules de synthèse (importations des États-Unis)"},
+    {"id": "us-menthol", "name": "Menthol", "codes": ["2906110000"], "category": "Molécules de synthèse (importations des États-Unis)"},
 ]
 
 # Même matière suivie par plusieurs sources : une page de comparaison par entrée.
@@ -198,20 +207,28 @@ COMTRADE = [
     {"id": "export-citron-argentine", "name": "Huile essentielle de citron exportée par l'Argentine", "reporter": 32, "codes": ["330113"], "freq": "A"},
     {"id": "export-menthe-poivree-inde", "name": "Huile de menthe poivrée exportée par l'Inde", "reporter": 699, "codes": ["330124"], "freq": "M"},
     {"id": "export-menthes-inde", "name": "Autres huiles de menthe exportées par l'Inde (menthe des champs)", "reporter": 699, "codes": ["330125"], "freq": "M"},
-    {"id": "export-vanilline-chine", "name": "Vanilline exportée par la Chine", "reporter": 156, "codes": ["291241"], "freq": "A"},
+    {"id": "export-vanilline-chine", "name": "Vanilline exportée par la Chine", "reporter": 156, "codes": ["291241"], "freq": "M"},
+    {"id": "export-vanille-indonesie", "name": "Vanille exportée par l'Indonésie", "reporter": 360, "codes": ["0905"], "freq": "M",
+     "note": "L'Indonésie est le deuxième producteur mondial de vanille, loin derrière Madagascar ; sa vanille est en général moins chère."},
+    {"id": "export-menthol-inde", "name": "Menthol exporté par l'Inde", "reporter": 699, "codes": ["290611"], "freq": "M"},
+    {"id": "export-menthol-chine", "name": "Menthol exporté par la Chine", "reporter": 156, "codes": ["290611"], "freq": "M"},
+    {"id": "export-huiles-chine", "name": "Huiles essentielles exportées par la Chine (litsée, eucalyptus, badiane…)", "reporter": 156,
+     "codes": ["330129"], "freq": "M",
+     "note": ("Code 330129 « autres huiles essentielles » : pour la Chine, surtout litsea cubeba, eucalyptus, badiane, cannelle "
+              "(cassia) et menthe. Le prix moyen dépend du mélange de ces huiles selon les mois.")},
 ]
 COMTRADE_NOTE = ("Prix moyen à l'export déclaré par le pays producteur (valeur FOB ÷ poids net), toutes qualités et "
                  "destinations confondues, calculé à partir des données UN Comtrade. C'est le prix au départ du pays, "
                  "avant transport et droits d'entrée.")
 
 _EXTRA = {
-    "vanille": ["export-vanille-madagascar"],
+    "vanille": ["export-vanille-madagascar", "export-vanille-indonesie"],
     "cardamome": ["export-cardamome-guatemala", "export-cardamome-inde"],
     "girofle": ["export-girofle-indonesie", "export-girofle-madagascar"],
     "muscade": ["export-muscade-indonesie"],
     "macis": ["export-macis-indonesie"],
     "vanilline": ["export-vanilline-chine"],
-    "orange": ["export-orange-bresil"],
+    "orange": ["export-orange-bresil", "bresil-orange"],
     "citron": ["export-citron-argentine"],
     "menthe-poivree": ["export-menthe-poivree-inde"],
     "menthe-champs": ["export-menthes-inde"],
@@ -220,6 +237,7 @@ _EXTRA = {
 for _c in COMPARISONS:
     _c["series"] += _EXTRA.get(_c["id"], [])
 COMPARISONS += [
+    {"id": "menthol", "name": "Menthol", "series": ["menthol", "us-menthol", "export-menthol-inde", "export-menthol-chine"]},
     {"id": "patchouli", "name": "Patchouli", "series": ["us-patchouli", "export-huiles-indonesie"]},
     {"id": "ylang", "name": "Ylang-ylang", "series": ["us-ylang", "export-huiles-comores"]},
 ]
@@ -249,3 +267,48 @@ for _o in ORIGINS:
     COMPARISONS.append({"id": _o["id"], "name": _o["name"], "series": [
         s for s in [f"miroir-{_o['id']}", f"ue-{_o['id']}" if _o["eu"] else None,
                     f"us-{_o['id']}" if _o["us"] else None, _o["export"]] if s]})
+
+
+# Grands pays-ports d'entrée : importations nationales, pour chaque matière suivie par Eurostat.
+# Les Pays-Bas (Rotterdam) et l'Espagne (Algésiras, Valence) via Eurostat (pays déclarant = le pays membre),
+# le Royaume-Uni (Felixstowe, Londres) via les douanes britanniques (HMRC).
+# Prix moyen des importations venues de hors UE pour les Pays-Bas et l'Espagne, de toutes origines pour le Royaume-Uni.
+PORT_CATEGORY = "Importations par pays-port"
+PORTS = [
+    {"id": "nl", "name": "Pays-Bas", "of": "des Pays-Bas", "source": "eurostat", "reporter": "NL",
+     "note": ("Importations des Pays-Bas venues de hors UE, en grande partie par le port de Rotterdam. "
+              "Une part de ces marchandises est ensuite réexpédiée vers d'autres pays européens.")},
+    {"id": "es", "name": "Espagne", "of": "de l'Espagne", "source": "eurostat", "reporter": "ES",
+     "note": "Importations de l'Espagne venues de hors UE (ports d'Algésiras, Valence, Barcelone…)."},
+    {"id": "uk", "name": "Royaume-Uni", "of": "du Royaume-Uni", "source": "hmrc", "reporter": "GB",
+     "note": ("Importations du Royaume-Uni, toutes origines (y compris l'UE), d'après les douanes britanniques (HMRC). "
+              "Les valeurs, publiées en livres sterling, sont converties au taux mensuel de la BCE. "
+              "Le Royaume-Uni achète une bonne part de ces matières déjà transformées ou conditionnées en Europe "
+              "(France, Pays-Bas, Allemagne) : son prix moyen est souvent plus élevé que celui de l'UE.")},
+]
+# Équivalent américain de chaque matière Eurostat (pour la comparaison par pays-port)
+_US_OF = {c["id"]: next((s for s in c["series"] if s.startswith("us-")), None) for c in COMPARISONS}
+_US_OF["menthes"] = _US_OF.get("menthe-champs")
+for _m in MATERIALS:
+    COMPARISONS.append({"id": f"{_m['id']}-ports", "name": f"{_m['name']} par pays-port", "series": [
+        s for s in [_m["id"], *[f"{p['id']}-{_m['id']}" for p in PORTS], _US_OF.get(_m["id"])] if s]})
+
+# Commerce extérieur du Brésil (Comex Stat), codes NCM à 8 chiffres ou SH à 6 chiffres.
+BRAZIL_CATEGORY = "Exportations des pays producteurs"
+BRAZIL = [
+    {"id": "bresil-orange", "name": "Huile essentielle d'orange exportée par le Brésil (douanes brésiliennes)",
+     "flow": "export", "codes": ["330112"], "freq": "M",
+     "note": "Premier exportateur mondial d'huile d'orange, sous-produit du jus d'orange de l'État de São Paulo."},
+    {"id": "bresil-lime", "name": "Huile essentielle de lime (citron vert) exportée par le Brésil",
+     "flow": "export", "codes": ["33011910"], "freq": "M",
+     "note": ("Lime de Tahiti surtout. Les douanes européennes ne distinguent plus cette huile : "
+              "le Brésil, qui la détaille, est l'une des rares sources publiques sur son prix.")},
+    {"id": "bresil-eucalyptus", "name": "Huile essentielle d'eucalyptus exportée par le Brésil",
+     "flow": "export", "codes": ["33012919"], "freq": "M"},
+    {"id": "bresil-bois-de-rose", "name": "Huile essentielle de bois de rose exportée par le Brésil",
+     "flow": "export", "codes": ["33012915"], "freq": "A",
+     "note": ("Bois de rose d'Amazonie (Aniba rosaeodora), espèce protégée (CITES) : quelques centaines de kilos par an, "
+              "d'où un prix annuel plutôt que mensuel.")},
+]
+BRAZIL_NOTE = ("Prix moyen à l'export (valeur FOB ÷ poids net) calculé d'après Comex Stat, la base officielle "
+               "du commerce extérieur brésilien (ministère du Développement, de l'Industrie et du Commerce).")

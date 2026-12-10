@@ -14,7 +14,7 @@ import pandas as pd
 import db
 import store
 import ecb
-from materials import COMPARISONS, COMTRADE, COMTRADE_CATEGORY, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS
+from materials import BRAZIL, BRAZIL_CATEGORY, PORT_CATEGORY, PORTS, COMPARISONS, COMTRADE, COMTRADE_CATEGORY, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data"
@@ -29,6 +29,10 @@ SOURCES = [
      "licence": "Aucune condition publiée ; prix présentés comme indicatifs"},
     {"id": "comtrade", "name": "UN Comtrade", "url": "https://comtradeplus.un.org/",
      "licence": "Données transformées publiables avec mention ; pas de republication des données brutes"},
+    {"id": "hmrc", "name": "HM Revenue & Customs, Overseas Trade Statistics", "url": "https://www.uktradeinfo.com/",
+     "licence": "Open Government Licence v3.0 (réutilisation libre avec mention de la source)"},
+    {"id": "comexstat", "name": "Comex Stat (MDIC, Brésil)", "url": "https://comexstat.mdic.gov.br/",
+     "licence": "Données publiques du gouvernement brésilien, réutilisation avec mention de la source"},
     {"id": "ecb", "name": "Banque centrale européenne", "url": "https://data.ecb.europa.eu/", "licence": "Réutilisation libre avec mention"},
     {"id": "eia", "name": "U.S. Energy Information Administration (via FRED)", "url": "https://fred.stlouisfed.org/series/MCOILBRENTEU",
      "licence": "Domaine public (EIA)"},
@@ -68,6 +72,16 @@ def series_rows() -> list[dict]:
         rows.append({"id": m["id"], "name": m["name"], "category": COMTRADE_CATEGORY, "source_id": "comtrade",
                      "kind": "export", "reporter": str(m["reporter"]), "codes": ",".join(m["codes"]),
                      "frequency": m["freq"], "currency": "USD", "level": 5, "note": m.get("note"), "active": True})
+    for p in PORTS:
+        for m in MATERIALS:
+            rows.append({"id": f"{p['id']}-{m['id']}", "name": f"{m['name']} : importations, {p['name']}", "category": PORT_CATEGORY,
+                         "source_id": p["source"], "kind": "import", "reporter": p["reporter"], "codes": ",".join(m["codes"]),
+                         "frequency": "M", "currency": "GBP" if p["source"] == "hmrc" else "EUR", "level": 3,
+                         "note": p["note"], "active": True})
+    for m in BRAZIL:
+        rows.append({"id": m["id"], "name": m["name"], "category": BRAZIL_CATEGORY, "source_id": "comexstat",
+                     "kind": m["flow"], "reporter": "BR", "codes": ",".join(m["codes"]), "frequency": "M",
+                     "currency": "USD", "level": 5, "note": m.get("note"), "active": True})
     for o in ORIGINS:
         rows.append({"id": f"miroir-{o['id']}", "name": o["name"] + " : tous pays acheteurs", "category": ORIGIN_CATEGORY,
                      "source_id": "comtrade", "kind": "import", "reporter": "WORLD", "codes": ",".join(o["codes"]),

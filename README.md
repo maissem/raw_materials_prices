@@ -11,12 +11,16 @@ en euros et en dollars, avec leur historique.
 | Spices Board India | Enchères de petite cardamome (prix moyen du jour pondéré par les quantités), depuis juillet 2019 | Quotidienne |
 | Spices Board India | Prix de gros du marché de Cochin : clou de girofle, noix de muscade sans coque, macis (`collect/spices_market.py`), depuis octobre 2024 | Quotidienne |
 | US Census Bureau | Importations des États-Unis par code HTS à 10 chiffres (huiles essentielles détaillées, épices, vanilline), clé `CENSUS_API_KEY` | Mensuelle |
+| HM Revenue & Customs | Importations du Royaume-Uni par code NC à 8 chiffres (`collect/hmrc.py`), API OData sans clé, en livres sterling | Mensuelle |
+| Eurostat (Pays-Bas, Espagne) | Importations hors UE des pays-ports, même jeu de données que l'UE (`eurostat.fetch_material(..., reporter="NL")`) | Mensuelle |
+| Comex Stat (Brésil) | Exportations du Brésil par code NCM à 8 chiffres : orange, lime, eucalyptus, bois de rose (`collect/comexstat.py`), sans clé | Mensuelle |
 | UN Comtrade | Exportations des pays producteurs (Madagascar, Indonésie, Bulgarie, Guatemala, Inde, Brésil…), prix moyen FOB, codes SH6 ; clés `FIRST_COMTRADE_API_KEY` puis `SECONDARY_COMTRADE_API_KEY` | Mensuelle ou annuelle |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
 | EIA (via FRED, série MCOILBRENTEU) | Prix spot du pétrole Brent, $/baril | Mensuelle |
 | NOAA Climate Prediction Center | Indice ONI d'El Niño / La Niña, épisodes calculés selon la définition NOAA | Mensuelle |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
+Les contrôles de cohérence entre sources (`collect/verify.py`) sont recalculés à chaque collecte ; un écart anormal déclenche une alerte.
 
 ## Organisation
 

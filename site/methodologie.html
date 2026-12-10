@@ -35,11 +35,34 @@
       <li><strong>US Census Bureau</strong>, importations des États-Unis par code douanier à 10 chiffres, mensuelles, depuis 2013. Domaine public.</li>
       <li><strong>UN Comtrade</strong> (Nations unies), exportations déclarées par les pays producteurs, au niveau des codes à 6 chiffres. Le site ne republie pas les données brutes, seulement les prix moyens calculés.</li>
       <li><strong>Spices Board India</strong>, enchères quotidiennes de petite cardamome et prix de gros quotidiens du marché de Cochin (clou de girofle, noix de muscade, macis). Le Spices Board présente ces prix comme indicatifs.</li>
-      <li><strong>Banque centrale européenne</strong>, taux de change de référence, pour la conversion entre euros, dollars et roupies.</li>
+      <li><strong>HM Revenue &amp; Customs</strong> (douanes britanniques), importations du Royaume-Uni par code à 8 chiffres, mensuelles, depuis 2010, en livres sterling. Open Government Licence.</li>
+      <li><strong>Comex Stat</strong> (ministère brésilien du Développement, de l'Industrie et du Commerce), exportations du Brésil par code à 8 chiffres, mensuelles, depuis 2010, publiées environ une semaine après la fin du mois. Le Brésil détaille des huiles que l'UE regroupe : lime, eucalyptus, bois de rose.</li>
+      <li><strong>Banque centrale européenne</strong>, taux de change de référence, pour la conversion entre euros, dollars, livres et roupies.</li>
     </ul>
 
     <h2>Comparer les sources</h2>
     <p>Pour plusieurs produits, le site réunit sur un même graphique des sources indépendantes : prix moyen des importations de l'Union européenne (Eurostat), des États-Unis (US Census Bureau) et, pour la cardamome, prix des enchères en Inde. Les enchères quotidiennes sont ramenées à une moyenne mensuelle pondérée par les quantités. Si les courbes évoluent ensemble, la tendance est solide ; un écart durable reflète en général des qualités, des origines ou des stades de commercialisation différents, et non une erreur.</p>
+
+    <h2>Importations par pays-port</h2>
+    <p>Une grande partie des matières premières entre en Europe par quelques grands ports : Rotterdam (Pays-Bas), Algésiras et Valence (Espagne), Felixstowe et Londres (Royaume-Uni).
+      Pour chaque matière suivie, une page de comparaison montre le prix moyen à l'import de l'UE entière, des Pays-Bas, de l'Espagne (Eurostat, importations venues de hors UE),
+      du Royaume-Uni (douanes britanniques, toutes origines) et des États-Unis. Les pays producteurs (Brésil, Indonésie, Inde, Chine) sont suivis par leurs exportations :
+      douanes brésiliennes pour le Brésil, UN Comtrade pour les autres. Les douanes indiennes, indonésiennes et chinoises ne proposent pas d'accès automatisé gratuit à leurs données détaillées :
+      UN Comtrade reprend leurs déclarations officielles, avec quelques semaines de délai supplémentaire.</p>
+    <p>Un prix nettement plus élevé au Royaume-Uni qu'en Europe continentale vient souvent de réexportations : le Royaume-Uni achète beaucoup de vanille ou d'huiles déjà conditionnées en France, aux Pays-Bas ou en Allemagne, plus chères que la matière brute venue du pays producteur.</p>
+
+    <h2>Contrôles automatiques</h2>
+    <p>À chaque mise à jour, le site compare des sources qui mesurent la même chose et signale les écarts anormaux. Trois sortes de contrôles, sur les 12 derniers mois communs :</p>
+    <ul>
+      <li><strong>Même flux</strong> : deux publications des mêmes déclarations douanières (douanes brésiliennes et UN Comtrade) doivent coïncider à 3 % près. Sinon, l'une des collectes est fausse et une alerte est émise.</li>
+      <li><strong>Miroir</strong> : ce qu'un pays déclare avoir exporté vers un autre, comparé à ce que cet autre pays déclare avoir importé. Le prix à l'import doit être égal ou un peu supérieur (transport et assurance) : entre 0,95 et 1,35 fois le prix à l'export.</li>
+      <li><strong>Pays-port</strong> : le prix d'un pays-port comparé à celui de l'UE entière. Au-delà du simple au double, le marché est différent (réexportations, qualités, petits volumes) : le prix est à lire avec prudence.</li>
+    </ul>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Contrôle</th><th class="num">Rapport</th><th class="hide-sm">Attendu</th><th>Résultat</th></tr></thead>
+      <tbody id="checks"><tr><td colspan="4" class="muted">Chargement…</td></tr></tbody>
+    </table></div>
+    <p class="muted" id="checksDate"></p>
 
     <h2>Prix par pays d'origine</h2>
     <p>Certains pays producteurs (Madagascar, les Comores, l'Argentine, la Chine) ne déclarent leurs exportations qu'une fois par an. Leurs clients, eux, déclarent leurs importations chaque mois. Le site additionne donc, mois par mois, ce que tous les pays acheteurs déclarent avoir importé depuis ce pays (données « miroir » de UN Comtrade). On le compare ensuite avec les importations de l'UE et des États-Unis depuis ce seul pays, et avec les exportations déclarées par le pays lui-même. Comparer un même produit d'une même origine réduit beaucoup les écarts dus aux différences de qualité.</p>
@@ -65,6 +88,18 @@
     <h2>Avertissement</h2>
     <p>Ces prix sont donnés à titre d'information. Ils ne constituent ni une offre, ni un conseil d'achat.</p>
   </main>
-  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne.</div></footer>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne.</div></footer>
+  <script src="app.js"></script>
+  <script>
+    loadJSON("data/verifications.json").then(d => {
+      const kind = { "meme-flux": "Même flux", "miroir": "Miroir", "pays-port": "Pays-port" };
+      document.getElementById("checks").innerHTML = (d.checks || []).map(c => `<tr>
+        <td>${c.compare ? `<a href="compare.html?id=${esc(c.compare)}">${esc(c.label)}</a>` : esc(c.label)}<div class="muted">${kind[c.kind] || ""} · ${fmtPeriod(c.from)} à ${fmtPeriod(c.to)}</div></td>
+        <td class="num">${c.ratio.toLocaleString("fr-FR")}</td>
+        <td class="hide-sm muted">${c.expected[0].toLocaleString("fr-FR")} à ${c.expected[1].toLocaleString("fr-FR")}</td>
+        <td>${c.status === "ok" ? "Cohérent" : c.kind === "pays-port" ? "<strong>Marché différent</strong>" : "<strong>Écart anormal</strong>"}</td></tr>`).join("");
+      document.getElementById("checksDate").textContent = `Contrôles du ${new Date(d.generated_at).toLocaleDateString("fr-FR")}.`;
+    }).catch(() => { document.getElementById("checks").innerHTML = `<tr><td colspan="4" class="muted">Contrôles pas encore disponibles.</td></tr>`; });
+  </script>
 </body>
 </html>
