@@ -17,6 +17,7 @@ import census
 import comtrade
 import ecb
 import eurostat
+import quality
 import spices_board
 import spices_market
 import store
@@ -555,6 +556,17 @@ def main() -> None:
         "eur_usd_date": usd_d.index[-1],
         "materials": index,
     })
+
+    if not args.only:
+        # Contrôle de plausibilité : prix impossibles écartés (et expliqués), moyennes corrigées, score de confiance.
+        report = quality.apply(OUT)
+        failed = [c for c in report["checks"] if not c["ok"]]
+        if failed:
+            path = ROOT / "alertes.md"
+            text = path.read_text(encoding="utf-8") if path.exists() else f"Collecte du {today.isoformat()}\n\n"
+            text += "## Contrôles de plausibilité en échec\n\n" + "\n".join(f"- {c['name']} : {c['detail']}" for c in failed) + "\n"
+            path.write_text(text, encoding="utf-8")
+            print(text)
 
 
 if __name__ == "__main__":

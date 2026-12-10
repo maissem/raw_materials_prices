@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix de référence par forme de produit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+  <main class="wrap prose">
+    <h1>Prix de référence par forme de produit</h1>
+    <p class="lead">Une même matière se vend sous des formes dont les prix n'ont rien à voir : le rhizome d'iris séché vaut quelques dizaines d'euros le kilo, l'absolue d'iris plusieurs dizaines de milliers.
+      Ces fourchettes, datées et sourcées, servent à vérifier les prix calculés à partir des douanes.</p>
+    <div class="toolbar"><div class="seg" id="cur" role="group" aria-label="Devise"></div></div>
+    <p class="note">Les sources publiques sont rares : rapports de négociants cités par des tiers, presse, blogs spécialisés. Le niveau de fiabilité de chaque source est indiqué entre parenthèses.
+      Les fourchettes sont donc larges et indicatives ; elles ne remplacent pas une cotation de fournisseur.</p>
+    <div id="list"><p class="muted">Chargement…</p></div>
+  </main>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <script src="app.js"></script>
+  <script>
+    let refs, rate = 1;
+    function render(cur) {
+      document.getElementById("list").innerHTML = refs.families.map(f => `<section><h2>${esc(f.name)}</h2>
+        ${f.products.map(p => `<div id="${esc(p.key)}" class="quality">${productCard(p, cur, rate)}</div>`).join("")}</section>`).join("");
+    }
+    Promise.all([loadJSON("data/references.json"), loadJSON("data/index.json")]).then(([r, idx]) => {
+      refs = r; rate = idx.eur_usd || 1;
+      currencyToggle(document.getElementById("cur"), render);
+      render(getCurrency());
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }).catch(e => { document.getElementById("list").innerHTML = `<p>Impossible de charger les données (${esc(e.message)}).</p>`; });
+  </script>
+</body>
+</html>
