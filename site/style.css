@@ -139,6 +139,26 @@ footer { margin: 48px 0 32px; color: var(--text-2); font-size: 14px; border-top:
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .late { font-size: 12px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; }
 
+/* Événements */
+.ev-controls { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--text-2); margin: 4px 0 0; }
+.ev-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ev-list, .ev-all { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ev { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ev, var(--accent)); border-radius: 10px; padding: 12px 14px; transition: box-shadow .3s; }
+.ev.flash { box-shadow: 0 0 0 3px var(--ev, var(--accent)); }
+.ev p { margin: 6px 0; }
+.ev-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.ev-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--ev); color: var(--surface); font-weight: 600; font-size: 12px; padding: 0 6px; }
+.ev-type { font-weight: 600; color: var(--ev); }
+.ev-title { font-weight: 600; margin-top: 4px; }
+.ev-mes { margin: 6px 0; padding-left: 18px; font-size: 14px; }
+.ev-mes li { margin: 3px 0; }
+.acc { font-size: 12px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; margin-left: 4px; }
+.acc.confirme { border-color: var(--down); }
+.acc.contraire { border-color: var(--up); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filters button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.filters select { font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 /* Confiance et plausibilité des prix */
 .conf { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
 .conf::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; background: currentColor; }

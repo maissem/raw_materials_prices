@@ -10,7 +10,8 @@ Modèle :
 - observations : une valeur par série, période, pays partenaire et détail
   (détail = salle d'enchère, qualité… ; chaîne vide quand il n'y en a pas) ;
 - fx_rates : taux de change de la BCE, pour reproduire les conversions ;
-- comparisons / comparison_series : séries à afficher ensemble.
+- comparisons / comparison_series : séries à afficher ensemble ;
+- events : catalogue des événements datés et sourcés (copie de collect/events.py).
 """
 
 import os
@@ -85,6 +86,22 @@ comparison_series = Table(
     Column("comparison_id", String(60), ForeignKey("comparisons.id"), primary_key=True),
     Column("series_id", String(60), ForeignKey("series.id"), primary_key=True),
     Column("position", Integer, nullable=False),
+)
+
+
+events = Table(
+    "events", metadata,
+    Column("id", String(60), primary_key=True),
+    Column("date", String(10), nullable=False),          # AAAA-MM ou AAAA-MM-JJ
+    Column("fin", String(10)),
+    Column("type", String(20), nullable=False),
+    Column("titre", Text, nullable=False),
+    Column("resume", Text, nullable=False),
+    Column("portee", String(10), nullable=False),        # mondiale | matiere
+    Column("matieres", Text),                            # mots-clés séparés par des virgules
+    Column("zone", String(4)),
+    Column("effet_attendu", String(10)),
+    Column("sources", Text, nullable=False),             # liste JSON de {nom, url, date}
 )
 
 

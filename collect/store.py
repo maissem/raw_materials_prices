@@ -193,3 +193,32 @@ def save_mirror(series_id: str, new: pd.DataFrame) -> pd.DataFrame:
     with _eng().begin() as conn:
         db.upsert(conn, db.observations, rows)
     return load_mirror(series_id)
+
+
+# --- séries de contexte (Brent, indice ONI) : l'historique complet est retéléchargé ---
+
+def save_context(series_id: str, s: pd.Series) -> None:
+    if not using_db():
+        path = RAW / "contexte" / f"{series_id}.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        s.rename_axis("period").rename("value").to_csv(path)
+        return
+    rows = [{"series_id": series_id, "period": str(p), "partner": "", "detail": "", "partner_label": None,
+             "value": _num(v), "qty_kg": None, "price_kg": None, "price_min_kg": None, "price_max_kg": None}
+            for p, v in s.items()]
+    with _eng().begin() as conn:
+        db.upsert(conn, db.observations, rows)
+
+
+def sync_events(events: list[dict]) -> None:
+    """Copie le catalogue d'événements dans la base (les événements retirés du catalogue sont supprimés)."""
+    if not using_db():
+        return
+    import json
+    rows = [{"id": e["id"], "date": e["date"], "fin": e.get("fin"), "type": e["type"], "titre": e["titre"],
+             "resume": e["resume"], "portee": e["portee"], "matieres": ",".join(e["matieres"]), "zone": e.get("zone"),
+             "effet_attendu": e.get("effet_attendu"), "sources": json.dumps(e["sources"], ensure_ascii=False)}
+            for e in events]
+    with _eng().begin() as conn:
+        conn.execute(db.events.delete().where(db.events.c.id.notin_([r["id"] for r in rows])))
+        db.upsert(conn, db.events, rows)
