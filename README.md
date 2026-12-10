@@ -31,6 +31,9 @@ collect/          scripts Python de collecte
   build_events.py relie les événements aux séries et mesure la variation des prix qui a suivi
   check_events.py vérifie le catalogue (format, dates, mots-clés, liens) : python collect/check_events.py --liens
   run.py          lance tout et écrit site/data/*.json
+  references.py   prix de référence par forme de produit (iris : rhizome, beurre, absolue…), sources, rareté, producteurs
+  quality.py      contrôle de plausibilité, moyennes corrigées, score de confiance, rapport qualite.md
+tests/            tests des contrôles (python -m pytest -q tests), lancés avant chaque collecte
 data/             données brutes conservées (CSV, versionnées)
 site/             site statique (HTML, CSS, JS, graphiques ECharts)
 .github/workflows/update.yml  collecte quotidienne + publication
@@ -42,6 +45,8 @@ site/             site statique (HTML, CSS, JS, graphiques ECharts)
 pip install -r requirements.txt
 python collect/run.py                       # mise à jour
 python collect/backfill_cardamom.py --last 592  # historique de la cardamome (lent, reprend où il s'est arrêté)
+python collect/quality.py                   # recontrôle les fichiers publiés (sans réseau)
+python -m pytest -q tests                   # tests et auto-évaluation
 python -m http.server -d site 8000          # puis ouvrir http://localhost:8000
 ```
 

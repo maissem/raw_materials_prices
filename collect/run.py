@@ -20,6 +20,7 @@ import context
 import comtrade
 import ecb
 import eurostat
+import quality
 import spices_board
 import spices_market
 import store
@@ -406,8 +407,6 @@ def _write_alerts(index: list[dict]) -> None:
     lines = []
     if FAILURES:
         lines += ["## Sources en échec pendant la collecte", ""] + [f"- {f}" for f in FAILURES] + [""]
-    if EVENT_PROBLEMS:
-        lines += ["## Catalogue d'événements à revoir (collect/events.py)", ""] + [f"- {p}" for p in EVENT_PROBLEMS] + [""]
     if late:
         lines += ["## Séries en retard sur le délai habituel de leur source", ""] + \
                  [f"- {r['id']} : dernière donnée {r['last_period']} ({r['source']})" for r in late] + [""]
@@ -583,8 +582,6 @@ def main() -> None:
     today = dt.date.today()
     for r in index:
         r["late"] = _late(r, today)
-    if not args.only:
-        build_context_and_events(index, usd_m)
     _write_alerts(index)
 
     _write("index.json", {
@@ -594,6 +591,29 @@ def main() -> None:
         "eur_usd_date": usd_d.index[-1],
         "materials": index,
     })
+
+    if not args.only:
+        # Contrôle de plausibilité : prix impossibles écartés (et expliqués), moyennes corrigées, score de confiance.
+        report = quality.apply(OUT)
+        failed = [c for c in report["checks"] if not c["ok"]]
+        if failed:
+            path = ROOT / "alertes.md"
+            text = path.read_text(encoding="utf-8") if path.exists() else f"Collecte du {today.isoformat()}\n\n"
+            text += "## Contrôles de plausibilité en échec\n\n" + "\n".join(f"- {c['name']} : {c['detail']}" for c in failed) + "\n"
+            path.write_text(text, encoding="utf-8")
+            print(text)
+
+    if not args.only:
+        # Après le contrôle de plausibilité : la variation des prix après chaque événement est mesurée sur les prix corrigés.
+        n_fail = len(FAILURES)
+        build_context_and_events(index, usd_m)
+        lines = [f"- {f}" for f in FAILURES[n_fail:]] + [f"- {p}" for p in EVENT_PROBLEMS]
+        if lines:
+            path = ROOT / "alertes.md"
+            text = path.read_text(encoding="utf-8") if path.exists() else f"Collecte du {today.isoformat()}\n\n"
+            text += "## Événements et séries de contexte (Brent, El Niño)\n\n" + "\n".join(lines) + "\n"
+            path.write_text(text, encoding="utf-8")
+            print(text)
 
 
 if __name__ == "__main__":

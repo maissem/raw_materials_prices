@@ -12,7 +12,7 @@
 <body>
   <header class="site"><div class="wrap">
     <a class="brand" href="./">Prix des matières de parfumerie</a>
-    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="methodologie.html">Méthode et sources</a></nav>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
   </div></header>
 
   <main class="wrap">
@@ -20,6 +20,7 @@
     <h1 id="title">…</h1>
     <p id="badges"></p>
     <div id="note"></div>
+    <section class="quality" id="qualityBox" hidden></section>
 
     <div class="tiles" id="tiles"></div>
 
@@ -48,15 +49,17 @@
       <h2 id="originsTitle">Principaux pays d'origine</h2>
       <p class="muted">Part de la valeur importée <span id="originsZone">par l'UE</span> sur les 24 derniers mois. Cochez un pays dans la légende du graphique pour afficher sa courbe.</p>
       <div class="table-wrap"><table>
-        <thead><tr><th>Pays</th><th class="num">Part</th><th class="num">Dernier prix</th><th class="num">Mois</th></tr></thead>
+        <thead><tr><th>Pays</th><th class="num">Part</th><th class="num">Dernier prix</th><th class="num">Mois</th><th class="hide-sm">Contrôle</th></tr></thead>
         <tbody id="origins"></tbody>
       </table></div>
     </section>
 
+    <section id="productBox" hidden></section>
+
     <details>
       <summary>Voir les données en tableau</summary>
       <div class="table-wrap"><table>
-        <thead><tr><th>Période</th><th class="num">Prix</th><th class="num">Quantité</th></tr></thead>
+        <thead><tr><th>Période</th><th class="num">Prix</th><th class="num">Quantité</th><th class="hide-sm">Contrôle</th></tr></thead>
         <tbody id="dataTable"></tbody>
       </table></div>
     </details>
@@ -88,6 +91,44 @@
     TXT = TEXTS[ZONE];
     const RANGES_ANNUAL = [["5 ans", 5], ["10 ans", 10], ["Tout", 0]];
     const SERIES_VARS = ["--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
+
+    // Taux USD par EUR tiré des données (dernier mois où les deux prix existent), pour convertir les fourchettes en €.
+    function usdRate() {
+      const m = daily ? d : d.total, src = m.brut || m;
+      for (let i = src.eur_kg.length - 1; i >= 0; i--) if (num(src.eur_kg[i]) && num(src.usd_kg[i])) return src.usd_kg[i] / src.eur_kg[i];
+      return 1;
+    }
+    function flagMap() {
+      const out = {};
+      for (const f of (d.quality && d.quality.flags) || []) (out[f.period] ||= []).push(f);
+      return out;
+    }
+    function renderQuality() {
+      const q = d.quality; if (!q) return;
+      const box = document.getElementById("qualityBox");
+      const neg = q.reasons.filter(r => r.impact < 0), pos = q.reasons.filter(r => r.impact >= 0);
+      const nOut = q.flags.filter(f => f.action === "écarté").length, nSig = q.flags.filter(f => f.action === "signalé").length;
+      const p = q.product || {};
+      box.innerHTML = `<h2>Ce prix est-il fiable ? ${confBadge(q, true)}</h2>
+        <ul>${neg.map(r => `<li class="neg">${esc(r.text)} <span class="muted">(${r.impact})</span></li>`).join("")}
+        ${pos.map(r => `<li class="pos">${esc(r.text)}</li>`).join("")}</ul>
+        ${d.correction ? `<p class="note">${esc(d.correction.text)}</p>` : ""}
+        ${p.concentration ? `<p>${esc(p.concentration)} Les hausses brutales y sont plus fréquentes et souvent réelles : les seuils d'alerte sont élargis.</p>` : ""}
+        ${p.rarity ? `<p>Rareté ${esc(p.rarity.level)} : ${esc(p.rarity.text)}</p>` : ""}
+        <p class="muted">${nOut} période(s) écartée(s) (prix impossible pour le produit ou envoi atypique : visibles en gris sur le graphique)
+        et ${nSig} signalée(s) (conservées, marquées en orange). Détail dans le tableau des données. <a href="qualite.html">Comment le score est calculé</a>.</p>`;
+      box.hidden = false;
+      if (p.name) {
+        const pb = document.getElementById("productBox");
+        const kids = p.children || [];
+        pb.innerHTML = kids.length
+          ? `<h2>Plusieurs produits sous ce code</h2><p>Les douanes regroupent ici des produits dont les prix n'ont rien à voir. Prix de référence de chacun :</p>
+             <div class="forms">${kids.map(k => `<div class="tile"><div class="label">${esc(k.name)}</div><div class="value">${(k.ranges || [])[0] ? fmtRange(k.ranges[0].lo, k.ranges[0].hi, cur, usdRate()) : "–"}</div><div class="sub">${esc(k.description || "")}</div></div>`).join("")}</div>
+             <p><a href="references.html#${esc(kids[0].key)}">Détail et sources des prix de référence</a></p>`
+          : `<h2>Prix de référence</h2>${productCard({ ...p, rarity: null }, cur, usdRate())}<p><a href="references.html">Tous les prix de référence</a></p>`;
+        pb.hidden = false;
+      }
+    }
 
     function lastOf(arr) { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null) return [arr[i], i]; return [null, -1]; }
     function priceArr(obj) { return cur === "eur" ? obj.eur_kg : obj.usd_kg; }
@@ -124,16 +165,50 @@
       const text = cssVar("--text"), text2 = cssVar("--text-2"), grid = cssVar("--grid"), surface = cssVar("--surface");
       const unit = cur === "eur" ? "€/kg" : "$/kg";
       const series = [{
-        name: daily ? (hasQty ? "Moyenne des enchères" : "Prix du jour") : TXT.total,
-        type: "line", data: priceArr(daily ? d : d.total).slice(start), showSymbol: false, connectNulls: false,
+        name: daily ? (hasQty ? "Moyenne des enchères" : "Prix du jour") : TXT.total + (d.correction ? " (corrigée)" : ""),
+        type: "line", data: priceArr(daily ? d : d.total).slice(start), connectNulls: false, symbolSize: 5,
+        // série trouée (périodes écartées ou trop petites) : on montre chaque point, sinon les mois isolés disparaissent
+        showSymbol: !daily && priceArr(d.total).slice(start).filter(v => num(v) !== null).length < 0.6 * (periods.length - start),
         lineStyle: { width: 2, color: cssVar("--series-1") }, itemStyle: { color: cssVar("--series-1") },
       }];
+      const main = daily ? d : d.total, rate = usdRate(), k$ = cur === "usd" ? rate : 1;
+      const fm = flagMap();
+      const p = (d.quality && d.quality.product) || {};
+      const bands = (p.ranges || []).map(r => {
+        const a = x.find(v => v.slice(0, 7) >= r.from), b = [...x].reverse().find(v => v.slice(0, 7) <= r.to);
+        return a && b && a <= b ? [{ xAxis: a, yAxis: r.lo * k$, name: "Fourchette du marché" }, { xAxis: b, yAxis: r.hi * k$ }] : null;
+      }).filter(Boolean);
+      if (bands.length) series[0].markArea = { silent: true, itemStyle: { color: "rgba(37,125,224,0.10)" },
+        label: { show: true, position: "insideTop", color: text2, fontSize: 11 }, data: bands };
+      if (main.brut && d.correction) series.push({ name: "Moyenne brute (toutes déclarations)", type: "line",
+        data: priceArr(main.brut).slice(start), showSymbol: false, lineStyle: { width: 1, type: "dashed", color: text2 }, itemStyle: { color: text2 } });
+      const outPts = [], sigPts = [];
+      x.forEach((per, j) => {
+        for (const f of fm[per] || []) {
+          const i = start + j;
+          const raw = main.brut ? priceArr(main.brut)[i] : null;
+          const v = f.action === "écarté" ? (num(raw) !== null ? raw : (num(f.eur_kg) !== null ? f.eur_kg * k$ : null)) : priceArr(main)[i];
+          if (num(v) === null) continue;
+          (f.action === "écarté" ? outPts : sigPts).push({ value: [per, v], reason: f.text });
+        }
+      });
+      const scatterTip = { trigger: "item", formatter: pt => `${fmtPeriod(pt.value[0])} : ${fmtPrice(pt.value[1], cur)}<br>${esc(pt.data.reason)}`,
+        extraCssText: "max-width:320px;white-space:normal" };
+      if (outPts.length) series.push({ name: "Points écartés", type: "scatter", data: outPts, symbolSize: 7, tooltip: scatterTip,
+        itemStyle: { color: "transparent", borderColor: text2, borderWidth: 1.5 } });
+      if (sigPts.length) series.push({ name: "Points signalés", type: "scatter", data: sigPts, symbolSize: 7, tooltip: scatterTip,
+        itemStyle: { color: "#e08a2b" } });
       const selected = {};
+      if (bands.length || outPts.length) selected["Points écartés"] = !d.correction; // trop nombreux sur un code corrigé : masqués par défaut
       if (!daily) d.origins.forEach((o, k) => {
         series.push({ name: o.label, type: "line", data: priceArr(o).slice(start), showSymbol: false,
           lineStyle: { width: 2, color: cssVar(SERIES_VARS[k]) }, itemStyle: { color: cssVar(SERIES_VARS[k]) } });
         selected[o.label] = k === 0; // ECharts échappe lui-même les noms dans ses infobulles
       });
+      function needLog() { // écarts de 1 à 100 et plus (points écartés) : échelle logarithmique
+        const vals = series.flatMap(s => (s.data || []).map(v => Array.isArray(v) ? v[1] : (v && v.value ? v.value[1] : v))).filter(v => num(v) && v > 0);
+        return vals.length && Math.max(...vals) / Math.min(...vals) > 50;
+      }
       const tooltip = {
         trigger: "axis", axisPointer: { type: "line", lineStyle: { color: text2 } },
         backgroundColor: surface, borderColor: grid, textStyle: { color: text },
@@ -144,11 +219,11 @@
       priceChart.setOption({
         animation: false,
         grid: { left: 64, right: 16, top: daily ? 16 : 48, bottom: 32 },
-        legend: daily ? { show: false } : { top: 0, type: "scroll", selected, textStyle: { color: text }, icon: "roundRect",
+        legend: daily && !outPts.length && !sigPts.length ? { show: false } : { top: 0, type: "scroll", selected, textStyle: { color: text }, icon: "roundRect",
           inactiveColor: cssVar("--border"), inactiveBorderColor: cssVar("--border"), pageTextStyle: { color: text2 } },
         tooltip: { ...tooltip, formatter: undefined },
         xAxis: axisX,
-        yAxis: { type: "value", scale: true, axisLabel: { color: text2, formatter: v => new Intl.NumberFormat("fr-FR").format(v) },
+        yAxis: { type: needLog() ? "log" : "value", scale: true, axisLabel: { color: text2, formatter: v => new Intl.NumberFormat("fr-FR").format(v) },
           splitLine: { lineStyle: { color: grid } } },
         series,
       }, true);
@@ -173,21 +248,32 @@
     function renderTables() {
       const main = daily ? d : d.total;
       const rows = periods.map((p, i) => [p, priceArr(main)[i], hasQty ? main.qty_kg[i] : null]).reverse();
-      const excluded = new Set(Array.isArray(main.excluded) ? main.excluded : []);
-      document.getElementById("dataTable").innerHTML = rows.map(([p, v, q]) =>
-        `<tr><td>${fmtPeriod(p)}</td><td class="num">${excluded.has(p) ? '<span class="muted" title="Petit volume à un prix très éloigné des mois voisins : mois exclu du graphique et des moyennes.">écarté</span>' : fmtPrice(v, cur)}</td><td class="num">${fmtKg(q)}</td></tr>`).join("");
-      document.getElementById("excludedNote").textContent = excluded.size
-        ? `${excluded.size} mois écarté${excluded.size > 1 ? "s" : ""} : volume très faible et prix plus de 3 fois éloigné des mois voisins.` : "";
+      const fm = flagMap();
+      const rawArr = main.brut ? priceArr(main.brut) : null;
+      document.getElementById("dataTable").innerHTML = rows.map(([p, v, q], k) => {
+        const i = periods.length - 1 - k, fl = fm[p] || [];
+        const out = fl.find(f => f.action === "écarté"), sig = fl.find(f => f.action === "signalé");
+        const raw = rawArr ? rawArr[i] : null;
+        const price = out ? `<span class="flag-out" title="${esc(out.text)}">${num(raw) !== null ? fmtPrice(raw, cur) : "écarté"}</span>`
+          : sig ? `<span class="flag-sig" title="${esc(sig.text)}">${fmtPrice(v, cur)} ⚠</span>` : fmtPrice(v, cur);
+        const why = out ? `Écarté : ${esc(out.text)}` : sig ? `Signalé : ${esc(sig.text)}`
+          : (d.correction && num(raw) !== null && raw !== v ? `Corrigé (moyenne brute ${fmtPrice(raw, cur)})` : "");
+        return `<tr><td>${fmtPeriod(p)}</td><td class="num">${price}</td><td class="num">${fmtKg(q)}</td><td class="hide-sm muted">${why}</td></tr>`;
+      }).join("");
+      const nOut = Object.values(fm).filter(l => l.some(f => f.action === "écarté")).length;
+      document.getElementById("excludedNote").textContent = nOut
+        ? `${nOut} période${nOut > 1 ? "s" : ""} écartée${nOut > 1 ? "s" : ""} de la courbe et des calculs (barrées dans le tableau, en gris sur le graphique), avec leur raison.` : "";
       if (!daily && d.origins.length) {
         document.getElementById("originsBox").hidden = false;
         document.getElementById("origins").innerHTML = d.origins.map(o => {
           const [v, i] = lastOf(priceArr(o));
-          return `<tr><td>${esc(o.label)}</td><td class="num">${fmtPct(o.share).replace("+", "")}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num muted">${i >= 0 ? fmtPeriod(periods[i]) : "–"}</td></tr>`;
+          const oq = o.quality;
+          return `<tr><td>${esc(o.label)}</td><td class="num">${fmtPct(o.share).replace("+", "")}</td><td class="num">${fmtPrice(v, cur)}</td><td class="num muted">${i >= 0 ? fmtPeriod(periods[i]) : "–"}</td><td class="hide-sm muted">${oq ? esc(oq.text) : ""}</td></tr>`;
         }).join("");
       }
     }
 
-    function renderAll() { renderTiles(); renderCharts(); renderTables(); }
+    function renderAll() { renderTiles(); renderQuality(); renderCharts(); renderTables(); }
 
     loadJSON(`data/${id}.json`).then(data => {
       d = data; daily = !!d.days; periods = daily ? d.days : d.months;
@@ -206,7 +292,7 @@
       const LAG = daily ? "chaque jour de marché" : d.frequency === "annuelle" ? "une fois par an, avec un an de décalage environ"
         : (d.source && /Comtrade/.test(d.source.name)) ? "chaque mois, 3 à 6 mois après" : "chaque mois, environ 2 mois après";
       document.getElementById("badges").insertAdjacentHTML("beforeend",
-        `<br><span class="muted">Dernière donnée : ${fmtPeriod(periods[periods.length - 1] || "")} · cette source publie ${LAG}.</span>`);
+        ` ${confBadge(d.quality)}<br><span class="muted">Dernière donnée : ${fmtPeriod(periods[periods.length - 1] || "")} · cette source publie ${LAG}.</span>`);
       if (d.note) document.getElementById("note").innerHTML = `<p class="note">${esc(d.note)}</p>`;
       document.getElementById("source").innerHTML = `Source : <a href="${esc(safeUrl(d.source.url))}" rel="noopener">${esc(d.source.name)}</a>. ${daily ? "Conversion au taux de référence BCE du jour." : (ZONE === "export" ? "Prix = valeur exportée ÷ poids exporté. Conversion en euros au taux moyen BCE de la période." : `Prix = valeur importée ÷ poids importé. Conversion en ${ZONE === "eu" || id.startsWith("ue-") ? "dollars" : "euros"} au taux moyen BCE du mois.`)}`;
       if (typeof echarts !== "undefined") {

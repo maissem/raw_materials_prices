@@ -125,8 +125,11 @@ US_MATERIALS = [
     {"id": "us-lavande", "name": "Huile essentielle de lavande et lavandin", "codes": ["3301295118"]},
     {"id": "us-bergamote", "name": "Huile essentielle de bergamote", "codes": ["3301195110"]},
     {"id": "us-petitgrain", "name": "Huile essentielle de petit-grain", "codes": ["3301295133"]},
-    {"id": "us-iris", "name": "Iris (huile, beurre d'iris)", "codes": ["3301292000"],
-     "note": ("Les importations depuis la France correspondent aux produits d'iris de parfumerie (plusieurs milliers de dollars le kilo). D'autres origines déclarent de gros volumes à très bas prix sous ce code, ce qui écrase la moyenne : regardez la courbe de la France.")},
+    {"id": "us-iris", "name": "Iris : extraits (beurre, absolue)", "codes": ["3301292000"],
+     "note": ("Ce code « huiles d'iris » regroupe le beurre d'iris (10 à 20 % d'irones, de l'ordre de 10 000 à 15 000 €/kg), "
+              "l'absolue (60 à 80 % d'irones, 40 000 à 100 000 €/kg) et des formes diluées. Le rhizome séché n'en fait pas partie. "
+              "Des volumes importants y sont aussi déclarés à 1 à 5 $/kg, surtout depuis la Chine : à ce prix, ce ne peut pas être un "
+              "extrait d'iris. La moyenne affichée est recalculée sans ces déclarations ; la moyenne brute reste visible en pointillés.")},
     {"id": "us-cedre", "name": "Huile essentielle de bois de cèdre", "codes": ["3301295109"]},
     {"id": "us-girofle", "name": "Huile essentielle de clou de girofle", "codes": ["3301295113"]},
     {"id": "us-muscade", "name": "Huile essentielle de muscade", "codes": ["3301295125"]},
