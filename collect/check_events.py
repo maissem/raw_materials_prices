@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ("id", "date", "type", "titre", "resume", "portee", "matieres", "effet_attendu", "sources")
+REQUIRED = ("id", "date", "type", "titre", "resume", "portee", "sources")
+RULES = (None, "mer-rouge", "el-nino", "petrole")
+IMPACT_FIELDS = ("matieres", "canal", "sens", "sens_source", "delai", "pourquoi")
 DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 ID_RE = re.compile(r"^[a-z0-9-]{3,60}$")
 
@@ -57,15 +59,37 @@ def validate(events: list[dict], series_ids: list[str], today: dt.date | None = 
             problems.append(f"{eid} : type inconnu « {e['type']} »")
         if e["portee"] not in ("mondiale", "matiere"):
             problems.append(f"{eid} : portée inconnue « {e['portee']} »")
-        if e["portee"] == "matiere" and not e["matieres"]:
-            problems.append(f"{eid} : événement lié à une matière sans mot-clé")
-        for t in e["matieres"]:
-            if series_ids and t not in tokens:
-                problems.append(f"{eid} : le mot-clé « {t} » ne correspond à aucune série")
+        imps = e.get("impacts") or []
+        if e.get("regle") not in RULES:
+            problems.append(f"{eid} : règle inconnue « {e.get('regle')} »")
+        if e.get("regle") and imps:
+            problems.append(f"{eid} : un événement a soit une règle, soit des impacts, pas les deux")
+        if e["portee"] == "matiere" and not imps:
+            problems.append(f"{eid} : événement lié à une matière sans impact décrit")
+        for k2, imp in enumerate(imps):
+            where = f"{eid} : impact n° {k2 + 1}"
+            miss = [f for f in IMPACT_FIELDS if f not in imp]
+            if miss:
+                problems.append(f"{where} : champs manquants {miss}")
+                continue
+            for t in imp["matieres"]:
+                if series_ids and t not in tokens:
+                    problems.append(f"{where} : le mot-clé « {t} » ne correspond à aucune série")
+            if imp["sens"] not in (None, "hausse", "baisse"):
+                problems.append(f"{where} : sens doit être hausse, baisse ou None")
+            if imp["sens_source"] not in ("source", "mecanisme"):
+                problems.append(f"{where} : sens_source doit être source ou mecanisme")
+            d = imp["delai"]
+            if not (isinstance(d, list) and len(d) == 2 and all(isinstance(x, int) for x in d) and 0 <= d[0] <= d[1] <= 24):
+                problems.append(f"{where} : délai invalide {d} (deux nombres de mois entre 0 et 24)")
+            if imp.get("grandeur", "prix") not in ("prix", "volume"):
+                problems.append(f"{where} : grandeur doit être prix ou volume")
+            if imp.get("pays") is not None and not all(isinstance(c, str) and len(c) == 2 for c in imp["pays"]):
+                problems.append(f"{where} : pays en codes ISO à 2 lettres")
+            if len(imp["pourquoi"]) < 20:
+                problems.append(f"{where} : explication trop courte")
         if e.get("zone") not in (None, "us", "ue"):
             problems.append(f"{eid} : zone inconnue « {e['zone']} »")
-        if e["effet_attendu"] not in (None, "hausse", "baisse"):
-            problems.append(f"{eid} : effet_attendu doit être hausse, baisse ou None")
         if not e["sources"]:
             problems.append(f"{eid} : aucune source")
         for s in e["sources"]:

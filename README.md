@@ -32,7 +32,8 @@ collect/          scripts Python de collecte
   ecb.py          taux de change BCE
   context.py      Brent et indice ONI (El Niño / La Niña)
   events.py       catalogue des événements datés et sourcés (à compléter à la main)
-  build_events.py relie les événements aux séries et mesure la variation des prix qui a suivi
+  impacts.py      exposition de chaque série (pays d'origine, route par la mer Rouge, El Niño) et sensibilité mesurée au pétrole et à El Niño
+  build_events.py relie chaque événement aux seules séries qu'il touche et mesure la variation qui a suivi
   check_events.py vérifie le catalogue (format, dates, mots-clés, liens) : python collect/check_events.py --liens
   run.py          lance tout et écrit site/data/*.json
   references.py   prix de référence par forme de produit (iris : rhizome, beurre, absolue…), sources, rareté, producteurs
@@ -81,7 +82,9 @@ existe ; sans lui, la collecte continue d'écrire les fichiers CSV de `data/`.
 ## Événements
 
 Le catalogue `collect/events.py` liste les événements (politique, climat, transport maritime, pétrole, droits de douane)
-avec leur date et au moins une source. À chaque collecte, `build_events.py` écrit `site/data/events.json`
+avec leur date, au moins une source et, pour chaque matière touchée, le canal (récolte, réglementation, droits de douane…),
+les pays concernés, le sens et le délai attendus. Les événements mondiaux (mer Rouge, El Niño, pétrole) sont reliés aux matières
+par des règles calculées sur les données (`collect/impacts.py`). À chaque collecte, `build_events.py` écrit `site/data/events.json`
 (événements, séries concernées, variation des prix 6 mois après comparée aux 3 mois avant) et `site/data/contexte.json`
 (Brent, indice ONI, épisodes El Niño / La Niña). Les graphiques affichent les événements en traits pointillés numérotés ;
 la page `evenements.html` les rassemble. Tests : `python -m unittest discover tests`.

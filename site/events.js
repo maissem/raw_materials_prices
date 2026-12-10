@@ -4,7 +4,7 @@
 const EV = (() => {
   let data = null, ctx = null, pending = null;
   const KEY = "evenements-affichage";
-  const DEFAULTS = { matiere: true, mondial: true, enso: false, brent: false };
+  const DEFAULTS = { matiere: true, enso: false, brent: false };
   const TYPE_VARS = { politique: "--series-7", climat: "--series-3", logistique: "--series-4", energie: "--series-2", commerce: "--series-5", sanitaire: "--text-2" };
   const ACCORD = {
     confirme: "la variation va dans le sens annoncé par la source et elle est nette",
@@ -44,14 +44,11 @@ const EV = (() => {
     return i;
   }
 
+  // Seuls les événements reliés à l'une des séries affichées (lien établi par le catalogue ou par les données).
   function relevant(ids) {
-    if (!data) return [];
+    if (!data || !prefs().matiere) return [];
     const set = new Set(ids);
-    const p = prefs();
-    return data.events.filter(e => {
-      const mine = (e.series || []).some(s => set.has(s));
-      return (mine && p.matiere) || (e.portee === "mondiale" && p.mondial);
-    });
+    return data.events.filter(e => (e.liens || []).some(l => set.has(l.serie)));
   }
 
   // Événements visibles sur l'axe affiché, du plus ancien au plus récent, numérotés.
@@ -133,34 +130,79 @@ const EV = (() => {
     return new Date(d + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   }
 
-  function measureText(m) {
-    if (m.statut !== "ok") return `<span class="muted">${esc(m.nom)} : ${esc(m.raison || "pas de mesure")}.</span>`;
-    const rank = num(m.rang) !== null ? ` · plus forte que ${Math.round(m.rang * 100)} % des variations sur 6 mois de cette série` : "";
-    const acc = m.accord ? ` <span class="acc ${esc(m.accord)}" title="${esc(ACCORD[m.accord] || "")}">${m.accord === "confirme" ? "effet net" : m.accord === "faible" ? "effet faible" : "sens contraire"}</span>` : "";
-    return `${esc(m.nom)} : <strong class="${m.variation > 0 ? "up" : m.variation < 0 ? "down" : ""}">${fmtPct(m.variation)}</strong>
-      <span class="muted">(${esc(m.devise || "")}, moyenne des 6 mois suivants / des 3 mois précédents${rank})</span>${acc}`;
+  const pct = v => `<strong class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${fmtPct(v)}</strong>`;
+  const CANAL_SENS = { hausse: "hausse", baisse: "baisse" };
+
+  function linkText(l) {
+    const what = l.grandeur === "volume" ? "des volumes importés" : "du prix";
+    const exp = num(l.exposition) !== null ? ` · ${Math.round(l.exposition * 100)} % de la série${l.pays && l.pays.length ? " (" + l.pays.map(esc).join(", ") + ")" : ""}` : "";
+    const sens = l.sens ? `${CANAL_SENS[l.sens]} ${what} attendue${l.sens_source === "source" ? " (annoncée par la source)" : l.sens_source === "historique" ? " (d'après l'historique)" : " (raisonnement)"}`
+      : `sens incertain`;
+    const win = `${l.delai[0]} à ${l.delai[1]} mois après`;
+    const m = l.mesure || {};
+    let measured;
+    if (m.statut !== "ok") measured = `<span class="muted">${esc(m.raison || "pas de mesure")}</span>`;
+    else {
+      const rank = num(m.rang) !== null ? `, plus forte que ${Math.round(m.rang * 100)} % des variations habituelles` : "";
+      measured = `mesuré : ${pct(m.variation)} <span class="muted">(${esc(l.unite || "")}${rank})</span>`;
+    }
+    const acc = l.accord ? ` <span class="acc ${esc(l.accord)}" title="${esc(ACCORD[l.accord] || "")}">${l.accord === "confirme" ? "confirmé" : l.accord === "faible" ? "effet faible" : "sens contraire"}</span>` : "";
+    return `<a href="matiere.html?id=${esc(safeId(l.serie) || "")}">${esc(l.nom)}</a>
+      <span class="muted">· ${esc(l.canal)}${exp} · ${sens}, ${win}</span><br>${measured}${acc}`;
   }
 
   function item(e, n, onlyIds) {
     const color = typeColor(e.type);
     const srcs = (e.sources || []).map(s => `<a href="${esc(safeUrl(s.url))}" rel="noopener" target="_blank">${esc(s.nom)}</a>${s.date ? ` <span class="muted">(${esc(fmtDate(s.date))})</span>` : ""}`).join(" · ");
-    let mesures = e.mesures || [];
-    if (onlyIds) mesures = mesures.filter(m => onlyIds.has(m.serie) || m.serie === "brent");
-    const expect = e.effet_attendu ? `<p class="muted">Effet annoncé par la source : ${e.effet_attendu === "hausse" ? "hausse" : "baisse"} des prix.</p>` : "";
+    let liens = e.liens || [];
+    if (onlyIds) liens = liens.filter(l => onlyIds.has(l.serie));
+    const whys = [...new Set(liens.map(l => l.pourquoi))];
+    const why = whys.length === 1 ? `<p class="ev-why"><strong>Lien avec ${onlyIds ? "cette matière" : "ces matières"} :</strong> ${esc(whys[0])}</p>` : "";
+    const counts = !onlyIds && liens.length ? (() => {
+      const c = { confirme: 0, faible: 0, contraire: 0 };
+      liens.forEach(l => { if (l.accord) c[l.accord]++; });
+      const tot = c.confirme + c.faible + c.contraire;
+      return tot ? `<p class="muted">Bilan : ${c.confirme} lien(s) confirmé(s), ${c.faible} faible(s), ${c.contraire} en sens contraire, sur ${tot} mesurables.</p>` : "";
+    })() : "";
+    const none = !liens.length && !onlyIds ? `<p class="muted">${e.regle === "petrole"
+      ? "Aucune matière suivie n'a de sensibilité nette au prix du pétrole dans son historique (ou le Brent n'est pas encore chargé) : l'événement n'est relié à aucune."
+      : e.regle ? "Aucune matière suivie n'est assez exposée pour être reliée à cet événement."
+      : "Aucune matière suivie n'en dépend directement : affiché pour le contexte seulement."}</p>` : "";
+    const brent = e.brent && e.brent.statut === "ok" ? `<p class="muted">Pétrole Brent : ${pct(e.brent.variation)} en moyenne sur les 3 mois suivants.</p>` : "";
+    const rows = liens.map(l => `<li>${linkText(l)}${whys.length > 1 ? `<div class="muted">${esc(l.pourquoi)}</div>` : ""}</li>`).join("");
     return `<li class="ev" id="ev-${esc(e.id)}" style="--ev:${esc(color)}">
       <div class="ev-head">${n ? `<span class="ev-n">${n}</span>` : ""}<span class="ev-type">${esc(e.type_libelle)}</span>
-        <span class="muted">${esc(fmtDate(e.date))}${e.fin ? " → " + esc(fmtDate(e.fin)) : ""}${e.portee === "mondiale" ? " · événement mondial" : ""}</span></div>
+        <span class="muted">${esc(fmtDate(e.date))}${e.fin ? " → " + esc(fmtDate(e.fin)) : ""}</span></div>
       <div class="ev-title">${esc(e.titre)}</div>
-      <p>${esc(e.resume)}</p>${expect}
-      ${mesures.length ? `<ul class="ev-mes">${mesures.map(m => `<li>${measureText(m)}</li>`).join("")}</ul>` : ""}
+      <p>${esc(e.resume)}</p>${brent}${why}${none}
+      ${rows ? (!onlyIds && liens.length > 4 ? `<details><summary>${liens.length} séries de prix reliées</summary><ul class="ev-mes">${rows}</ul></details>` : `<ul class="ev-mes">${rows}</ul>`) : ""}
+      ${counts}
       <p class="muted">Source${(e.sources || []).length > 1 ? "s" : ""} : ${srcs}</p>
     </li>`;
+  }
+
+  // Sensibilité de la série au pétrole et à El Niño, mesurée sur tout l'historique.
+  function sensitivityText(id) {
+    const s = data && data.sensibilites && data.sensibilites[id];
+    if (!s) return "";
+    const out = [];
+    const o = s.petrole;
+    if (o) out.push(o.lien === "net"
+      ? `<li><strong>Pétrole :</strong> ce prix suit le Brent avec ${o.decalage} mois de décalage (corrélation ${new Intl.NumberFormat("fr-FR", { signDisplay: "always" }).format(o.r)} sur ${o.n} mois ; +10 % de pétrole ≈ ${fmtPct(o.elasticite * 0.1)} sur ce prix).</li>`
+      : `<li><strong>Pétrole :</strong> pas de lien net avec le prix du Brent dans l'historique (corrélation la plus forte ${new Intl.NumberFormat("fr-FR", { signDisplay: "always" }).format(o.r)}, ${o.n} mois).</li>`);
+    const n = s.el_nino;
+    if (n) {
+      const after = num(n.apres_el_nino) !== null && num(n.autres_mois) !== null
+        ? ` Dans les 12 mois qui suivent un El Niño modéré ou plus, le prix a varié en moyenne de ${fmtPct(n.apres_el_nino)}, contre ${fmtPct(n.autres_mois)} le reste du temps.` : "";
+      out.push(`<li><strong>El Niño :</strong> ${n.lien === "net" ? "lien net" : "pas de lien net"} entre l'indice El Niño et la variation du prix sur les 12 mois suivants (corrélation ${new Intl.NumberFormat("fr-FR", { signDisplay: "always" }).format(n.r)}).${after}</li>`);
+    }
+    return out.length ? `<div class="ev-sens"><p class="muted">Mesuré sur tout l'historique de cette série :</p><ul>${out.join("")}</ul></div>` : "";
   }
 
   function controls(el, onChange) {
     const p = prefs();
     const box = (k, label) => `<label><input type="checkbox" data-k="${k}" ${p[k] ? "checked" : ""}> ${label}</label>`;
-    el.innerHTML = box("matiere", "Événements de cette matière") + box("mondial", "Événements mondiaux")
+    el.innerHTML = box("matiere", "Événements qui touchent cette matière")
       + box("enso", "El Niño / La Niña") + box("brent", "Pétrole Brent");
     el.addEventListener("change", ev => {
       const k = ev.target.dataset.k; if (!k) return;
@@ -172,11 +214,17 @@ const EV = (() => {
   function renderList(el, vis, ids) {
     if (!el) return;
     if (!data) { el.innerHTML = ""; return; }
-    if (!vis.length) { el.innerHTML = `<p class="muted">Aucun événement du catalogue sur cette période. <a href="evenements.html">Voir tous les événements</a>.</p>`; return; }
+    const sens = ids.length === 1 ? sensitivityText(ids[0]) : "";
+    if (!vis.length) {
+      el.innerHTML = sens + `<p class="muted">Aucun événement du catalogue n'est relié à cette matière sur cette période. <a href="evenements.html">Voir tous les événements</a>.</p>`;
+      return;
+    }
     const only = new Set(ids);
-    el.innerHTML = `<ol class="ev-list">${vis.map(({ e, n }) => item(e, n, only)).join("")}</ol>
-      <p class="muted">Variation = moyenne des 6 mois qui suivent l'événement comparée à celle des 3 mois qui le précèdent, dans la devise de la source.
-      Elle montre si les prix ont bougé, pas que l'événement en est la cause. <a href="evenements.html">Tous les événements et la méthode</a>.</p>`;
+    el.innerHTML = sens + `<ol class="ev-list">${vis.map(({ e, n }) => item(e, n, only)).join("")}</ol>
+      <p class="muted">Un événement n'apparaît ici que s'il a un lien avec la matière : pays d'origine touché (au moins 10 % de la série), route maritime empruntée,
+      pays où El Niño assèche les récoltes, ou sensibilité au pétrole mesurée. « Mesuré » compare la moyenne des mois où l'effet est attendu
+      à celle des 3 mois qui précèdent, dans la devise de la source : cela montre si les prix ont bougé, pas que l'événement en est la cause.
+      <a href="evenements.html">Tous les événements et la méthode</a>.</p>`;
   }
 
   return { load, decorate, ensoName, renderList, controls, item, typeColor, rgba, locate, fmtDate, get data() { return data; }, get context() { return ctx; } };
