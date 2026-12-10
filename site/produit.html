@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matière de parfumerie : toutes les sources de prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <div id="crumbs"></div>
+    <h1 id="title">…</h1>
+    <p class="lead" id="lead"></p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <span class="muted" id="fx"></span>
+    </div>
+
+    <section id="cmpBox" hidden>
+      <h2>Comparer les sources sur un graphique</h2>
+      <p class="chips" id="cmp"></p>
+    </section>
+
+    <div id="groups"></div>
+
+    <section id="refBox" hidden>
+      <h2>Prix de référence par forme de produit</h2>
+      <p class="muted">Fourchettes du marché, datées et sourcées, qui servent à vérifier les prix calculés à partir des douanes.</p>
+      <div id="refs"></div>
+    </section>
+
+    <section id="siblingsBox" hidden>
+      <h2 id="siblingsTitle">Dans la même famille</h2>
+      <p class="chips" id="siblings"></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
+    let data, refs, byId, fam, mt;
+
+    function row(m, cur) {
+      const spark = cur === "eur" ? m.spark : (m.spark || []).map(v => num(v) === null ? null : v * data.eur_usd);
+      return `<tr>
+        <td><a href="matiere.html?id=${esc(m.id)}">${esc(m.name)}</a><div class="muted">${esc(sourceKind(m)[1])} · ${esc(m.source || "")}</div></td>
+        <td class="hide-sm">${confBadge(m.quality)}</td>
+        <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
+        <td class="hide-sm muted">${fmtPeriod(m.price_period || m.last_period)}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
+        <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
+        <td class="hide-sm">${sparkline(spark)}</td></tr>`;
+    }
+
+    function render(cur) {
+      const rows = mt.series.map(s => byId[s]).filter(Boolean);
+      const h = headline(mt, byId);
+      const priced = rows.filter(m => num(m.eur_kg) !== null && !(m.quality && m.quality.grade === "très faible"));
+      const k = cur === "usd" ? data.eur_usd : 1;
+      const lo = priced.length ? Math.min(...priced.map(m => m.eur_kg)) * k : null;
+      const hi = priced.length ? Math.max(...priced.map(m => m.eur_kg)) * k : null;
+      document.getElementById("tiles").innerHTML = `
+        <div class="tile"><div class="label">Dernier prix, source principale</div>
+          <div class="value">${h ? fmtPrice(cur === "eur" ? h.eur_kg : h.usd_kg, cur) : "–"}</div>
+          <div class="sub">${h ? `${esc(sourceKind(h)[1])}, ${fmtPeriod(h.price_period || h.last_period)}` : ""}</div></div>
+        <div class="tile"><div class="label">Sur 12 mois</div>
+          <div class="value ${h ? pctClass(h.change_12) : ""}">${h ? fmtPct(h.change_12) : "–"}</div>
+          <div class="sub">même source</div></div>
+        <div class="tile"><div class="label">Selon la source</div>
+          <div class="value small">${priced.length > 1 ? `${fmtPrice(lo, cur).replace("/kg", "")} à ${fmtPrice(hi, cur)}` : "–"}</div>
+          <div class="sub">derniers prix, hors confiance très faible</div></div>
+        <div class="tile"><div class="label">Sources</div><div class="value">${rows.length}</div>
+          <div class="sub">${[...new Set(rows.map(m => sourceKind(m)[0]))].length} types de prix</div></div>`;
+
+      const groups = {};
+      for (const m of rows) (groups[sourceKind(m)[0]] ||= []).push(m);
+      document.getElementById("groups").innerHTML = Object.keys(KIND_TITLES).filter(g => groups[g]).map(g => `
+        <h2>${esc(KIND_TITLES[g])}</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Série</th><th class="hide-sm">Fiabilité</th><th class="num">Dernier prix</th><th class="hide-sm">Période</th><th class="num">12 mois</th><th class="hide-sm">Tendance</th></tr></thead>
+          <tbody>${groups[g].map(m => row(m, cur)).join("")}</tbody>
+        </table></div>`).join("");
+
+      const fams = (refs && refs.families || []).filter(f => f.id === mt.ref);
+      document.getElementById("refBox").hidden = !fams.length;
+      document.getElementById("refs").innerHTML = fams.map(f => f.products.map(p => `<div class="quality">${productCard(p, cur, data.eur_usd)}</div>`).join("")).join("");
+    }
+
+    Promise.all([loadJSON("data/index.json"), loadJSON("data/references.json").catch(() => null)]).then(([d, r]) => {
+      data = d; refs = r;
+      byId = Object.fromEntries(d.materials.map(m => [m.id, m]));
+      for (const f of d.families || []) for (const x of f.matieres) if (x.id === id) { fam = f; mt = x; }
+      if (!mt) {
+        document.getElementById("title").textContent = "Matière introuvable";
+        document.getElementById("lead").innerHTML = `<a href="./">Voir toutes les matières</a>.`;
+        return;
+      }
+      document.title = `${mt.name} : prix et sources · Matières de parfumerie`;
+      document.getElementById("crumbs").innerHTML = breadcrumb([["Matières", "./"], [fam.name, `./#${fam.id}`], [mt.name, null]]);
+      document.getElementById("title").textContent = mt.name;
+      const n = mt.series.filter(s => byId[s]).length;
+      document.getElementById("lead").textContent = `${mt.form ? mt.form[0].toUpperCase() + mt.form.slice(1) + ". " : ""}`
+        + `${n} série${n > 1 ? "s" : ""} de prix, rangées par type de prix. Cliquez sur une série pour voir son historique, ses pays d'origine et les événements qui l'ont fait bouger.`;
+      document.getElementById("fx").textContent = `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)})`;
+
+      const cmp = (d.comparisons || []).filter(c => safeId(c.id) && (mt.comparisons || []).includes(c.id));
+      if (cmp.length) {
+        document.getElementById("cmpBox").hidden = false;
+        document.getElementById("cmp").innerHTML = cmp.map(c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name)} · ${c.series.length} sources</a>`).join("");
+      }
+      const sib = fam.matieres.filter(x => x.id !== mt.id);
+      if (sib.length) {
+        document.getElementById("siblingsBox").hidden = false;
+        document.getElementById("siblingsTitle").textContent = `Autres matières : ${fam.name.toLowerCase()}`;
+        document.getElementById("siblings").innerHTML = sib.map(x => `<a class="chip" href="produit.html?id=${esc(x.id)}">${esc(x.name)}</a>`).join("");
+      }
+      currencyToggle(document.getElementById("cur"), render);
+      render(getCurrency());
+    }).catch(e => {
+      document.getElementById("groups").innerHTML = `<p>Impossible de charger les données (${esc(e.message)}).</p>`;
+    });
+  </script>
+</body>
+</html>

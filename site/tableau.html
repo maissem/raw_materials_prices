@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toutes les séries de prix · Matières de parfumerie</title>
+  <meta name="description" content="Prix de la vanille, des huiles essentielles, des résinoïdes et des épices de parfumerie, en euros et en dollars, avec leur historique.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <p class="muted"><a href="./">← Les matières par famille</a></p>
+    <h1>Toutes les séries de prix</h1>
+    <p class="lead">Chaque ligne est une série : une matière vue par une source (douanes de l'UE ou des États-Unis,
+      exportations d'un pays producteur, enchères…). Les séries sont rangées par famille puis par matière.</p>
+
+    <div class="toolbar">
+      <div class="seg" id="cur" role="group" aria-label="Devise"></div>
+      <input type="search" class="search" id="q" placeholder="Filtrer : vanille, Madagascar, import UE…" aria-label="Filtrer les séries">
+      <select id="fam" class="select" aria-label="Famille"><option value="">Toutes les familles</option></select>
+      <span class="muted" id="fx"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Matière</th><th class="hide-sm">Type de prix</th><th class="hide-sm">Fiabilité</th><th class="num">Dernier prix</th>
+          <th class="hide-sm">Période</th><th class="num">1 période</th><th class="num">12 mois</th><th class="hide-sm">Tendance</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="8" class="muted">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted">La colonne « Fiabilité » résume les contrôles de plausibilité de chaque série (prix impossibles écartés, mélange de produits sous un même code, écarts entre sources) : <a href="qualite.html">voir le rapport</a>. Les <a href="references.html">prix de référence</a> donnent les fourchettes du marché par forme de produit (par exemple rhizome, beurre et absolue d'iris).</p>
+    <p class="muted">« 1 période » compare au jour d'enchère précédent (cardamome) ou au mois précédent (douanes). La tendance montre les 36 derniers mois, ou les 60 derniers jours d'enchères.</p>
+
+    <section id="cmpBox" hidden>
+      <h2>Comparer les sources</h2>
+      <p class="muted">Le même produit selon plusieurs sources (importations de l'UE et des États-Unis, marchés indiens), sur un seul graphique.</p>
+      <p class="chips" id="cmp"></p>
+      <h3>Prix à l'import par pays-port</h3>
+      <p class="muted">Union européenne, Pays-Bas (Rotterdam), Espagne, Royaume-Uni et États-Unis sur un même graphique.</p>
+      <p class="chips" id="cmpPorts"></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    let data;
+    function row(m, cur) {
+      if (!safeId(m.id)) return "";
+      const page = `matiere.html?id=${m.id}`;
+      const spark = cur === "eur" ? m.spark : (m.spark || []).map(v => num(v) === null ? null : v * data.eur_usd);
+      return `<tr>
+            <td class="sub"><a href="${page}">${esc(m.name)}</a><div class="muted">${esc(sourceKind(m)[1])}</div></td>
+            <td class="hide-sm">${badge(m.level)}</td>
+            <td class="hide-sm">${confBadge(m.quality)}${m.quality && m.quality.corrected ? ' <span class="muted" title="Moyenne recalculée sans les déclarations à un prix impossible pour ce produit">corrigé</span>' : ""}</td>
+            <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
+            <td class="hide-sm muted">${fmtPeriod(m.price_period || m.last_period)}${m.price_period && m.price_period !== m.last_period ? ` <span title="Pas de prix plausible depuis : périodes écartées ou volumes trop faibles. Dernière donnée de la source : ${esc(fmtPeriod(m.last_period))}.">ⓘ</span>` : ""}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
+            <td class="num ${pctClass(m.change_1)}">${fmtPct(m.change_1)}</td>
+            <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
+            <td class="hide-sm">${sparkline(spark)}</td></tr>`;
+    }
+    function render(cur) {
+      const q = norm(document.getElementById("q").value.trim());
+      const fam = document.getElementById("fam").value;
+      const byId = Object.fromEntries(data.materials.map(m => [m.id, m]));
+      const seen = new Set();
+      const match = (m, ...ctx) => !q || norm([m.name, sourceKind(m)[1], ...ctx].join(" ")).includes(q);
+      let html = "";
+      for (const f of data.families || []) {
+        if (fam && f.id !== fam) continue;
+        let fh = "";
+        for (const mt of f.matieres) {
+          const rows = mt.series.map(s => byId[s]).filter(m => m && !m.hidden && !seen.has(m.id) && match(m, f.name, mt.name));
+          rows.forEach(m => seen.add(m.id));
+          if (!rows.length) continue;
+          fh += `<tr class="mat"><td colspan="8"><a href="produit.html?id=${esc(mt.id)}">${esc(mt.name)}</a></td></tr>` + rows.map(m => row(m, cur)).join("");
+        }
+        if (fh) html += `<tr class="cat"><td colspan="8">${esc(f.name)}</td></tr>` + fh;
+      }
+      const rest = fam ? [] : data.materials.filter(m => !m.hidden && !seen.has(m.id) && !(data.families || []).some(f => f.matieres.some(mt => mt.series.includes(m.id))) && match(m));
+      if (rest.length) html += `<tr class="cat"><td colspan="8">Autres séries</td></tr>` + rest.map(m => row(m, cur)).join("");
+      document.getElementById("rows").innerHTML = html || `<tr><td colspan="8" class="muted">Aucune série ne correspond.</td></tr>`;
+    }
+    loadJSON("data/index.json").then(d => {
+      data = d;
+      document.getElementById("fx").textContent =
+        `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)}) · mis à jour le ${new Date(d.generated_at).toLocaleDateString("fr-FR")}`;
+      const cmp = (d.comparisons || []).filter(c => safeId(c.id));
+      if (cmp.length) {
+        document.getElementById("cmpBox").hidden = false;
+        const chip = c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name.replace(" par pays-port", ""))}</a>`;
+        document.getElementById("cmp").innerHTML = cmp.filter(c => !c.id.endsWith("-ports")).map(chip).join("");
+        document.getElementById("cmpPorts").innerHTML = cmp.filter(c => c.id.endsWith("-ports")).map(chip).join("");
+      }
+      const famSel = document.getElementById("fam");
+      famSel.innerHTML += (d.families || []).map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
+      const p = new URLSearchParams(location.search);
+      if (p.get("famille") && (d.families || []).some(f => f.id === p.get("famille"))) famSel.value = p.get("famille");
+      if (p.get("q")) document.getElementById("q").value = p.get("q").slice(0, 60);
+      famSel.addEventListener("change", () => render(getCurrency()));
+      document.getElementById("q").addEventListener("input", () => render(getCurrency()));
+      currencyToggle(document.getElementById("cur"), render);
+      render(getCurrency());
+    }).catch(e => {
+      document.getElementById("rows").innerHTML = `<tr><td colspan="8">Impossible de charger les données (${esc(e.message)}).</td></tr>`;
+    });
+  </script>
+</body>
+</html>

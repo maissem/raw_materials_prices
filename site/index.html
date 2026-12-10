@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prix des matières premières de parfumerie</title>
-  <meta name="description" content="Prix de la vanille, des huiles essentielles, des résinoïdes et des épices de parfumerie, en euros et en dollars, avec leur historique.">
+  <meta name="description" content="Prix de la vanille, des huiles essentielles, des résinoïdes et des épices de parfumerie, rangés par famille, en euros et en dollars, avec leur historique.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -17,79 +17,135 @@
 
   <main class="wrap">
     <h1>Prix des matières premières de parfumerie</h1>
-    <p class="lead">Vanille, huiles essentielles, résinoïdes et épices : derniers prix connus et historique.
-      Ces matières ne sont pas cotées en bourse ; chaque prix indique d'où il vient et ce qu'il mesure.</p>
+    <p class="lead">Les matières sont rangées par famille, comme dans un orgue à parfums. Chaque fiche réunit
+      toutes les sources de prix d'une matière : douanes, pays producteurs, marchés. Ces matières ne sont pas
+      cotées en bourse ; chaque prix indique d'où il vient et ce qu'il mesure.</p>
+
+    <div class="tiles" id="summary"></div>
 
     <div class="toolbar">
+      <input type="search" class="search" id="q" placeholder="Chercher une matière, un pays…" aria-label="Chercher une matière">
       <div class="seg" id="cur" role="group" aria-label="Devise"></div>
       <span class="muted" id="fx"></span>
     </div>
+    <div class="filters" id="famFilter" role="group" aria-label="Familles"></div>
 
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Matière</th><th class="hide-sm">Type de prix</th><th class="hide-sm">Fiabilité</th><th class="num">Dernier prix</th>
-          <th class="hide-sm">Période</th><th class="num">1 période</th><th class="num">12 mois</th><th class="hide-sm">Tendance</th>
-        </tr></thead>
-        <tbody id="rows"><tr><td colspan="8" class="muted">Chargement…</td></tr></tbody>
-      </table>
-    </div>
-    <p class="muted">La colonne « Fiabilité » résume les contrôles de plausibilité de chaque série (prix impossibles écartés, mélange de produits sous un même code, écarts entre sources) : <a href="qualite.html">voir le rapport</a>. Les <a href="references.html">prix de référence</a> donnent les fourchettes du marché par forme de produit (par exemple rhizome, beurre et absolue d'iris).</p>
-    <p class="muted">« 1 période » compare au jour d'enchère précédent (cardamome) ou au mois précédent (douanes). La tendance montre les 36 derniers mois, ou les 60 derniers jours d'enchères.</p>
-
-    <section id="cmpBox" hidden>
-      <h2>Comparer les sources</h2>
-      <p class="muted">Le même produit selon plusieurs sources (importations de l'UE et des États-Unis, marchés indiens), sur un seul graphique.</p>
-      <p class="chips" id="cmp"></p>
-      <h3>Prix à l'import par pays-port</h3>
-      <p class="muted">Union européenne, Pays-Bas (Rotterdam), Espagne, Royaume-Uni et États-Unis sur un même graphique.</p>
-      <p class="chips" id="cmpPorts"></p>
+    <section id="moves" hidden>
+      <h2>Les plus fortes variations sur 12 mois</h2>
+      <div class="moves">
+        <div class="card"><div class="muted">Hausses</div><ol class="move-list" id="ups"></ol></div>
+        <div class="card"><div class="muted">Baisses</div><ol class="move-list" id="downs"></ol></div>
+      </div>
+      <p class="muted">Prix de la source principale de chaque matière, hors prix de confiance très faible.</p>
     </section>
+
+    <div id="families"><p class="muted">Chargement…</p></div>
+
+    <p class="muted" id="empty" hidden>Aucune matière ne correspond à cette recherche.
+      <a id="emptyLink" href="tableau.html">Chercher aussi dans toutes les séries</a>.</p>
+
+    <h2>Aller plus loin</h2>
+    <p class="chips">
+      <a class="chip" href="tableau.html">Toutes les séries de prix en tableau</a>
+      <a class="chip" href="evenements.html">Événements qui ont fait bouger les prix</a>
+      <a class="chip" href="references.html">Fourchettes de prix de référence</a>
+      <a class="chip" href="qualite.html">Fiabilité des prix</a>
+    </p>
   </main>
 
-  <footer><div class="wrap" id="foot">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, HMRC, Comex Stat, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
 
   <script src="app.js"></script>
   <script>
-    let data;
-    function render(cur) {
-      const groups = {};
-      for (const m of data.materials) if (!m.hidden) (groups[m.category] ||= []).push(m);
-      let html = "";
-      for (const [cat, items] of Object.entries(groups)) {
-        html += `<tr class="cat"><td colspan="8">${esc(cat)}</td></tr>`;
-        for (const m of items) {
-          if (!safeId(m.id)) continue;
-          const page = `matiere.html?id=${m.id}`;
-          const spark = cur === "eur" ? m.spark : (m.spark || []).map(v => num(v) === null ? null : v * data.eur_usd);
-          html += `<tr>
-            <td><a href="${page}">${esc(m.name)}</a></td>
-            <td class="hide-sm">${badge(m.level)}</td>
-            <td class="hide-sm">${confBadge(m.quality)}${m.quality && m.quality.corrected ? ' <span class="muted" title="Moyenne recalculée sans les déclarations à un prix impossible pour ce produit">corrigé</span>' : ""}</td>
-            <td class="num">${fmtPrice(cur === "eur" ? m.eur_kg : m.usd_kg, cur)}</td>
-            <td class="hide-sm muted">${fmtPeriod(m.price_period || m.last_period)}${m.price_period && m.price_period !== m.last_period ? ` <span title="Pas de prix plausible depuis : périodes écartées ou volumes trop faibles. Dernière donnée de la source : ${esc(fmtPeriod(m.last_period))}.">ⓘ</span>` : ""}${m.late ? ' <span class="late" title="Plus ancien que le délai habituel de la source">en retard</span>' : ""}</td>
-            <td class="num ${pctClass(m.change_1)}">${fmtPct(m.change_1)}</td>
-            <td class="num ${pctClass(m.change_12)}">${fmtPct(m.change_12)}</td>
-            <td class="hide-sm">${sparkline(spark)}</td></tr>`;
-        }
-      }
-      document.getElementById("rows").innerHTML = html;
+    let data, byId = {}, fam = "";
+
+    // Carte d'une matière : prix de sa source principale, variation sur 12 mois, tendance, nombre de sources.
+    function card(mt, cur) {
+      const h = headline(mt, byId);
+      const n = mt.series.filter(s => byId[s]).length;
+      const price = h ? (cur === "eur" ? h.eur_kg : h.usd_kg) : null;
+      const spark = !h ? [] : cur === "eur" ? h.spark : (h.spark || []).map(v => num(v) === null ? null : v * data.eur_usd);
+      return `<a class="mcard" href="produit.html?id=${esc(mt.id)}">
+        <span class="mname">${esc(mt.name)}</span>
+        ${mt.form ? `<span class="mform">${esc(mt.form)}</span>` : ""}
+        <span class="mprice">${fmtPrice(price, cur)}${h && num(h.change_12) !== null ? ` <span class="mchg ${pctClass(h.change_12)}">${fmtPct(h.change_12)} <span class="muted">sur 12 mois</span></span>` : ""}</span>
+        ${sparkline(spark, 200, 36)}
+        <span class="mmeta">${h ? `${esc(sourceKind(h)[1])} · ${fmtPeriod(h.price_period || h.last_period)}` : ""}</span>
+        <span class="mfoot">${h ? confBadge(h.quality) : ""} <span class="muted">${n} source${n > 1 ? "s" : ""}</span></span>
+      </a>`;
     }
+
+    function matches(f, mt, q) {
+      if (!q) return true;
+      const words = [f.name, mt.name, mt.form, ...mt.series.map(s => byId[s] ? byId[s].name : "")];
+      return norm(words.join(" ")).includes(q);
+    }
+
+    function render(cur) {
+      const q = norm(document.getElementById("q").value.trim());
+      let html = "", shown = 0;
+      for (const f of data.families) {
+        if (fam && f.id !== fam) continue;
+        const items = f.matieres.filter(mt => matches(f, mt, q));
+        if (!items.length) continue;
+        shown += items.length;
+        html += `<section class="family" id="${esc(f.id)}">
+          <h2>${esc(f.name)} <span class="count">${items.length}</span></h2>
+          <p class="muted">${esc(f.description || "")}</p>
+          <div class="mgrid">${items.map(mt => card(mt, cur)).join("")}</div></section>`;
+      }
+      document.getElementById("families").innerHTML = html;
+      document.getElementById("empty").hidden = shown > 0;
+      document.getElementById("emptyLink").href = "tableau.html" + (q ? `?q=${encodeURIComponent(document.getElementById("q").value.trim())}` : "");
+      renderMoves(cur);
+    }
+
+    function renderMoves() {
+      const all = [];
+      for (const f of data.families) for (const mt of f.matieres) {
+        const h = headline(mt, byId);
+        if (h && num(h.change_12) !== null && !(h.quality && h.quality.grade === "très faible")) all.push({ mt, h });
+      }
+      const li = ({ mt, h }) => `<li><a href="produit.html?id=${esc(mt.id)}">${esc(mt.name)}</a> <span class="${pctClass(h.change_12)}">${fmtPct(h.change_12)}</span></li>`;
+      const ups = all.filter(x => x.h.change_12 > 0).sort((a, b) => b.h.change_12 - a.h.change_12).slice(0, 5);
+      const downs = all.filter(x => x.h.change_12 < 0).sort((a, b) => a.h.change_12 - b.h.change_12).slice(0, 5);
+      document.getElementById("ups").innerHTML = ups.map(li).join("") || "<li class='muted'>Aucune</li>";
+      document.getElementById("downs").innerHTML = downs.map(li).join("") || "<li class='muted'>Aucune</li>";
+      document.getElementById("moves").hidden = all.length === 0 || fam !== "" || document.getElementById("q").value.trim() !== "";
+    }
+
+    function renderFilter() {
+      const b = (id, label, n) => `<button type="button" data-f="${esc(id)}" aria-pressed="${fam === id}">${esc(label)}${n !== undefined ? ` · ${n}` : ""}</button>`;
+      document.getElementById("famFilter").innerHTML = b("", "Toutes les familles") + data.families.map(f => b(f.id, f.name, f.matieres.length)).join("");
+    }
+
     loadJSON("data/index.json").then(d => {
       data = d;
-      document.getElementById("fx").textContent =
-        `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)}) · mis à jour le ${new Date(d.generated_at).toLocaleDateString("fr-FR")}`;
-      const cmp = (d.comparisons || []).filter(c => safeId(c.id));
-      if (cmp.length) {
-        document.getElementById("cmpBox").hidden = false;
-        const chip = c => `<a class="chip" href="compare.html?id=${c.id}">${esc(c.name.replace(" par pays-port", ""))}</a>`;
-        document.getElementById("cmp").innerHTML = cmp.filter(c => !c.id.endsWith("-ports")).map(chip).join("");
-        document.getElementById("cmpPorts").innerHTML = cmp.filter(c => c.id.endsWith("-ports")).map(chip).join("");
-      }
+      data.families ||= [];
+      byId = Object.fromEntries(d.materials.map(m => [m.id, m]));
+      const nMat = data.families.reduce((a, f) => a + f.matieres.length, 0);
+      const nSeries = d.materials.filter(m => !m.hidden).length;
+      const sources = new Set(d.materials.map(m => m.source)).size;
+      document.getElementById("summary").innerHTML = `
+        <div class="tile"><div class="label">Familles</div><div class="value">${data.families.length}</div><div class="sub">agrumes, fleurs, épices, bois…</div></div>
+        <div class="tile"><div class="label">Matières suivies</div><div class="value">${nMat}</div><div class="sub">chacune avec sa fiche</div></div>
+        <div class="tile"><div class="label">Séries de prix</div><div class="value">${nSeries}</div><div class="sub">publiées par ${sources} organismes</div></div>
+        <div class="tile"><div class="label">Mise à jour</div><div class="value">${new Date(d.generated_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</div><div class="sub">collecte quotidienne</div></div>`;
+      document.getElementById("fx").textContent = `1 € = ${d.eur_usd.toLocaleString("fr-FR")} $ (BCE, ${fmtPeriod(d.eur_usd_date)})`;
+      const hash = location.hash.slice(1);
+      if (data.families.some(f => f.id === hash)) fam = hash;
+      renderFilter();
+      document.getElementById("famFilter").addEventListener("click", e => {
+        const btn = e.target.closest("button"); if (!btn) return;
+        fam = btn.dataset.f;
+        history.replaceState(null, "", fam ? `#${fam}` : location.pathname);
+        renderFilter(); render(getCurrency());
+      });
+      document.getElementById("q").addEventListener("input", () => render(getCurrency()));
       currencyToggle(document.getElementById("cur"), render);
       render(getCurrency());
     }).catch(e => {
-      document.getElementById("rows").innerHTML = `<tr><td colspan="8">Impossible de charger les données (${esc(e.message)}).</td></tr>`;
+      document.getElementById("families").innerHTML = `<p>Impossible de charger les données (${esc(e.message)}).</p>`;
     });
   </script>
 </body>
