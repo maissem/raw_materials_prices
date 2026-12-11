@@ -8,6 +8,7 @@
 """
 
 import io
+import time
 
 import pandas as pd
 import requests
@@ -31,10 +32,23 @@ def parse_brent(text: str) -> pd.Series:
     return pd.Series(df["value"].values, index=df["date"].str[:7], name="brent_usd_bbl")
 
 
+def _get(url: str, tries: int = 3) -> str:
+    """Télécharge avec plusieurs essais : FRED répond parfois trop lentement (délai dépassé le 2026-12-11)."""
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=(15, 120))
+            r.raise_for_status()
+            return r.text
+        except requests.RequestException as exc:
+            last = exc
+            if i < tries - 1:
+                time.sleep(20 * (i + 1))
+    raise last
+
+
 def fetch_brent() -> pd.Series:
-    r = requests.get(BRENT_URL, headers=HEADERS, timeout=60)
-    r.raise_for_status()
-    return parse_brent(r.text)
+    return parse_brent(_get(BRENT_URL))
 
 
 def parse_oni(text: str) -> pd.Series:
@@ -50,9 +64,7 @@ def parse_oni(text: str) -> pd.Series:
 
 
 def fetch_oni() -> pd.Series:
-    r = requests.get(ONI_URL, headers=HEADERS, timeout=60)
-    r.raise_for_status()
-    return parse_oni(r.text)
+    return parse_oni(_get(ONI_URL))
 
 
 def strength(peak: float) -> str:
