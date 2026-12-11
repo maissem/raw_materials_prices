@@ -16,7 +16,7 @@
   </div></header>
 
   <main class="wrap">
-    <p class="muted"><a href="./">← Toutes les matières</a></p>
+    <p class="muted" id="back"><a href="./">← Toutes les matières</a></p>
     <h1 id="title">…</h1>
     <p class="lead">Le même produit vu par plusieurs sources indépendantes. Quand elles évoluent ensemble, le signal est fiable ;
       un écart durable vient souvent d'une différence de qualité, d'origine ou de stade de commercialisation (enchère au producteur, prix à l'import).</p>
@@ -147,6 +147,9 @@
     loadJSON("data/index.json").then(async idx => {
       const c = (idx.comparisons || []).find(x => x.id === id);
       if (!c) throw new Error("Comparaison introuvable");
+      const home = (idx.families || []).flatMap(f => f.matieres.map(m => [f, m])).find(([, m]) => (m.comparisons || []).includes(c.id));
+      if (home) document.getElementById("back").outerHTML = breadcrumb([["Matières", "./"], [home[0].name, `./#${home[0].id}`],
+        [home[1].name, `produit.html?id=${home[1].id}`], ["Comparer les sources", null]]);
       document.title = `${c.name} : comparer les sources`;
       document.getElementById("title").textContent = `${c.name} : comparer les sources`;
       const ids = c.series.map(safeId).filter(Boolean);

@@ -134,3 +134,50 @@ function productCard(p, cur, rate) {
   const pr = p.producers_text ? `<li>Producteurs : ${esc(p.producers_text)}${p.producers_sources ? ` <span class="src">(${sourceList(p.producers_sources)})</span>` : ""}</li>` : "";
   return `<h3>${esc(p.name)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ""}<ul>${rg}${b}${ra}${pr}</ul>`;
 }
+
+// ── Familles et matières (classement fait par collect/families.py) ──
+
+// Texte sans accents ni majuscules, pour la recherche.
+function norm(s) { return String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+
+const PORT_NAMES = { nl: "Pays-Bas", es: "Espagne", uk: "Royaume-Uni" };
+// Type de source d'une série, en clair et en peu de mots : [groupe, libellé court].
+function sourceKind(m) {
+  const id = m.id || "", src = m.source || "";
+  if (m.category === "Prix par pays d'origine") {
+    if (id.startsWith("miroir-")) return ["origine", "Par origine, tous pays acheteurs"];
+    if (id.startsWith("ue-")) return ["origine", "Par origine, import UE"];
+    return ["origine", "Par origine, import États-Unis"];
+  }
+  if (/^(nl|es|uk)-/.test(id)) return ["import", `Import ${PORT_NAMES[id.slice(0, 2)]}`];
+  if (num(m.level) === 2) return ["marche", "Enchères (Inde)"];
+  if (num(m.level) === 4) return ["marche", "Marché de gros (Inde)"];
+  if (num(m.level) === 5) return ["export", "Export du pays producteur"];
+  if (/Eurostat/i.test(src)) return ["import", "Import UE"];
+  if (/Census/i.test(src)) return ["import", "Import États-Unis"];
+  return ["import", "Import"];
+}
+const KIND_TITLES = {
+  import: "Prix à l'import (UE, pays-ports, États-Unis)",
+  export: "Prix à l'export des pays producteurs",
+  origine: "Prix selon le pays d'origine",
+  marche: "Marchés et enchères",
+};
+
+// Série vedette d'une matière : la première, dans l'ordre choisi, qui a un prix publié.
+function headline(mat, byId) {
+  const rows = (mat.series || []).map(s => byId[s]).filter(Boolean);
+  return rows.find(r => !r.hidden && num(r.eur_kg) !== null) || rows.find(r => num(r.eur_kg) !== null) || rows[0] || null;
+}
+
+// Index des matières : id de série → { famille, matière } (la première matière qui la contient).
+function seriesHome(families) {
+  const home = {};
+  for (const f of families || []) for (const m of f.matieres || []) for (const s of m.series || []) home[s] ||= { family: f, matiere: m };
+  return home;
+}
+
+function breadcrumb(parts) {
+  return `<div class="crumbs" role="navigation" aria-label="Fil d'Ariane">${parts.map(([label, href]) =>
+    href ? `<a href="${esc(href)}">${esc(label)}</a>` : `<span>${esc(label)}</span>`).join(" <span aria-hidden=\"true\">›</span> ")}</div>`;
+}

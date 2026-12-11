@@ -16,7 +16,7 @@
   </div></header>
 
   <main class="wrap">
-    <p class="muted"><a href="./">← Toutes les matières</a></p>
+    <div id="crumbs"><p class="muted"><a href="./">← Toutes les matières</a></p></div>
     <h1 id="title">…</h1>
     <p id="badges"></p>
     <div id="note"></div>
@@ -73,6 +73,16 @@
 
   <script src="app.js"></script>
   <script src="events.js"></script>
+  <script>
+    // Fil d'Ariane : famille › matière › cette série (classement de collect/families.py).
+    loadJSON("data/index.json").then(idx => {
+      const sid = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
+      const h = seriesHome(idx.families)[sid];
+      const m = (idx.materials || []).find(x => x.id === sid);
+      if (h) document.getElementById("crumbs").innerHTML = breadcrumb([["Matières", "./"], [h.family.name, `./#${h.family.id}`],
+        [h.matiere.name, `produit.html?id=${h.matiere.id}`], [m ? sourceKind(m)[1] : "Série", null]]);
+    }).catch(() => {});
+  </script>
   <script>
     const id = safeId(new URLSearchParams(location.search).get("id")) || "vanille";
     const RANGES = [["1 an", 12], ["5 ans", 60], ["10 ans", 120], ["Tout", 0]];

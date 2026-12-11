@@ -29,6 +29,7 @@ import store
 import verify
 from migrate_csv import SOURCES, series_rows
 from events import EVENTS
+import families
 from materials import BRAZIL, BRAZIL_CATEGORY, BRAZIL_NOTE, PORT_CATEGORY, PORTS, COMPARISONS, COMTRADE, COMTRADE_CATEGORY, COMTRADE_NOTE, INDIA_MARKETS, ORIGIN_CATEGORY, ORIGINS, MATERIALS, US_CATEGORY, US_MATERIALS, US_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -722,6 +723,9 @@ def main() -> None:
             FAILURES.extend("contrôle de cohérence en échec : " + f for f in verify.failures(verify.run()))
         except Exception as exc:
             FAILURES.append(f"contrôles de cohérence : {exc}")
+    missing = families.unassigned(index)
+    if missing:
+        FAILURES.append("séries sans famille ni matière (collect/families.py) : " + ", ".join(missing))
     _write_alerts(index)
 
     _write("index.json", {
@@ -731,6 +735,8 @@ def main() -> None:
         "eur_usd_date": usd_d.index[-1],
         "materials": index,
     })
+    # Classement du site : familles → matières → séries (collect/families.py).
+    families.add_to_index(OUT / "index.json")
 
     if not args.only:
         # Contrôle de plausibilité : prix impossibles écartés (et expliqués), moyennes corrigées, score de confiance.
