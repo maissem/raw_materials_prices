@@ -173,3 +173,7 @@ footer { margin: 48px 0 32px; color: var(--text-2); font-size: 14px; border-top:
 .flag-out { color: var(--text-2); text-decoration: line-through; }
 .flag-sig { color: #b35c00; }
 .src { font-size: 13px; color: var(--text-2); }
+.ev-why { font-size: 14px; }
+.ev-sens { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 0 0 12px; font-size: 14px; }
+.ev-sens ul { margin: 4px 0; padding-left: 18px; }
+.ev details summary { font-size: 14px; }

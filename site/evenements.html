@@ -41,6 +41,18 @@
       <select id="mat"><option value="">toutes</option></select></label></div>
     <ol class="ev-all" id="list"><li class="muted">Chargement…</li></ol>
 
+    <section id="sensBox" hidden>
+      <h2>Sensibilité de chaque matière au pétrole et à El Niño</h2>
+      <p class="muted">Mesurée sur tout l'historique de chaque série. Pétrole : corrélation entre la variation du prix sur 6 mois et celle du Brent,
+        avec un décalage de 0 à 6 mois. El Niño : corrélation entre l'indice ONI d'un mois et la variation du prix sur les 12 mois suivants.
+        Le seuil de « lien net » est volontairement prudent (les fenêtres se chevauchent et plusieurs décalages sont essayés) :
+        un lien non détecté ne prouve pas qu'il n'existe pas. Seules les matières à lien net au pétrole sont reliées aux événements pétroliers.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Série</th><th class="num">Pétrole</th><th>Décalage</th><th class="num">El Niño</th><th class="num hide-sm">Après El Niño</th><th class="num hide-sm">Autres mois</th></tr></thead>
+        <tbody id="sens"></tbody>
+      </table></div>
+    </section>
+
     <section id="ensoBox" hidden>
       <h2>Épisodes El Niño et La Niña</h2>
       <p class="muted">Calculés à partir de l'indice ONI de la NOAA, avec sa définition : au moins cinq moyennes sur 3 mois consécutives
@@ -52,13 +64,27 @@
     </section>
 
     <section class="prose">
+      <h2>Comment un événement est relié à une matière</h2>
+      <p>Un événement n'est relié à une matière que s'il existe un mécanisme, et seulement pour les séries de prix réellement exposées :</p>
+      <ul>
+        <li><strong>Événement local</strong> (cyclone, décision d'un gouvernement, récolte) : le catalogue indique les matières, les pays touchés, le canal
+          (récolte, réglementation, droits de douane), le sens attendu et le délai. Une série n'est reliée que si au moins 10 % de ce qu'elle mesure vient
+          de ces pays, d'après ses propres données d'origine.</li>
+        <li><strong>Mer Rouge et Suez</strong> : seules les importations de l'UE dont au moins la moitié vient de pays dont la route vers l'Europe passe par la mer Rouge
+          (Madagascar, Comores, Inde, Indonésie, Sri Lanka, Chine…).</li>
+        <li><strong>El Niño</strong> : seules les séries dont au moins la moitié vient de pays où El Niño provoque d'habitude une sécheresse ou une mousson plus faible
+          (Indonésie, Inde, corridor sec d'Amérique centrale), d'après la NOAA et la FAO ; effet attendu 6 à 18 mois plus tard.</li>
+        <li><strong>Pétrole</strong> : seules les séries dont l'historique montre un lien net avec le prix du Brent (tableau ci-dessus).</li>
+        <li><strong>Droits de douane américains</strong> : la valeur en douane ne comprend pas les droits, on mesure donc les volumes importés.</li>
+      </ul>
+      <p>Le sens attendu est marqué « annoncé par la source » quand la source le dit, « raisonnement » quand il découle du mécanisme, et « incertain » sinon.</p>
       <h2>Comment lire la mesure</h2>
-      <p>Pour chaque événement et chaque série de prix concernée, on compare la moyenne des 6 mois qui suivent l'événement
-        à celle des 3 mois qui le précèdent, dans la devise de la source (pour ne pas mélanger l'effet du taux de change).
+      <p>Pour chaque lien, on compare la moyenne des mois où l'effet est attendu (le délai du lien)
+        à celle des 3 mois qui précèdent l'événement, dans la devise de la source (pour ne pas mélanger l'effet du taux de change).
         Ce même calcul est refait pour chaque mois de l'historique de la série : on sait ainsi si la variation observée est ordinaire
         ou inhabituelle pour ce produit (plus forte que 80 % des variations habituelles).</p>
-      <p>Quand une source annonce un effet (par exemple une hausse des prix après un cyclone), le site indique si les données le confirment :
-        <strong>effet net</strong> (même sens et variation inhabituelle), <strong>effet faible</strong> (même sens mais variation ordinaire)
+      <p>Quand un sens est attendu, le site indique si les données le confirment :
+        <strong>confirmé</strong> (même sens et variation inhabituelle), <strong>effet faible</strong> (même sens mais variation ordinaire)
         ou <strong>sens contraire</strong>. Les prix à l'import reflètent des contrats signés plusieurs mois plus tôt : un effet peut apparaître tard ou être lissé.</p>
       <h2>Vérifications automatiques</h2>
       <ul>
@@ -80,7 +106,7 @@
     let cur = getCurrency(), rangeIdx = 1, type = "", mat = "", chart = null, D, C;
 
     function filtered() {
-      return D.events.filter(e => (!type || e.type === type) && (!mat || (e.matieres || []).includes(mat)));
+      return D.events.filter(e => (!type || e.type === type) && (!mat || (e.liens || []).some(l => l.serie === mat)));
     }
 
     function renderChart() {
@@ -133,12 +159,29 @@
         : `<li class="muted">Aucun événement pour ce filtre.</li>`;
     }
 
+    function renderSens() {
+      const S = D.sensibilites || {}, ids = Object.keys(S);
+      if (!ids.length) return;
+      const f = v => num(v) === null ? "–" : new Intl.NumberFormat("fr-FR", { signDisplay: "always", minimumFractionDigits: 2 }).format(v);
+      const cell = (o, key) => !o ? "<td class=\"num\">–</td>" : `<td class="num">${o.lien === "net" ? "<strong>" + f(o.r) + "</strong>" : f(o.r)}</td>`;
+      ids.sort((a, b) => Math.abs((S[b].petrole || {}).r || 0) - Math.abs((S[a].petrole || {}).r || 0));
+      document.getElementById("sensBox").hidden = false;
+      document.getElementById("sens").innerHTML = ids.map(id => {
+        const o = S[id].petrole, n = S[id].el_nino;
+        return `<tr><td><a href="matiere.html?id=${esc(safeId(id) || "")}">${esc((D.noms || {})[id] || id)}</a></td>${cell(o)}
+          <td>${o ? (o.lien === "net" ? `${o.decalage} mois` : "non détecté") : "–"}</td>${cell(n)}
+          <td class="num hide-sm">${n && num(n.apres_el_nino) !== null ? fmtPct(n.apres_el_nino) : "–"}</td>
+          <td class="num hide-sm">${n && num(n.autres_mois) !== null ? fmtPct(n.autres_mois) : "–"}</td></tr>`;
+      }).join("");
+    }
+
     function renderTiles() {
       const a = D.auto_evaluation || {}, tot = (a.confirme || 0) + (a.faible || 0) + (a.contraire || 0);
       const tiles = [
         ["Événements suivis", String(D.events.length), `sources vérifiées le ${EV.fmtDate(D.verifie_le)}`],
-        ["Effets annoncés confirmés", tot ? `${a.confirme || 0} / ${tot}` : "–", "variation nette dans le sens annoncé"],
-        ["Effets faibles ou contraires", tot ? `${(a.faible || 0) + (a.contraire || 0)} / ${tot}` : "–", `dont ${a.contraire || 0} en sens contraire`],
+        ["Liens événement → matière", String(a.liens || 0), `dont ${a.sans_sens || 0} au sens incertain`],
+        ["Confirmés par les données", tot ? `${a.confirme || 0} / ${tot}` : "–", "variation nette, dans le sens attendu"],
+        ["Faibles ou contraires", tot ? `${(a.faible || 0) + (a.contraire || 0)} / ${tot}` : "–", `dont ${a.contraire || 0} en sens contraire`],
       ];
       if (C && C.episodes && C.episodes.length) {
         const last = C.episodes[C.episodes.length - 1];
@@ -161,9 +204,12 @@
         const b = ev.target.closest("button"); if (!b) return;
         type = b.dataset.t; tEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderChart(); if (!chart) renderList();
       });
-      const mats = [...new Set(D.events.flatMap(e => e.matieres || []))].sort();
+      const mats = new Map();
+      D.events.forEach(e => (e.liens || []).forEach(l => mats.set(l.serie, l.nom)));
       const sel = document.getElementById("mat");
-      sel.insertAdjacentHTML("beforeend", mats.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(""));
+      sel.insertAdjacentHTML("beforeend", [...mats].sort((a, b) => a[1].localeCompare(b[1], "fr"))
+        .map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""));
+      renderSens();
       sel.addEventListener("change", () => { mat = sel.value; renderChart(); if (!chart) renderList(); });
 
       if (C && C.episodes && C.episodes.length) {
