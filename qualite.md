@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-10)
+# Rapport de plausibilité des prix (2026-12-11)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
@@ -7,52 +7,81 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 132 points écartés sur 17484 (0.8 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 412 points écartés sur 27947 (1.5 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
 
 | Série | Score | Confiance | Écartés | Signalés | Principale raison |
 |---|---:|---|---:|---:|---|
+| es-rose | 0 | très faible | 23 | 3 | 16 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
+| nl-rose | 0 | très faible | 48 | 0 | Aucun prix plausible récent. |
 | rose | 0 | très faible | 31 | 17 | 15 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
+| uk-rose | 0 | très faible | 46 | 5 | 29 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-rose | 0 | très faible | 77 | 5 | 17 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
+| nl-resinoides | 4 | très faible | 2 | 6 | Prix de 1 à 20 selon l'origine (Inde ~10,37 €/kg, Etats-Unis ~208 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| es-girofle-ylang | 14 | très faible | 34 | 8 | Prix de 1 à 18 selon l'origine (Madagascar ~12,29 €/kg, Inde ~222 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | us-santal | 16 | très faible | 4 | 1 | Prix de 1 à 43 selon l'origine (République dominicaine ~32,86 €/kg, Australie ~1 404 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| uk-girofle-ylang | 17 | très faible | 3 | 3 | Prix de 1 à 17 selon l'origine (Indonésie ~20,56 €/kg, Comores ~345 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | us-iris | 18 | très faible | 8 | 0 | Prix de 1 à 813 selon l'origine (Chine ~1,81 €/kg, France ~1 471 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| uk-resinoides | 20 | très faible | 6 | 0 | Prix de 1 à 23 selon l'origine (Inde ~6,85 €/kg, Suisse ~159 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | export-huiles-bulgarie | 25 | très faible | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-cedre | 28 | très faible | 8 | 2 | Prix de 1 à 130 selon l'origine (Malaisie ~0,94 €/kg, Suisse ~123 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | miroir-vetiver-haiti | 30 | très faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | resinoides | 32 | très faible | 1 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-jasmin | 39 | faible | 16 | 7 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-resinoides | 39 | faible | 0 | 2 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| es-resinoides | 40 | faible | 27 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | girofle-ylang | 40 | faible | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| nl-girofle-ylang | 40 | faible | 3 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| uk-vanilline | 43 | faible | 0 | 1 | Prix de 1 à 12 selon l'origine (Pays-Bas ~12,50 €/kg, Thaïlande ~154 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | us-citronnelle | 43 | faible | 0 | 0 | Prix de 1 à 32 selon l'origine (Chine ~3,68 €/kg, France ~118 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| es-vanilline | 44 | faible | 8 | 9 | Prix de 1 à 26 selon l'origine (Chine ~6,62 €/kg, Thaïlande ~175 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| bresil-lime | 45 | faible | 13 | 3 | Prix de 1 à 7 selon l'origine : qualités différentes selon les pays. |
 | us-ylang-comores | 45 | faible | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | us-petitgrain | 46 | faible | 0 | 1 | Très instable : 46 % de variation médiane d'une période à l'autre. |
 | us-vetiver-haiti | 46 | faible | 5 | 16 | 12 période(s) signalée(s) sur les 36 dernières. |
+| uk-vanille | 48 | faible | 24 | 0 | Prix de 1 à 12 selon l'origine (Ouganda ~26,01 €/kg, Australie ~314 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | export-huiles-comores | 50 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | export-huiles-indonesie | 50 | faible | 1 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| es-orange | 51 | faible | 12 | 3 | Prix de 1 à 8 selon l'origine : qualités différentes selon les pays. |
 | miroir-citron-argentine | 54 | faible | 0 | 12 | 11 période(s) signalée(s) sur les 36 dernières. |
+| es-cardamome | 55 | moyenne | 0 | 0 | Très instable : 56 % de variation médiane d'une période à l'autre. |
+| es-macis | 55 | moyenne | 0 | 2 | Petits volumes (médiane 14,00 kg par période) : quelques lots font la moyenne. |
 | miroir-patchouli-indonesie | 55 | moyenne | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | miroir-ylang-comores | 55 | moyenne | 1 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-romarin | 55 | moyenne | 0 | 2 | Prix de 1 à 5 selon l'origine : qualités différentes selon les pays. |
 | vanille | 55 | moyenne | 0 | 2 | Prix de 1 à 15 selon l'origine (Ouganda ~34,61 €/kg, Polynésie française ~525 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| nl-macis | 56 | moyenne | 1 | 9 | Instable : 32 % de variation médiane d'une période à l'autre. |
 | macis | 57 | moyenne | 0 | 9 | Instable : 25 % de variation médiane d'une période à l'autre. |
 | citron | 59 | moyenne | 1 | 7 | Prix de 1 à 6 selon l'origine : qualités différentes selon les pays. |
 | us-citron-argentine | 59 | moyenne | 1 | 3 | Instable : 22 % de variation médiane d'une période à l'autre. |
+| es-vanille | 60 | moyenne | 19 | 6 | Petits volumes (médiane 28,00 kg par période) : quelques lots font la moyenne. |
+| uk-orange | 60 | moyenne | 2 | 2 | Instable : 23 % de variation médiane d'une période à l'autre. |
+| es-girofle | 61 | moyenne | 10 | 4 | Instable : 32 % de variation médiane d'une période à l'autre. |
 | export-vanilline-chine | 61 | moyenne | 0 | 2 | 2 période(s) signalée(s) sur les 16 dernières. |
 | ue-citron-argentine | 61 | moyenne | 3 | 7 | Instable : 31 % de variation médiane d'une période à l'autre. |
 | us-noix-muscade | 61 | moyenne | 1 | 2 | Instable : 26 % de variation médiane d'une période à l'autre. |
 | us-vanilline | 61 | moyenne | 0 | 2 | Prix de 1 à 4 selon l'origine : qualités différentes selon les pays. |
 | girofle | 62 | moyenne | 0 | 0 | Prix de 1 à 6 selon l'origine : qualités différentes selon les pays. |
 | menthe-poivree | 62 | moyenne | 1 | 4 | Prix de 1 à 4 selon l'origine : qualités différentes selon les pays. |
+| uk-macis | 62 | moyenne | 1 | 8 | Instable : 23 % de variation médiane d'une période à l'autre. |
 | us-girofle | 62 | moyenne | 0 | 4 | Prix de 1 à 5 selon l'origine : qualités différentes selon les pays. |
 | us-lavande | 62 | moyenne | 0 | 0 | Prix de 1 à 4 selon l'origine : qualités différentes selon les pays. |
 | us-vanilline-chine | 62 | moyenne | 1 | 10 | 7 période(s) signalée(s) sur les 36 dernières. |
+| es-citron | 63 | moyenne | 18 | 1 | Instable : 21 % de variation médiane d'une période à l'autre. |
+| es-menthes | 63 | moyenne | 6 | 2 | Instable : 22 % de variation médiane d'une période à l'autre. |
+| nl-menthes | 63 | moyenne | 1 | 5 | Instable : 20 % de variation médiane d'une période à l'autre. |
 | ue-ylang-comores | 63 | moyenne | 2 | 1 | Instable : 30 % de variation médiane d'une période à l'autre. |
+| uk-girofle | 63 | moyenne | 0 | 2 | Instable : 25 % de variation médiane d'une période à l'autre. |
+| uk-muscade | 63 | moyenne | 1 | 6 | Instable : 27 % de variation médiane d'une période à l'autre. |
 | us-bergamote | 63 | moyenne | 0 | 0 | Instable : 26 % de variation médiane d'une période à l'autre. |
 | us-citron | 63 | moyenne | 0 | 0 | Instable : 22 % de variation médiane d'une période à l'autre. |
 | us-geranium | 63 | moyenne | 0 | 1 | Instable : 25 % de variation médiane d'une période à l'autre. |
 | us-macis | 63 | moyenne | 0 | 0 | Instable : 33 % de variation médiane d'une période à l'autre. |
+| bresil-bois-de-rose | 65 | moyenne | 0 | 0 |  |
+| bresil-eucalyptus | 65 | moyenne | 1 | 0 |  |
+| bresil-orange | 65 | moyenne | 0 | 0 |  |
 | export-cardamome-guatemala | 65 | moyenne | 0 | 3 |  |
 | export-cardamome-inde | 65 | moyenne | 0 | 2 |  |
 | export-citron-argentine | 65 | moyenne | 0 | 0 |  |
@@ -66,20 +95,38 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | muscade | 67 | moyenne | 1 | 1 | 1 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-vetiver | 67 | moyenne | 0 | 10 | 10 période(s) signalée(s) sur les 36 dernières. |
 | ue-vanilline-chine | 68 | moyenne | 0 | 5 | 2 période(s) signalée(s) sur les 36 dernières. |
+| uk-menthes | 68 | moyenne | 1 | 2 | 1 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-girofle-madagascar | 68 | moyenne | 3 | 3 | 1 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
+| es-menthe-poivree | 69 | moyenne | 3 | 2 | 1 période(s) signalée(s) sur les 36 dernières. |
+| nl-orange | 69 | moyenne | 1 | 5 | 1 période(s) signalée(s) sur les 36 dernières. |
 | orange | 69 | moyenne | 0 | 3 | 1 période(s) signalée(s) sur les 36 dernières. |
+| uk-citron | 69 | moyenne | 0 | 1 | 1 période(s) signalée(s) sur les 36 dernières. |
 | us-orange | 69 | moyenne | 0 | 1 | 1 période(s) signalée(s) sur les 36 dernières. |
 | vanilline | 69 | moyenne | 0 | 3 | 1 période(s) signalée(s) sur les 36 dernières. |
 | cardamome | 70 | moyenne | 1 | 0 |  |
+| es-menthol | 70 | moyenne | 4 | 4 |  |
+| es-muscade | 70 | moyenne | 10 | 2 |  |
 | export-vanille-madagascar | 70 | moyenne | 0 | 0 |  |
 | menthes | 70 | moyenne | 0 | 0 |  |
+| menthol | 70 | moyenne | 0 | 0 |  |
 | miroir-girofle-madagascar | 70 | moyenne | 2 | 4 |  |
 | miroir-vanilline-chine | 70 | moyenne | 0 | 2 |  |
+| nl-cardamome | 70 | moyenne | 15 | 1 |  |
+| nl-citron | 70 | moyenne | 4 | 3 |  |
+| nl-girofle | 70 | moyenne | 0 | 11 |  |
+| nl-menthe-poivree | 70 | moyenne | 5 | 7 |  |
+| nl-menthol | 70 | moyenne | 1 | 1 |  |
+| nl-muscade | 70 | moyenne | 0 | 6 |  |
+| nl-vanilline | 70 | moyenne | 5 | 1 |  |
 | ue-girofle-madagascar | 70 | moyenne | 1 | 2 |  |
+| uk-cardamome | 70 | moyenne | 1 | 3 |  |
+| uk-menthe-poivree | 70 | moyenne | 1 | 4 |  |
+| uk-menthol | 70 | moyenne | 0 | 6 |  |
 | us-cardamome | 70 | moyenne | 0 | 0 |  |
 | us-clou-girofle | 70 | moyenne | 0 | 3 |  |
 | us-menthe-champs | 70 | moyenne | 0 | 0 |  |
 | us-menthe-poivree | 70 | moyenne | 0 | 0 |  |
+| us-menthol | 70 | moyenne | 0 | 3 |  |
 | us-muscade | 70 | moyenne | 1 | 3 |  |
 | us-ylang | 70 | moyenne | 1 | 0 |  |
 | ue-vanille-madagascar | 74 | moyenne | 0 | 9 | 1 période(s) signalée(s) sur les 36 dernières. |
@@ -87,6 +134,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | macis-cochin | 75 | élevée | 0 | 0 |  |
 | miroir-vanille-madagascar | 75 | élevée | 0 | 0 |  |
 | muscade-cochin | 75 | élevée | 0 | 0 |  |
+| nl-vanille | 75 | élevée | 19 | 0 |  |
 | us-patchouli | 75 | élevée | 0 | 0 |  |
 | us-patchouli-indonesie | 75 | élevée | 0 | 0 |  |
 | us-vanille | 75 | élevée | 0 | 0 |  |
@@ -103,6 +151,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 ## Écarts entre sources (plus de 3 fois)
 
 - us-rose : 5.3 fois la médiane des autres sources de « Huile de rose »
+- nl-resinoides : 3.01 fois la médiane des autres sources de « Résinoïdes (benjoin, labdanum, oliban…) par pays-port »
 - export-huiles-bulgarie : 0.05 fois la médiane des autres sources de « Huile de rose »
 - miroir-vetiver-haiti : 3.63 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
 - us-vetiver-haiti : 0.28 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
