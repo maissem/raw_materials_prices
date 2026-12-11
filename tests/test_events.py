@@ -131,3 +131,25 @@ class Mesure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_brent_reessaie_apres_delai_depasse(monkeypatch):
+    import requests
+    import context
+    calls = []
+
+    class Rep:
+        text = (HERE / "fixtures" / "brent_extrait.csv").read_text()
+
+        def raise_for_status(self):
+            pass
+
+    def fake_get(*a, **k):
+        calls.append(1)
+        if len(calls) < 2:
+            raise requests.Timeout("délai dépassé")
+        return Rep()
+
+    monkeypatch.setattr(context.requests, "get", fake_get)
+    monkeypatch.setattr(context.time, "sleep", lambda s: None)
+    assert len(context.fetch_brent()) > 0 and len(calls) == 2
