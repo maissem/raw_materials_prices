@@ -213,3 +213,7 @@ td.sub { min-width: 260px; }
   .tile .value { font-size: 20px; }
   .search { max-width: none; }
 }
+.ev-why { font-size: 14px; }
+.ev-sens { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 0 0 12px; font-size: 14px; }
+.ev-sens ul { margin: 4px 0; padding-left: 18px; }
+.ev details summary { font-size: 14px; }
