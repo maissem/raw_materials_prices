@@ -153,3 +153,36 @@ def test_brent_reessaie_apres_delai_depasse(monkeypatch):
     monkeypatch.setattr(context.requests, "get", fake_get)
     monkeypatch.setattr(context.time, "sleep", lambda s: None)
     assert len(context.fetch_brent()) > 0 and len(calls) == 2
+
+
+def test_ligne_base_pour_chaque_evenement():
+    """La collecte du 2026-12-12 a échoué : la copie vers la base lisait un champ retiré du catalogue."""
+    import store
+    for e in EVENTS:
+        row = store.event_row(e)
+        assert row["id"] == e["id"] and isinstance(row["matieres"], str)
+        assert row["zone"] in (None, "us")
+    vanille = store.event_row(next(e for e in EVENTS if e["id"] == "cyclone-enawo-2017"))
+    assert vanille["matieres"] == "vanille"
+
+
+def test_brent_copie_eia_si_fred_ne_repond_pas(monkeypatch):
+    import requests
+    urls = []
+
+    class Rep:
+        text = "Date,Price\n2026-10-15,123.93\n2026-11-15,95.66\n"
+
+        def raise_for_status(self):
+            pass
+
+    def fake_get(url, *a, **k):
+        urls.append(url)
+        if "fred" in url:
+            raise requests.Timeout("délai dépassé")
+        return Rep()
+
+    monkeypatch.setattr(context.requests, "get", fake_get)
+    monkeypatch.setattr(context.time, "sleep", lambda s: None)
+    b = context.fetch_brent()
+    assert list(b.index) == ["2026-10", "2026-11"] and urls[-1] == context.BRENT_MIRROR_URL
