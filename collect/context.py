@@ -1,7 +1,8 @@
 """Séries de contexte : prix du pétrole (Brent) et indice El Niño / La Niña (ONI).
 
 - Brent : prix spot mensuel du Brent en $/baril publié par l'EIA américaine (domaine public),
-  téléchargé via FRED (Federal Reserve Bank of St. Louis), série MCOILBRENTEU, sans clé.
+  téléchargé via FRED (Federal Reserve Bank of St. Louis), série MCOILBRENTEU, sans clé ; à défaut, copie
+  des mêmes données EIA sur GitHub (datasets/oil-prices, licence PDDL).
 - ONI (Oceanic Niño Index) : anomalie de température de surface de l'océan Pacifique équatorial
   (zone Niño 3.4), moyenne glissante sur 3 mois, publiée par le Climate Prediction Center de la NOAA
   (domaine public).
@@ -15,6 +16,9 @@ import requests
 
 BRENT_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILBRENTEU"
 BRENT_PAGE = "https://fred.stlouisfed.org/series/MCOILBRENTEU"
+# Copie des mêmes moyennes mensuelles EIA (licence PDDL), utilisée quand FRED ne répond pas à temps
+# (délai dépassé depuis GitHub Actions les 11 et 12 décembre 2026). Dates au 15 du mois, colonnes Date,Price.
+BRENT_MIRROR_URL = "https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-monthly.csv"
 ONI_URL = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 ONI_PAGE = "https://origin.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php"
 HEADERS = {"User-Agent": "parfum-prix (collecte de donnees publiques)"}
@@ -48,7 +52,11 @@ def _get(url: str, tries: int = 3) -> str:
 
 
 def fetch_brent() -> pd.Series:
-    return parse_brent(_get(BRENT_URL))
+    try:
+        return parse_brent(_get(BRENT_URL, tries=1))
+    except requests.RequestException as exc:
+        print(f"  brent : FRED indisponible ({exc}), copie EIA de datasets/oil-prices")
+        return parse_brent(_get(BRENT_MIRROR_URL))
 
 
 def parse_oni(text: str) -> pd.Series:

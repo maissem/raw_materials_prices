@@ -210,15 +210,24 @@ def save_context(series_id: str, s: pd.Series) -> None:
         db.upsert(conn, db.observations, rows)
 
 
+def event_row(e: dict) -> dict:
+    """Ligne de la table events. Les liens détaillés (impacts, règle) sont dans site/data/events.json ;
+    la base garde les matières visées et la règle, en texte, pour les recherches."""
+    import json
+    tags = sorted({t for i in e.get("impacts", []) for t in i["matieres"]})
+    matieres = ",".join(tags) if tags else (f"regle:{e['regle']}" if e.get("regle") else "")
+    zones = {i.get("zone") for i in e.get("impacts", [])}
+    return {"id": e["id"], "date": e["date"], "fin": e.get("fin"), "type": e["type"], "titre": e["titre"],
+            "resume": e["resume"], "portee": e["portee"], "matieres": matieres,
+            "zone": zones.pop() if len(zones) == 1 else None,
+            "effet_attendu": None, "sources": json.dumps(e["sources"], ensure_ascii=False)}
+
+
 def sync_events(events: list[dict]) -> None:
     """Copie le catalogue d'événements dans la base (les événements retirés du catalogue sont supprimés)."""
     if not using_db():
         return
-    import json
-    rows = [{"id": e["id"], "date": e["date"], "fin": e.get("fin"), "type": e["type"], "titre": e["titre"],
-             "resume": e["resume"], "portee": e["portee"], "matieres": ",".join(e["matieres"]), "zone": e.get("zone"),
-             "effet_attendu": e.get("effet_attendu"), "sources": json.dumps(e["sources"], ensure_ascii=False)}
-            for e in events]
+    rows = [event_row(e) for e in events]
     with _eng().begin() as conn:
         conn.execute(db.events.delete().where(db.events.c.id.notin_([r["id"] for r in rows])))
         db.upsert(conn, db.events, rows)

@@ -16,7 +16,7 @@ en euros et en dollars, avec leur historique.
 | Comex Stat (Brésil) | Exportations du Brésil par code NCM à 8 chiffres : orange, lime, eucalyptus, bois de rose (`collect/comexstat.py`), sans clé | Mensuelle |
 | UN Comtrade | Exportations des pays producteurs (Madagascar, Indonésie, Bulgarie, Guatemala, Inde, Brésil…), prix moyen FOB, codes SH6 ; clés `FIRST_COMTRADE_API_KEY` puis `SECONDARY_COMTRADE_API_KEY` | Mensuelle ou annuelle |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
-| EIA (via FRED, série MCOILBRENTEU) | Prix spot du pétrole Brent, $/baril | Mensuelle |
+| EIA (via FRED, série MCOILBRENTEU ; à défaut copie GitHub datasets/oil-prices, PDDL) | Prix spot du pétrole Brent, $/baril | Mensuelle |
 | NOAA Climate Prediction Center | Indice ONI d'El Niño / La Niña, épisodes calculés selon la définition NOAA | Mensuelle |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
