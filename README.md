@@ -39,7 +39,7 @@ collect/          scripts Python de collecte
   references.py   prix de référence par forme de produit (iris : rhizome, beurre, absolue…), sources, rareté, producteurs
   quality.py      contrôle de plausibilité, moyennes corrigées, score de confiance, rapport qualite.md
 tests/            tests des contrôles (python -m pytest -q tests), lancés avant chaque collecte
-data/             données brutes conservées (CSV, versionnées)
+data/             liste des codes douaniers américains ; CSV locaux quand on lance la collecte sans base
 site/             site statique (HTML, CSS, JS, graphiques ECharts)
 .github/workflows/update.yml  collecte quotidienne + publication
 ```
@@ -74,6 +74,8 @@ existe ; sans lui, la collecte continue d'écrire les fichiers CSV de `data/`.
 - Schéma : `collect/db.py` (tables dans le schéma `prix`, non exposé par l'API publique de Supabase) :
   `sources`, `series`, `observations` (une ligne par série, période, pays partenaire et détail),
   `fx_rates`, `comparisons`, `comparison_series`.
+- Migration faite le 2 décembre 2026 ; les CSV historiques ont été retirés du dépôt le 14 décembre
+  (toujours disponibles dans l'historique Git et dans les sauvegardes hebdomadaires de la base).
 - Migration initiale des CSV : onglet *Actions* → *Mise à jour des prix* → *Run workflow*, case « migrer » cochée.
   En local : `DATABASE_URL=postgresql://… python collect/migrate_csv.py` (sans `DATABASE_URL` : fichier `data/prix.sqlite`).
   Le script peut être relancé sans créer de doublons.
