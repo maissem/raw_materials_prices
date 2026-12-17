@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-16)
+# Rapport de plausibilité des prix (2026-12-17)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
@@ -7,7 +7,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 415 points écartés sur 28026 (1.5 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 416 points écartés sur 28776 (1.4 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
@@ -27,11 +27,12 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | export-huiles-bulgarie | 25 | très faible | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | nl-resinoides | 26 | très faible | 2 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-cedre | 28 | très faible | 8 | 2 | Prix de 1 à 130 selon l'origine (Malaisie ~0,94 €/kg, Suisse ~123 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
-| miroir-vetiver-haiti | 30 | très faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | resinoides | 32 | très faible | 1 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | es-girofle-ylang | 34 | très faible | 34 | 8 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| miroir-vetiver-haiti | 37 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-jasmin | 39 | faible | 16 | 7 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-resinoides | 39 | faible | 0 | 2 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| export-huiles-chine | 40 | faible | 0 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | girofle-ylang | 40 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | nl-girofle-ylang | 40 | faible | 3 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | uk-vanilline | 43 | faible | 0 | 1 | Prix de 1 à 13 selon l'origine (Allemagne ~11,98 €/kg, Thaïlande ~153 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
@@ -48,6 +49,8 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | miroir-citron-argentine | 54 | faible | 0 | 12 | 11 période(s) signalée(s) sur les 36 dernières. |
 | es-cardamome | 55 | moyenne | 0 | 0 | Très instable : 54 % de variation médiane d'une période à l'autre. |
 | es-macis | 55 | moyenne | 0 | 2 | Petits volumes (médiane 14,50 kg par période) : quelques lots font la moyenne. |
+| export-menthol-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
+| export-vanilline-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | miroir-patchouli-indonesie | 55 | moyenne | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | miroir-ylang-comores | 55 | moyenne | 1 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-romarin | 55 | moyenne | 0 | 2 | Prix de 1 à 5 selon l'origine : qualités différentes selon les pays. |
@@ -59,7 +62,6 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | es-vanille | 60 | moyenne | 19 | 6 | Petits volumes (médiane 11,50 kg par période) : quelques lots font la moyenne. |
 | uk-orange | 60 | moyenne | 2 | 2 | Instable : 20 % de variation médiane d'une période à l'autre. |
 | es-girofle | 61 | moyenne | 10 | 3 | Instable : 32 % de variation médiane d'une période à l'autre. |
-| export-vanilline-chine | 61 | moyenne | 0 | 2 | 2 période(s) signalée(s) sur les 16 dernières. |
 | ue-citron-argentine | 61 | moyenne | 3 | 7 | Instable : 31 % de variation médiane d'une période à l'autre. |
 | us-noix-muscade | 61 | moyenne | 1 | 2 | Instable : 26 % de variation médiane d'une période à l'autre. |
 | us-vanilline | 61 | moyenne | 0 | 2 | Prix de 1 à 4 selon l'origine : qualités différentes selon les pays. |
@@ -90,6 +92,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | export-macis-indonesie | 65 | moyenne | 1 | 3 |  |
 | export-menthe-poivree-inde | 65 | moyenne | 0 | 0 |  |
 | export-menthes-inde | 65 | moyenne | 1 | 11 |  |
+| export-menthol-inde | 65 | moyenne | 0 | 0 |  |
 | export-muscade-indonesie | 65 | moyenne | 1 | 2 |  |
 | export-orange-bresil | 65 | moyenne | 0 | 0 |  |
 | muscade | 67 | moyenne | 1 | 1 | 1 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
@@ -106,6 +109,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | es-menthe-poivree | 70 | moyenne | 3 | 0 |  |
 | es-menthol | 70 | moyenne | 4 | 4 |  |
 | es-muscade | 70 | moyenne | 10 | 2 |  |
+| export-vanille-indonesie | 70 | moyenne | 1 | 0 |  |
 | export-vanille-madagascar | 70 | moyenne | 0 | 0 |  |
 | menthes | 70 | moyenne | 0 | 0 |  |
 | menthol | 70 | moyenne | 0 | 0 |  |
@@ -152,5 +156,5 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 
 - us-rose : 5.26 fois la médiane des autres sources de « Huile de rose »
 - export-huiles-bulgarie : 0.05 fois la médiane des autres sources de « Huile de rose »
-- miroir-vetiver-haiti : 3.63 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
+- miroir-vetiver-haiti : 3.52 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
 - us-vetiver-haiti : 0.28 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
