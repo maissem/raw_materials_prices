@@ -7,7 +7,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 416 points écartés sur 28782 (1.4 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30563 (2.3 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
@@ -18,6 +18,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | nl-rose | 0 | très faible | 49 | 0 | Aucun prix plausible récent. |
 | rose | 0 | très faible | 32 | 17 | 16 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | uk-rose | 0 | très faible | 47 | 5 | 29 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
+| uk-safran | 0 | très faible | 186 | 3 | 23 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-rose | 0 | très faible | 77 | 5 | 17 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-santal | 16 | très faible | 4 | 1 | Prix de 1 à 43 selon l'origine (République dominicaine ~32,86 €/kg, Australie ~1 404 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | uk-girofle-ylang | 17 | très faible | 3 | 3 | Prix de 1 à 16 selon l'origine (Indonésie ~20,53 €/kg, Comores ~337 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
@@ -35,6 +36,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | export-huiles-chine | 40 | faible | 0 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | girofle-ylang | 40 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | nl-girofle-ylang | 40 | faible | 3 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| nl-safran | 43 | faible | 57 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | uk-vanilline | 43 | faible | 0 | 1 | Prix de 1 à 13 selon l'origine (Allemagne ~11,98 €/kg, Thaïlande ~153 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | us-citronnelle | 43 | faible | 0 | 0 | Prix de 1 à 32 selon l'origine (Chine ~3,68 €/kg, France ~118 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | es-vanilline | 44 | faible | 8 | 9 | Prix de 1 à 27 selon l'origine (Chine ~6,51 €/kg, Thaïlande ~175 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
@@ -43,13 +45,16 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | us-petitgrain | 46 | faible | 0 | 1 | Très instable : 46 % de variation médiane d'une période à l'autre. |
 | us-vetiver-haiti | 46 | faible | 5 | 16 | 12 période(s) signalée(s) sur les 36 dernières. |
 | es-resinoides | 48 | faible | 27 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
+| us-safran | 49 | faible | 25 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | export-huiles-comores | 50 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | export-huiles-indonesie | 50 | faible | 1 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | es-orange | 51 | faible | 12 | 3 | Prix de 1 à 8 selon l'origine : qualités différentes selon les pays. |
+| export-safran-espagne | 53 | faible | 24 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | miroir-citron-argentine | 54 | faible | 0 | 12 | 11 période(s) signalée(s) sur les 36 dernières. |
 | es-cardamome | 55 | moyenne | 0 | 0 | Très instable : 54 % de variation médiane d'une période à l'autre. |
 | es-macis | 55 | moyenne | 0 | 2 | Petits volumes (médiane 14,50 kg par période) : quelques lots font la moyenne. |
 | export-menthol-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
+| export-safran-iran | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | export-vanilline-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | miroir-patchouli-indonesie | 55 | moyenne | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | miroir-ylang-comores | 55 | moyenne | 1 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
@@ -58,8 +63,10 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | nl-macis | 56 | moyenne | 2 | 8 | Instable : 31 % de variation médiane d'une période à l'autre. |
 | macis | 57 | moyenne | 0 | 10 | Instable : 25 % de variation médiane d'une période à l'autre. |
 | citron | 59 | moyenne | 1 | 7 | Prix de 1 à 6 selon l'origine : qualités différentes selon les pays. |
+| es-safran | 59 | moyenne | 1 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-citron-argentine | 59 | moyenne | 1 | 3 | Instable : 22 % de variation médiane d'une période à l'autre. |
 | es-vanille | 60 | moyenne | 19 | 6 | Petits volumes (médiane 11,50 kg par période) : quelques lots font la moyenne. |
+| safran | 60 | moyenne | 5 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | uk-orange | 60 | moyenne | 2 | 2 | Instable : 20 % de variation médiane d'une période à l'autre. |
 | es-girofle | 61 | moyenne | 10 | 3 | Instable : 32 % de variation médiane d'une période à l'autre. |
 | ue-citron-argentine | 61 | moyenne | 3 | 7 | Instable : 31 % de variation médiane d'une période à l'autre. |
@@ -95,6 +102,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | export-menthol-inde | 65 | moyenne | 0 | 0 |  |
 | export-muscade-indonesie | 65 | moyenne | 1 | 2 |  |
 | export-orange-bresil | 65 | moyenne | 0 | 0 |  |
+| miroir-safran-iran | 67 | moyenne | 8 | 0 | Prix de 1 à 6 selon l'origine : qualités différentes selon les pays. |
 | muscade | 67 | moyenne | 1 | 1 | 1 période(s) écartée(s) sur les 36 dernières : prix impossibles ou atypiques. |
 | us-vetiver | 67 | moyenne | 0 | 10 | 10 période(s) signalée(s) sur les 36 dernières. |
 | ue-vanilline-chine | 68 | moyenne | 0 | 5 | 2 période(s) signalée(s) sur les 36 dernières. |
@@ -139,6 +147,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | miroir-vanille-madagascar | 75 | élevée | 0 | 0 |  |
 | muscade-cochin | 75 | élevée | 0 | 0 |  |
 | nl-vanille | 75 | élevée | 19 | 0 |  |
+| ue-safran-iran | 75 | élevée | 2 | 2 |  |
 | us-patchouli | 75 | élevée | 0 | 0 |  |
 | us-patchouli-indonesie | 75 | élevée | 0 | 0 |  |
 | us-vanille | 75 | élevée | 0 | 0 |  |
@@ -151,9 +160,12 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - **us-rose** : Moyenne recalculée sur 129 mois sans les déclarations dont le prix est impossible pour ce produit (moins de 800 €/kg ou plus de 30 000 €/kg) : Bulgarie (188 272 kg sur 76 mois, autour de 170 €/kg); Inde (76 760 kg sur 87 mois, autour de 30,06 €/kg); France (31 360 kg sur 17 mois, autour de 244 €/kg); Turquie (29 666 kg sur 16 mois, autour de 52,09 €/kg); Espagne (1 525 kg sur 10 mois, autour de 304 €/kg); Suisse (199 kg sur 2 mois, autour de 436 €/kg). La moyenne brute reste affichée en gris.
 - **us-iris** : Moyenne recalculée sur 36 mois sans les déclarations dont le prix est impossible pour ce produit (moins de 300 €/kg ou plus de 200 000 €/kg) : Chine (61 448 kg sur 20 mois, autour de 1,77 €/kg); France (3 554 kg sur 8 mois, autour de 185 €/kg); Inde (2 916 kg sur 8 mois, autour de 14,59 €/kg); Pays-Bas (396 kg sur 1 mois, autour de 7,11 €/kg). La moyenne brute reste affichée en gris.
 - **us-jasmin** : Moyenne recalculée sur 66 mois sans les déclarations dont le prix est impossible pour ce produit (moins de 200 €/kg ou plus de 30 000 €/kg) : Inde (54 137 kg sur 41 mois, autour de 104 €/kg); France (24 085 kg sur 20 mois, autour de 108 €/kg); Espagne (7 937 kg sur 5 mois, autour de 18,86 €/kg); Égypte (4 045 kg sur 3 mois, autour de 83,32 €/kg); Royaume-Uni (1 397 kg sur 3 mois, autour de 28,96 €/kg); Bulgarie (265 kg sur 1 mois, autour de 77,54 €/kg). La moyenne brute reste affichée en gris.
+- **us-safran** : Moyenne recalculée sur 62 mois sans les déclarations dont le prix est impossible pour ce produit (moins de 150 €/kg ou plus de 60 000 €/kg) : Espagne (287 566 kg sur 22 mois, autour de 116 €/kg); Inde (18 040 kg sur 24 mois, autour de 14,29 €/kg); Afghanistan (16 489 kg sur 21 mois, autour de 80,76 €/kg); Grèce (1 382 kg sur 9 mois, autour de 79,27 €/kg); France (347 kg sur 1 mois, autour de 5,64 €/kg). La moyenne brute reste affichée en gris.
+- **safran** : Moyenne recalculée sur 287 mois sans les déclarations dont le prix est impossible pour ce produit (moins de 150 €/kg ou plus de 60 000 €/kg) : Royaume-Uni (5 066 455 kg sur 277 mois, autour de 3,24 €/kg); Inde (140 027 kg sur 74 mois, autour de 12,45 €/kg); Iran, République islamique d’ (65 901 kg sur 2 mois, autour de 87,68 €/kg); Emirats arabes unis (13 078 kg sur 13 mois, autour de 4,24 €/kg); Afghanistan (3 727 kg sur 6 mois, autour de 70,42 €/kg); Oman (100 kg sur 1 mois, autour de 81,63 €/kg). La moyenne brute reste affichée en gris.
 
 ## Écarts entre sources (plus de 3 fois)
 
+- uk-safran : 0.22 fois la médiane des autres sources de « Safran (stigmates) par pays-port »
 - us-rose : 5.26 fois la médiane des autres sources de « Huile de rose »
 - export-huiles-bulgarie : 0.05 fois la médiane des autres sources de « Huile de rose »
 - miroir-vetiver-haiti : 3.52 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
