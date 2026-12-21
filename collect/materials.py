@@ -104,6 +104,15 @@ MATERIALS = [
         "codes": ["090821", "090820"],
     },
     {
+        "id": "safran",
+        "name": "Safran (stigmates)",
+        "category": "Épices et gousses",
+        "codes": ["091020"],
+        "note": ("Stigmates séchés de Crocus sativus, entiers ou en poudre. L'Iran produit environ 90 % du safran mondial. "
+                 "Le prix moyen mélange le safran iranien et afghan (autour de 1 000 €/kg) avec des lots bien moins chers "
+                 "déclarés sous le même code, souvent réexpédiés par l'Espagne : comparez les pays d'origine."),
+    },
+    {
         "id": "menthol",
         "name": "Menthol",
         "category": "Molécules de synthèse",
@@ -154,6 +163,7 @@ US_MATERIALS = [
     {"id": "us-clou-girofle", "name": "Clou de girofle", "codes": ["0907100000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-noix-muscade", "name": "Noix de muscade", "codes": ["0908110000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-macis", "name": "Macis (fleur de muscade)", "codes": ["0908210000"], "category": "Épices et gousses (importations des États-Unis)"},
+    {"id": "us-safran", "name": "Safran (stigmates)", "codes": ["0910200000"], "category": "Épices et gousses (importations des États-Unis)"},
     {"id": "us-vanilline", "name": "Vanilline (synthèse)", "codes": ["2912410000"], "category": "Molécules de synthèse (importations des États-Unis)"},
     {"id": "us-menthol", "name": "Menthol", "codes": ["2906110000"], "category": "Molécules de synthèse (importations des États-Unis)"},
 ]
@@ -166,6 +176,7 @@ COMPARISONS = [
     {"id": "muscade", "name": "Noix de muscade", "series": ["muscade", "us-noix-muscade", "muscade-cochin"]},
     {"id": "macis", "name": "Macis", "series": ["macis", "us-macis", "macis-cochin"]},
     {"id": "vanilline", "name": "Vanilline", "series": ["vanilline", "us-vanilline"]},
+    {"id": "safran", "name": "Safran", "series": ["safran", "us-safran", "export-safran-iran", "export-safran-espagne"]},
     {"id": "orange", "name": "Huile essentielle d'orange", "series": ["orange", "us-orange"]},
     {"id": "citron", "name": "Huile essentielle de citron", "series": ["citron", "us-citron"]},
     {"id": "menthe-poivree", "name": "Huile de menthe poivrée", "series": ["menthe-poivree", "us-menthe-poivree"]},
@@ -210,6 +221,11 @@ COMTRADE = [
     {"id": "export-vanilline-chine", "name": "Vanilline exportée par la Chine", "reporter": 156, "codes": ["291241"], "freq": "M"},
     {"id": "export-vanille-indonesie", "name": "Vanille exportée par l'Indonésie", "reporter": 360, "codes": ["0905"], "freq": "M",
      "note": "L'Indonésie est le deuxième producteur mondial de vanille, loin derrière Madagascar ; sa vanille est en général moins chère."},
+    {"id": "export-safran-iran", "name": "Safran exporté par l'Iran", "reporter": 364, "codes": ["091020"], "freq": "A",
+     "note": "L'Iran, premier producteur mondial, ne déclare ses exportations à l'ONU qu'une fois par an, et avec retard."},
+    {"id": "export-safran-espagne", "name": "Safran exporté par l'Espagne", "reporter": 724, "codes": ["091020"], "freq": "M",
+     "note": ("L'Espagne produit peu de safran mais en réexporte beaucoup, surtout iranien, après conditionnement. "
+              "Son prix moyen à l'export, souvent bas, mélange des qualités très différentes.")},
     {"id": "export-menthol-inde", "name": "Menthol exporté par l'Inde", "reporter": 699, "codes": ["290611"], "freq": "M"},
     {"id": "export-menthol-chine", "name": "Menthol exporté par la Chine", "reporter": 156, "codes": ["290611"], "freq": "M"},
     {"id": "export-huiles-chine", "name": "Huiles essentielles exportées par la Chine (litsée, eucalyptus, badiane…)", "reporter": 156,
@@ -260,6 +276,8 @@ ORIGINS = [
      "eu": None, "us": ("us-vetiver", "2450"), "export": None},
     {"id": "citron-argentine", "name": "Huile essentielle de citron d'Argentine", "partner": 32, "codes": ["330113"],
      "eu": ("citron", "AR"), "us": ("us-citron", "3570"), "export": "export-citron-argentine"},
+    {"id": "safran-iran", "name": "Safran d'Iran", "partner": 364, "codes": ["091020"],
+     "eu": ("safran", "IR"), "us": None, "export": "export-safran-iran"},
     {"id": "vanilline-chine", "name": "Vanilline de Chine", "partner": 156, "codes": ["291241"],
      "eu": ("vanilline", "CN"), "us": ("us-vanilline", "5700"), "export": "export-vanilline-chine"},
 ]

@@ -69,6 +69,19 @@ def test_iris_average_is_corrected_without_impossible_origins(tmp_path):
     assert {c["key"] for c in d["quality"]["product"]["children"]} == {"iris-rhizome", "iris-beurre", "iris-absolue"}
 
 
+def test_safran_average_excludes_cheap_declarations(tmp_path):
+    """Le safran à 60 €/kg (déchets de fleur, carthame) est écarté de la moyenne ; le safran iranien reste."""
+    n = len(MONTHS)
+    iran = _origin("Iran", [1000.0] * n, [1000.0] * n, 0.5)
+    autre = _origin("Turquie", [60.0] * n, [1000.0] * n, 0.5)
+    _write(tmp_path, [_monthly("safran", [530.0] * n, [2000.0] * n, [iran, autre])])
+    quality.apply(tmp_path)
+    d = _load(tmp_path, "safran")
+    assert d["total"]["eur_kg"][-1] == pytest.approx(1000, rel=0.01)
+    assert d["total"]["brut"]["eur_kg"][-1] == 530.0
+    assert "Turquie" in d["correction"]["text"]
+
+
 def test_impossible_point_is_hidden_but_kept_and_explained(tmp_path):
     n = len(MONTHS)
     eur = [40.0] * n
