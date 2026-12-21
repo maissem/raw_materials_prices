@@ -72,6 +72,8 @@ MATIERES = [
      "series": ["muscade", "us-noix-muscade", "muscade-cochin", "export-muscade-indonesie", "us-muscade"]},
     {"id": "macis", "name": "Macis", "family": "epices", "form": "fleur de muscade",
      "series": ["macis", "us-macis", "macis-cochin", "export-macis-indonesie"]},
+    {"id": "safran", "name": "Safran", "family": "epices", "form": "stigmates", "ref": "safran",
+     "series": ["safran", "us-safran", "export-safran-iran", "miroir-safran-iran", "ue-safran-iran", "export-safran-espagne"]},
     # Bois et racines
     {"id": "santal", "name": "Santal", "family": "bois", "form": "huile essentielle", "ref": "santal",
      "series": ["us-santal"]},

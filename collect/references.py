@@ -47,6 +47,12 @@ S_RIO_YLANG = {"name": "The Rio Times, l'ylang-ylang des Comores (2026)",
 S_REPUBLIC_PATCH = {"name": "Republic World, l'Indonésie fournit 80 % du patchouli mondial",
                     "url": "https://www.republicworld.com/lifestyle/what-s-driving-indonesia-s-patchouli-oil-industry-supplies-80-of-global-market-with-price-tag-of-147-per-kilogram",
                     "reliability": "presse"}
+S_CB_SAFRAN = {"name": "Commodity Board, « Saffron prices fall in Iran as new crop weighs on market » (FOB Téhéran, 15 déc. 2026)",
+               "url": "https://commodity-board.com/saffron-prices-fall-in-iran-as-new-crop-weighs-on-market",
+               "reliability": "négociant"}
+S_SOLE_SAFRAN = {"name": "Il Sole 24 Ore, « Saffron, 90% comes from Iran » (avril 2026)",
+                 "url": "https://en.ilsole24ore.com/art/90-per-cent-saffron-arrives-from-iran-stocks-only-six-months-AI6fp0QC",
+                 "reliability": "presse"}
 S_SITE = {"name": "Borne large fixée par le site (voir l'explication)", "url": None, "reliability": "estimation du site"}
 
 PRODUCTS = {
@@ -215,6 +221,25 @@ PRODUCTS = {
         "producers": [{"country": "Comores", "share": 0.6}, {"country": "Madagascar et Mayotte", "share": 0.4}],
         "producers_text": "Les Comores produisent 50 à 70 % de l'ylang-ylang mondial.", "producers_sources": [S_RIO_YLANG],
     },
+    "safran": {
+        "name": "Safran : stigmates séchés (Crocus sativus)", "family": "safran", "form": "épice",
+        "description": ("Les trois stigmates rouges de la fleur de crocus, cueillis et séchés à la main. Utilisé en "
+                        "parfumerie pour ses notes cuirées et miellées (safranal), en absolue ou recomposé."),
+        "bounds": [150, 60000],
+        "bounds_why": ("Il faut environ 150 000 fleurs, cueillies et émondées à la main, pour 1 kg de safran sec. Même "
+                       "dans les pays où la main-d'œuvre coûte le moins, un prix sous 150 €/kg ne peut pas être du safran "
+                       "pur : déchets de fleur (style jaune), carthame ou safran coupé."),
+        "ranges": [{"from": "2026-01", "to": "2026-12", "lo": 790, "hi": 1300, "cur": "EUR",
+                    "sources": [S_CB_SAFRAN],
+                    "comment": ("Safran iranien en vrac, FOB Téhéran : 790 €/kg (« bunch ») à 1 110 €/kg (« negin ») en "
+                                "décembre 2026, contre 970 à 1 300 €/kg avant la récolte. Les safrans AOP européens "
+                                "(Italie, Espagne) se vendent bien plus cher, mais en très petites quantités.")}],
+        "rarity": {"level": "très élevée", "yield_kg_raw_per_kg": 150000,
+                   "text": "≈ 150 000 fleurs pour 1 kg de safran sec ; production mondiale d'environ 300 t par an.",
+                   "sources": [S_SOLE_SAFRAN]},
+        "producers": [{"country": "Iran", "share": 0.9}, {"country": "Autres (Afghanistan, Inde, Espagne…)", "share": 0.1}],
+        "producers_text": "L'Iran produit environ 90 % du safran mondial.", "producers_sources": [S_SOLE_SAFRAN, S_CB_SAFRAN],
+    },
 }
 
 # Bornes larges pour les autres matières (estimation du site, sans fourchette de marché publique fiable).
@@ -271,6 +296,9 @@ SERIES = {
     "export-muscade-indonesie": {"product": "muscade"},
     "macis": {"product": "macis"}, "us-macis": {"product": "macis"}, "macis-cochin": {"product": "macis"},
     "export-macis-indonesie": {"product": "macis"},
+    "safran": {"product": "safran", "mixed": True}, "us-safran": {"product": "safran", "mixed": True},
+    "export-safran-iran": {"product": "safran"}, "miroir-safran-iran": {"product": "safran"},
+    "ue-safran-iran": {"product": "safran"}, "export-safran-espagne": {"product": "safran", "mixed": True},
     "us-patchouli": {"product": "patchouli"}, "us-patchouli-indonesie": {"product": "patchouli"},
     "export-huiles-indonesie": {"product": "huiles-diverses", "mixed": True},
     "miroir-patchouli-indonesie": {"product": "huiles-diverses", "mixed": True},
@@ -301,14 +329,14 @@ SERIES.update({
 # Pays-ports (Pays-Bas, Espagne, Royaume-Uni) : même produit que la série de l'UE pour la même matière.
 for _p in ("nl", "es", "uk"):
     for _m in ("vanille", "vanilline", "orange", "citron", "rose", "menthe-poivree", "menthes", "girofle-ylang",
-               "resinoides", "cardamome", "girofle", "muscade", "macis", "menthol"):
+               "resinoides", "cardamome", "girofle", "muscade", "macis", "safran", "menthol"):
         SERIES[f"{_p}-{_m}"] = {k: v for k, v in SERIES[_m].items() if k != "origins"}
 
 # Séries qui gagnent à être recalculées sans les origines dont le prix est impossible pour le produit.
 # (Le santal n'en fait pas partie : l'amyris bon marché est un vrai produit, il faut regarder les origines.)
-CORRECT_TOTAL = {"us-iris", "us-rose", "rose", "us-jasmin"}
+CORRECT_TOTAL = {"us-iris", "us-rose", "rose", "us-jasmin", "safran", "us-safran"}
 
 FAMILIES = {
     "iris": "Iris", "rose": "Rose", "jasmin": "Jasmin", "santal": "Santal", "vanille": "Vanille",
-    "patchouli": "Patchouli", "vetiver": "Vétiver", "ylang": "Ylang-ylang",
+    "patchouli": "Patchouli", "vetiver": "Vétiver", "ylang": "Ylang-ylang", "safran": "Safran",
 }
