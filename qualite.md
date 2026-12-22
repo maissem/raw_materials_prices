@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-21)
+# Rapport de plausibilité des prix (2026-12-22)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
@@ -7,7 +7,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30563 (2.3 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30565 (2.3 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
