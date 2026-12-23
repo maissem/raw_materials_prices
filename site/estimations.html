@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix estimés par les rendements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="./">Prix des matières de parfumerie</a>
+    <nav><a href="./">Prix</a><a href="evenements.html">Événements</a><a href="references.html">Prix de référence</a><a href="estimations.html">Estimations</a><a href="qualite.html">Fiabilité</a><a href="methodologie.html">Méthode et sources</a></nav>
+  </div></header>
+  <main class="wrap prose">
+    <h1>Prix estimés par les rendements</h1>
+    <p class="lead">S'il faut 3 à 5 tonnes de fleurs pour un kilo d'huile de rose, le prix des fleurs renseigne sur celui de l'huile, et inversement.
+      Cette page fait le calcul dans les deux sens et le compare aux prix des douanes et des négociants.</p>
+    <ul>
+      <li>Prix de l'extrait = prix de la matière première × kilos nécessaires ÷ part de la matière première dans le prix.</li>
+      <li>Prix de la matière première = prix de l'extrait × cette part ÷ kilos nécessaires.</li>
+    </ul>
+    <p class="note">Ce sont des estimations, pas des cotations. La part de la matière première est une hypothèse du site, d'où des fourchettes larges.
+      Un prix observé hors de la fourchette n'est pas forcément faux : il signale souvent un autre produit sous le même code douanier (huile de feuille au lieu de bouton, produit dilué).
+      Ces estimations ne modifient ni les prix publiés ni leur score de confiance.</p>
+    <p>Les huiles d'agrumes sont absentes, car l'écorce est un coproduit du jus. Santal, cèdre, romarin et d'autres le sont aussi, faute de rendement sourcé.</p>
+    <div class="toolbar"><div class="seg" id="cur" role="group" aria-label="Devise"></div></div>
+    <div id="list"><p class="muted">Chargement…</p></div>
+  </main>
+  <footer><div class="wrap">Sources : Eurostat (Comext), US Census Bureau, UN Comtrade, Spices Board India, Banque centrale européenne. <a href="methodologie.html">Méthode</a>.</div></footer>
+  <script src="app.js"></script>
+  <script>
+    loadJSON("data/estimations.json").then(d => {
+      const render = cur => {
+        document.getElementById("list").innerHTML = d.items.map(t => `<section id="${esc(t.id)}" class="quality">${estimateCard(t, cur, d.eur_usd)}
+          <p><a href="produit.html?id=${esc(t.matiere)}">Toutes les sources de prix de cette matière</a></p></section>`).join("");
+      };
+      currencyToggle(document.getElementById("cur"), render);
+      render(getCurrency());
+    }).catch(e => { document.getElementById("list").innerHTML = `<p>Impossible de charger les données (${esc(e.message)}).</p>`; });
+  </script>
+</body>
+</html>

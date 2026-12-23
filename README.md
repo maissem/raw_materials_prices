@@ -17,6 +17,7 @@ en euros et en dollars, avec leur historique.
 | UN Comtrade | Exportations des pays producteurs (Madagascar, Indonésie, Bulgarie, Guatemala, Inde, Brésil, Iran, Espagne…), prix moyen FOB, codes SH6 ; clés `FIRST_COMTRADE_API_KEY` puis `SECONDARY_COMTRADE_API_KEY` | Mensuelle ou annuelle |
 | Banque centrale européenne | Taux de change EUR/USD et EUR/INR | Quotidienne |
 | EIA (via FRED, série MCOILBRENTEU ; à défaut copie GitHub datasets/oil-prices, PDDL) | Prix spot du pétrole Brent, $/baril | Mensuelle |
+| Rendements publiés (FAO, IFEAT, CBI, FranceAgriMer, National Horticulture Board, articles scientifiques) et rapports de marché Ultra International | Kilos de matière première par kilo d'extrait et cotations de négociant, saisis à la main avec leur lien dans `collect/yields.py` ; seuls des chiffres isolés sont cités | À la main |
 | NOAA Climate Prediction Center | Indice ONI d'El Niño / La Niña, épisodes calculés selon la définition NOAA | Mensuelle |
 
 La liste des matières et de leurs codes douaniers est dans `collect/materials.py`.
@@ -37,6 +38,8 @@ collect/          scripts Python de collecte
   check_events.py vérifie le catalogue (format, dates, mots-clés, liens) : python collect/check_events.py --liens
   run.py          lance tout et écrit site/data/*.json
   references.py   prix de référence par forme de produit (iris : rhizome, beurre, absolue…), sources, rareté, producteurs
+  yields.py       rendements de transformation sourcés (plante → extrait) et cotations associées
+  estimates.py    prix estimés par les rendements dans les deux sens, comparés aux prix observés
   quality.py      contrôle de plausibilité, moyennes corrigées, score de confiance, rapport qualite.md
 tests/            tests des contrôles (python -m pytest -q tests), lancés avant chaque collecte
 data/             liste des codes douaniers américains ; CSV locaux quand on lance la collecte sans base
