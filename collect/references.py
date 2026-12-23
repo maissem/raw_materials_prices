@@ -92,7 +92,7 @@ PRODUCTS = {
                     "comment": ("ScenTree donne environ 10 000 à 12 000 €/kg ; Première Peau cite 13 500 €/kg pour un "
                                 "beurre standard à 13 % d'irones. Certains articles annoncent 40 000 à 100 000 $/kg "
                                 "pour le « beurre » : ce chiffre correspond en réalité à l'absolue.")}],
-        "rarity": {"level": "très élevée", "yield_kg_raw_per_kg": 500,
+        "rarity": {"level": "très élevée",
                    "text": "≈ 500 kg de rhizome séché (≈ 1,5 t de rhizome frais) pour 1 kg de beurre. Production mondiale de l'ordre de 200 kg par an.",
                    "sources": [S_SCENTREE_IRIS, S_PP_ORRIS]},
         "producers": [{"country": "Italie / France (extraction)", "share": 0.6}, {"country": "Maroc", "share": 0.25},
@@ -110,7 +110,7 @@ PRODUCTS = {
                     "sources": [S_SCENTREE_IRIS, S_SCENTO_IRIS, S_FRATER_IRIS, S_PP_PRICES],
                     "comment": ("ScenTree : 40 000 à 50 000 €/kg ; Scento : environ 92 000 à 100 000 €/kg ; "
                                 "Fraterworks : « bien au-delà de 100 000 $/kg ». Les écarts reflètent la teneur en irones.")}],
-        "rarity": {"level": "très élevée", "yield_kg_raw_per_kg": 2500,
+        "rarity": {"level": "très élevée",
                    "text": "≈ 2 500 kg de rhizome séché pour 1 kg d'absolue.", "sources": [S_SCENTREE_IRIS]},
         "producers": [{"country": "France / Italie (extraction)", "share": 0.8}, {"country": "Autres", "share": 0.2}],
         "producers_text": "Quelques extracteurs seulement. Parts indicatives (estimation du site).",
@@ -133,14 +133,14 @@ PRODUCTS = {
         "name": "Rose : huile essentielle (Rosa damascena)", "family": "rose", "form": "huile essentielle",
         "description": "Distillée à la vapeur à partir des pétales, surtout en Bulgarie et en Turquie.",
         "bounds": [800, 30000],
-        "bounds_why": ("Il faut environ 1 t de pétales (3 à 4 t les mauvaises années) pour 1 kg d'huile, et encore "
+        "bounds_why": ("Il faut 3 à 5 t de fleurs pour 1 kg d'huile (parfois 1 t selon une source plus ancienne), et encore "
                        "~400 kg pour 1 kg de concrète (rendement ~0,25 %, estimation du site), déclarée sous le même code. "
                        "En dessous de 800 €/kg, il s'agit de rose reconstituée, diluée ou d'une autre matière."),
         "ranges": [{"from": "2024-01", "to": "2026-12", "lo": 6000, "hi": 14000, "cur": "EUR",
                     "sources": [S_ULTRA, S_BNR_ROSE],
                     "comment": "Ultra International : 12 750 $/kg pour la Bulgarie (été 2026), 9 000 $/kg pour l'Azerbaïdjan (printemps 2026). BNR : 5 000 à 6 000 €/kg (années précédentes)."}],
-        "rarity": {"level": "très élevée", "yield_kg_raw_per_kg": 1000,
-                   "text": "≈ 1 t de pétales cueillis à la main pour 1 kg d'huile ; la Bulgarie produit 2,5 à 4,5 t d'huile par an.",
+        "rarity": {"level": "très élevée",
+                   "text": "3 à 5 t de fleurs cueillies à la main pour 1 kg d'huile ; la Bulgarie produit 2,5 à 4,5 t d'huile par an.",
                    "sources": [S_BNR_ROSE, S_BTA_ROSE]},
         "producers": [{"country": "Bulgarie", "share": 0.5}, {"country": "Turquie", "share": 0.4}, {"country": "Autres", "share": 0.1}],
         "producers_text": "Bulgarie et Turquie dominent la production d'huile de rose de Damas (parts indicatives, estimation du site).",
@@ -234,7 +234,7 @@ PRODUCTS = {
                     "comment": ("Safran iranien en vrac, FOB Téhéran : 790 €/kg (« bunch ») à 1 110 €/kg (« negin ») en "
                                 "décembre 2026, contre 970 à 1 300 €/kg avant la récolte. Les safrans AOP européens "
                                 "(Italie, Espagne) se vendent bien plus cher, mais en très petites quantités.")}],
-        "rarity": {"level": "très élevée", "yield_kg_raw_per_kg": 150000,
+        "rarity": {"level": "très élevée",
                    "text": "≈ 150 000 fleurs pour 1 kg de safran sec ; production mondiale d'environ 300 t par an.",
                    "sources": [S_SOLE_SAFRAN]},
         "producers": [{"country": "Iran", "share": 0.9}, {"country": "Autres (Afghanistan, Inde, Espagne…)", "share": 0.1}],

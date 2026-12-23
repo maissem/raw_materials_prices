@@ -20,6 +20,7 @@ import comexstat
 import context
 import comtrade
 import ecb
+import estimates
 import eurostat
 import hmrc
 import quality
@@ -752,12 +753,16 @@ def main() -> None:
     if not args.only:
         # Après le contrôle de plausibilité : la variation des prix après chaque événement est mesurée sur les prix corrigés.
         n_fail = len(FAILURES)
+        try:
+            estimates.build()  # sur les prix corrigés, comme les événements
+        except Exception as exc:
+            FAILURES.append(f"prix estimés par les rendements : {exc}")
         build_context_and_events(index, usd_m)
         lines = [f"- {f}" for f in FAILURES[n_fail:]] + [f"- {p}" for p in EVENT_PROBLEMS]
         if lines:
             path = ROOT / "alertes.md"
             text = path.read_text(encoding="utf-8") if path.exists() else f"Collecte du {today.isoformat()}\n\n"
-            text += "## Événements et séries de contexte (Brent, El Niño)\n\n" + "\n".join(lines) + "\n"
+            text += "## Estimations, événements et séries de contexte (Brent, El Niño)\n\n" + "\n".join(lines) + "\n"
             path.write_text(text, encoding="utf-8")
             print(text)
 

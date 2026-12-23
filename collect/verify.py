@@ -42,14 +42,14 @@ PORT_RANGE = (0.5, 2.0)
 PORTS = ("nl", "es", "uk")
 
 
-def _load(sid: str) -> dict | None:
+def load(sid: str) -> dict | None:
     p = OUT / f"{sid}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def _monthly(sid: str, partner: str | None) -> dict[str, tuple[float, float]] | None:
+def monthly(sid: str, partner: str | None) -> dict[str, tuple[float, float]] | None:
     """Mois → (prix €/kg, quantité kg) pour le total ou un pays partenaire d'une série mensuelle."""
-    d = _load(sid)
+    d = load(sid)
     if not d or d.get("frequency") != "mensuelle" or "months" not in d:
         return None
     if partner is None:
@@ -82,7 +82,7 @@ def run() -> list[dict]:
     checks = []
 
     def add(kind, cid, label, a_ref, b_ref, ok_range, explain):
-        a, b = _monthly(*a_ref), _monthly(*b_ref)
+        a, b = monthly(*a_ref), monthly(*b_ref)
         if not a or not b:
             return
         res = _compare(a, b)

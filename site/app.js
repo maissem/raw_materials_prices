@@ -135,6 +135,41 @@ function productCard(p, cur, rate) {
   return `<h3>${esc(p.name)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ""}<ul>${rg}${b}${ra}${pr}</ul>`;
 }
 
+// Fourchette estimée ou prix observé, en €/kg dans les données : fmtPrice arrondirait à 0 les plantes à quelques centimes.
+function fmtApprox(lo, hi, cur, rate) {
+  const k = cur === "usd" ? rate : 1;
+  const f = v => new Intl.NumberFormat("fr-FR", { maximumSignificantDigits: 2 }).format(v * k);
+  return `${lo === hi ? f(lo) : `${f(lo)} à ${f(hi)}`} ${cur === "usd" ? "$" : "€"}/kg`;
+}
+const STATUS_TEXT = {
+  "cohérent": "dans la fourchette estimée",
+  "sous le coût matière": "inférieur au coût de la seule matière première",
+  "en dessous": "sous la fourchette estimée",
+  "au-dessus": "au-dessus de la fourchette estimée",
+};
+function estimateSide(name, side, cur, rate) {
+  const e = side.estimate;
+  const seen = side.observed.map(p => {
+    const label = safeId(p.series) ? `<a href="matiere.html?id=${p.series}">${esc(p.label)}</a>` : sourceList([{ ...p.source, name: `${p.label} · ${p.source.name}` }]);
+    const when = p.from ? `moyenne ${fmtPeriod(p.from)} à ${fmtPeriod(p.to)}` : fmtPeriod(p.to);
+    return `<li><strong>${fmtApprox(p.lo, p.hi, cur, rate)}</strong>${STATUS_TEXT[p.status] ? `, ${STATUS_TEXT[p.status]}` : ""}<br><span class="src">${label}, ${when}</span></li>`;
+  }).join("");
+  return `<div class="tile"><div class="label">${esc(name)}</div>
+    <div class="value">${e ? `≈ ${fmtApprox(e.lo, e.hi, cur, rate)}` : "–"}</div>
+    <div class="sub">${e ? `Estimation d'après : ${esc(side.based_on)}` : "Pas d'estimation : aucun prix public de l'autre côté du calcul"}</div>
+    ${seen ? `<div class="sub">Prix observés :</div><ul class="sub">${seen}</ul>` : ""}</div>`;
+}
+// Fiche d'une transformation (plante → extrait), calculée par collect/estimates.py.
+function estimateCard(t, cur, rate) {
+  const n = v => v.toLocaleString("fr-FR"), pct = v => Math.round(v * 100);
+  const kg = t.kg[0] === t.kg[1] ? n(t.kg[0]) : `${n(t.kg[0])} à ${n(t.kg[1])}`;
+  return `<h3>${esc(t.raw)} → ${esc(t.product)}</h3>
+    <p>Rendement : ${kg} kg pour 1 kg. Part de la matière première dans le prix : ${pct(t.share[0])} à ${pct(t.share[1])} %.</p>
+    <div class="forms">${estimateSide(t.raw, t.raw_side, cur, rate)}${estimateSide(t.product, t.product_side, cur, rate)}</div>
+    ${t.comment ? `<p>${esc(t.comment)}</p>` : ""}
+    <details><summary>Hypothèses et sources</summary><p>${esc(t.share_why)}</p><p class="src">Sources : ${sourceList(t.sources)}</p></details>`;
+}
+
 // ── Familles et matières (classement fait par collect/families.py) ──
 
 // Texte sans accents ni majuscules, pour la recherche.
