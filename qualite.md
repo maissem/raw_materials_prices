@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-24)
+# Rapport de plausibilité des prix (2026-12-25)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
@@ -7,7 +7,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30579 (2.3 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30582 (2.3 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
@@ -50,12 +50,12 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | export-huiles-indonesie | 50 | faible | 1 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | es-orange | 51 | faible | 12 | 3 | Prix de 1 à 8 selon l'origine : qualités différentes selon les pays. |
 | export-safran-espagne | 53 | faible | 24 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
-| miroir-citron-argentine | 54 | faible | 0 | 12 | 11 période(s) signalée(s) sur les 36 dernières. |
 | es-cardamome | 55 | moyenne | 0 | 0 | Très instable : 54 % de variation médiane d'une période à l'autre. |
 | es-macis | 55 | moyenne | 0 | 2 | Petits volumes (médiane 14,50 kg par période) : quelques lots font la moyenne. |
 | export-menthol-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | export-safran-iran | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
 | export-vanilline-chine | 55 | moyenne | 0 | 0 | Données en retard sur le calendrier habituel de la source. |
+| miroir-citron-argentine | 55 | moyenne | 0 | 11 | 10 période(s) signalée(s) sur les 36 dernières. |
 | miroir-patchouli-indonesie | 55 | moyenne | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | miroir-ylang-comores | 55 | moyenne | 1 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-romarin | 55 | moyenne | 0 | 2 | Prix de 1 à 5 selon l'origine : qualités différentes selon les pays. |
