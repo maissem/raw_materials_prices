@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-26)
+# Rapport de plausibilité des prix (2026-12-27)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
