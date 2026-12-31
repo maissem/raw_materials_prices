@@ -1,4 +1,4 @@
-# Rapport de plausibilité des prix (2026-12-30)
+# Rapport de plausibilité des prix (2026-12-31)
 
 Généré par `collect/quality.py`. Les séries sont classées de la moins fiable à la plus fiable.
 
@@ -7,7 +7,7 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 - ✅ Références cohérentes (fourchettes sourcées, comprises dans les bornes) : OK
 - ✅ Aucun prix affiché en tête de page hors des bornes de son produit : OK
 - ✅ Chaque série publiée a un produit de référence : OK
-- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30595 (2.3 %)
+- ✅ Moins de 5 % des points écartés par les nouveaux contrôles (sinon les seuils sont trop stricts) : 716 points écartés sur 30600 (2.3 %)
 - ✅ Iris : le dernier prix publié correspond bien à un extrait d'iris (≥ 300 €/kg) : dernier prix corrigé : 1765.78 €/kg
 
 ## Confiance par série
@@ -27,10 +27,10 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 | uk-vanille | 22 | très faible | 24 | 1 | Prix de 1 à 12 selon l'origine (Ouganda ~27,51 €/kg, Australie ~319 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
 | nl-resinoides | 26 | très faible | 2 | 6 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-cedre | 28 | très faible | 8 | 2 | Prix de 1 à 130 selon l'origine (Malaisie ~0,94 €/kg, Suisse ~123 €/kg) : ce ne sont pas les mêmes produits. Comparez les pays plutôt que la moyenne. |
+| miroir-vetiver-haiti | 30 | très faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | resinoides | 32 | très faible | 1 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | export-huiles-bulgarie | 33 | très faible | 0 | 1 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | es-girofle-ylang | 34 | très faible | 34 | 8 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
-| miroir-vetiver-haiti | 37 | faible | 0 | 0 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-jasmin | 39 | faible | 16 | 7 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | us-resinoides | 39 | faible | 0 | 2 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
 | export-huiles-chine | 40 | faible | 0 | 3 | Le code douanier regroupe plusieurs produits de prix très différents : la moyenne dépend du mélange du mois. |
@@ -167,6 +167,6 @@ Généré par `collect/quality.py`. Les séries sont classées de la moins fiabl
 
 - uk-safran : 0.22 fois la médiane des autres sources de « Safran (stigmates) par pays-port »
 - us-rose : 5.22 fois la médiane des autres sources de « Huile de rose »
+- miroir-vetiver-haiti : 3.63 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
 - export-huiles-bulgarie : 0.06 fois la médiane des autres sources de « Huile de rose »
-- miroir-vetiver-haiti : 3.52 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
 - us-vetiver-haiti : 0.28 fois la médiane des autres sources de « Huiles essentielles d'Haïti (vétiver) »
